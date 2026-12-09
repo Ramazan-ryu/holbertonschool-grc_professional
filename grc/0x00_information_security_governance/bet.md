@@ -2,9 +2,9 @@
 
 ## Proposed year-one business outcomes
 
-1. Give every in-scope employee, including warehouse supervisors, the same dependable MFA protection. The proposed measure is registration for all 60 accounts in the complete population, tracked by OU; baseline is 51/60 overall and 4/10 warehouse supervisors (EVR-P1-0015).
-2. Make privileged access attributable and justified. Review every effective Domain Admins identity, resolve the partner and shared Arkwell accounts through an accountable owner, and remove access that lacks an approved business need. Track the effective population and each exception using the nested-membership export (EVR-P1-0012).
-3. Establish an auditable access-review cycle. Record the scope, reviewer, decision, exceptions, and closure evidence for each review. Track completion and overdue exceptions; EVR-P1-0009 contains no access-review tickets in its stated window, which is an evidence gap rather than proof that no review ever occurred.
+1. Give every in-scope employee, including warehouse supervisors, the same dependable MFA protection. The proposed measure is registration for all 60 accounts in the complete population, tracked by OU; baseline is 51/60 overall and 4/10 warehouse supervisors (EVR-P1-0019).
+2. Make privileged access attributable and justified. Review every effective Domain Admins identity, resolve the partner and shared Arkwell accounts through an accountable owner, and remove access that lacks an approved business need. Track the effective population and each exception using the nested-membership export (EVR-P1-0021).
+3. Establish an auditable access-review cycle. Record the scope, reviewer, decision, exceptions, and closure evidence for each review. Track completion and overdue exceptions; EVR-P1-0022 contains no access-review tickets in its stated window, which is an evidence gap rather than proof that no review ever occurred.
 4. Meet Halden’s binding security requirements by the contractual deadline, with evidence that management can present to the customer and auditor.
 
 These are proposed outcomes, not claims that controls are already effective or funded.
