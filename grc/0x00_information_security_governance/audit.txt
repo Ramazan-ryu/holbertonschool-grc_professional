@@ -1,0 +1,17 @@
+Corvant P1 evidence index — prepared 2026-12-09
+
+Operational evidence
+- MFA registration report: EVR-P1-0007 (repeat of EVR-P1-0004 with identical population and hash), extracted 2026-11-04 09:00 UTC; OUs Office and Warehouse; 60 accounts; 51 registered (85%); Warehouse supervisors 4/10 (40%). SHA-256: f03a7df497f272f60ab6e0d29d78aaef35a9648a4c312d8e6915cbd12f34d08d.
+- Privileged group direct-membership exports: EVR-P1-0002, EVR-P1-0008, and EVR-P1-0010 (same direct-only rows and hash), Domain Admins, direct membership, 10 rows. SHA-256: 030e65dc2f23fe421153fc62fe45e5fd1409415c8aaad59818d9f311c858c315.
+- Privileged group effective-membership export: EVR-P1-0005, Domain Admins, nested groups expanded, 11 user accounts; includes partner and shared Arkwell accounts via Arkwell-Operators. SHA-256: 73290c843ad97c3e1b469fda26b8ecccb5a2a53be6af4d4eb3fb63ecec4fb397.
+- Service-desk ticket history: EVR-P1-0009 (repeat of EVR-P1-0006 with identical rows and hash), requested ticket types include Access review; opened between 2025-01-01 and 2026-12-31; 72 rows, no Access review rows. SHA-256: 42b0e0f366aca6fe139e1cc4df41733a37f781482e973b5cb1df1590b6cbca91. This establishes no matching ticket in this export’s scope only.
+
+Lab validation
+- MFA population-complete check passed. Token recorded in 1-mfa-flag.txt.
+- Effective privileged-membership population-complete check passed. Token recorded in 1-privileged-flag.txt.
+
+Documentary and decision evidence not yet available in the workspace
+- Contract annex and other artifact-pack documents: not supplied; Halden obligations cannot be indexed yet.
+- CFO Clara Lindgren thread: not supplied; revised funding decision not independently documented here.
+- Initiative register and dependencies: not supplied; no initiative costs or selections asserted.
+- cut.md and approval/oversight record: no completed decision or approval record available. Do not treat a recommendation as approved or an exposure as accepted.
