@@ -1,0 +1,25 @@
+AUDIT INTERVIEW PREPARATION: Ilse de Wit, Halden
+Corvant Logistics, P2 Information Security Governance
+Prepared by: GRC Lead
+
+W1. ONE DECISION-RIGHT ALLOCATION: D05, AUTHORISE A HIGH-RISK OR EMERGENCY PRODUCTION CHANGE
+
+Allocation: the change board is the single accountable authority (rights.md D05). The requester proposes and can never approve. The IT Director's operations team implements. The Head of Information Security and the service owner are consulted. If the change board cannot convene in time, the route is the CEO.
+
+Source evidence: EVR-P2-0003 lists 150 changes from July to December 2026. Of 18 high-risk changes, 16 show a different approver and a change board decision one hour before approval. Two do not: CHG-2026-118 and CHG-2026-144 were approved by their own requesters with no change board decision. Walkthrough EVR-P2-0004 replays CHG-2026-118: requested by CV0119 at 08:00Z, approved by CV0119 at 08:03Z, "no change board decision recorded", status approved. The one emergency change, CHG-2026-088, shows the permitted pattern: a different approver and a retrospective approval 22 hours after the request.
+
+Delegated authority: rights.md was approved by the CEO under the board mandate of 20 November 2026 and applied as RFC-P2-0002. The change board holds D05 because it is independent of the person doing the work; the requester has an interest in the change going ahead.
+
+Accountable and implementer: accountable is the change board (directory group DR-D05-Accountable, mapped to Role-ChangeBoard). Implementer is IT operations under the IT Director.
+
+Proof it now works: RFC-P2-0002 is APPLIED (2026-12-10T05:19:35Z, approved by the CEO) and its post-implementation tests show "high-risk change approved by its own requester, no change board: blocked" and "high-risk change with change board approval: allowed". Check my lab reported "State: rights applied: passed". The tests show the rule is enforced, not just written. The ongoing proof is a periodic change export showing zero high-risk changes without a change board decision.
+
+W2. ONE GAP: GAP-02, NESTED DOMAIN ADMIN PRIVILEGE FOR NORVIK IDENTITIES
+
+Proving requests: EVR-P2-0001 (direct members of Domain Admins as of 2027-01-08) returned seven rows: five Corvant accounts, norvik-admin-1 and a group object, Norvik-Support. EVR-P2-0002 (effective membership, nested groups expanded, same date) returned eight user accounts, including norvik-admin-2 and norvik-admin-3, both "via Norvik-Support". All three Norvik accounts are partner accounts with no employeeID, so none can be joined to the HR roster.
+
+What the evidence establishes: on 8 January 2027 three external Norvik identities held effective Domain Admin rights, two of them only through a nested group that a direct-member review does not show. No Corvant sponsor or employeeID ties them to an accountable person.
+
+What it does not establish: it does not show that any Norvik account was misused, logged in or changed anything. It does not by itself show when the access was granted or by whom. Whether the access breached the Norvik contract depends on the contract's access clauses, not on the export. It also says nothing against bg-admin-01, which is the documented, monitored break-glass account and was cleared as an exception, not a finding.
+
+Why the correction follows: the problem is a privilege path, not only three names. Removing the direct member alone would have left two identities with Domain Admin rights through Norvik-Support. The correction therefore removed both the direct membership and the nested path, under D08 with Head of Information Security approval (RFC-P2-0006, APPLIED 2026-12-10T06:27:20Z). The post-implementation result shows 5 effective Domain Admin accounts and the nightly bg-admin-01 test passed. The lasting correction is the rule that privileged access reviews always use effective membership with HR reconciliation, so the same path cannot return unnoticed.
