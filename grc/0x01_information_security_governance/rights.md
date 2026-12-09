@@ -39,20 +39,50 @@
 | D11 | Approve staffing implementation within agreed budget | Head of Information Security | Security team leads | CFO (budget check), HR | Head of Information Security | Within the budget already approved | Staffing decision record referencing budget line | CFO and CEO if the budget would be exceeded |
 | D12 | Escalate unresolved security-control disagreement | CEO | Head of Information Security or the objecting executive | COO, IT Director, General Counsel | Executive named in the CEO's decision | Disagreement not resolved at committee within one cycle | Decision record with options and outcome | Board if the CEO is a party or exposure exceeds appetite |
 
+
+## Authority basis per decision
+
+Every allocation rests on a written source. A job title is never the authorisation. The common source is the **board mandate of 20 November 2026**, which requires security governance to be made clear by the end of Q1 2027. Under that mandate the CEO approved this model (RFC-P2-0002), and the Board adopts `charter.md` in March 2027.
+
+| ID | Authority basis (charter / board mandate / delegation) | Live mapping (RFC-P2-0002) | Supporting evidence |
+|---|---|---|---|
+| D01 | Board mandate 20 Nov 2026; `charter.md` s.3 reserves strategy approval to the Board | DR-D01-Accountable = Role-Board | none needed (reserved power) |
+| D02 | Board mandate; `charter.md` s.3 and s.7 (exception register); delegation to General Counsel recorded in this model | DR-D02-Accountable = Role-GeneralCounsel | GAP-08 (Halden obligation) |
+| D03 | Board mandate; `charter.md` s.3 and s.10; delegation threshold EUR 50,000 loaded as a Service Desk rule | DR-D03-Accountable = Role-CEO | GAP-06, GAP-07; rule test EUR 420,000 by operations manager = blocked |
+| D04 | Written delegation to the operations manager limited to EUR 50,000 by this model; `charter.md` s.3 | DR-D04-Accountable = Role-OperationsManager | rule test EUR 40,000 by operations manager = allowed |
+| D05 | Board mandate; `charter.md` s.3 and s.10 (change board) | DR-D05-Accountable = Role-ChangeBoard | GAP-04, GAP-05 (EVR-P2-0003, EVR-P2-0004); EXC-02; rule tests self-approval = blocked, change board approval = allowed |
+| D06 | Board mandate; `charter.md` s.9 (CEO override via D12/D03) | DR-D06-Accountable = Role-HeadOfIS | GAP-10 |
+| D07 | Delegation to the IT Director for pre-approved standard changes; `charter.md` s.3 | DR-D07-Accountable = Role-ITDirector | EVR-P2-0003 (131 standard changes) |
+| D08 | Board mandate; `charter.md` s.3 and s.11 (privileged access threshold) | DR-D08-Accountable = Role-HeadOfIS | GAP-01 to GAP-03 (EVR-P2-0001, EVR-P2-0002); remediation RFC-P2-0006 approved by Head of IS |
+| D09 | Board mandate; `charter.md` s.10 and s.11 (4h CEO, 24h customer notice) | DR-D09-Accountable = Role-HeadOfIS | GAP-08 (EVR-P2-0005); escalation rule approved by Head of IS |
+| D10 | Board mandate; `charter.md` s.3 delegates reporting direction to the Security steering group | DR-D10-Accountable = Role-SteeringGroup | GAP-09 |
+| D11 | Delegation to the Head of IS within the budget approved by the Board; CFO budget check | DR-D11-Accountable = Role-HeadOfIS | none needed (implementation) |
+| D12 | Board mandate; `charter.md` s.9 (executive objection route) | DR-D12-Accountable = Role-CEO | GAP-11 |
+
 ## Rationale and evidence per decision
 
-- **D01**: Strategy is direction, a governance act. The board's strategy decision of 20 November 2026 requires security governance by end of Q1 2027 [TODO: cite board extract paragraph]. Management drafts and executes.
-- **D02**: A customer schedule is a contractual obligation, so a deviation is a legal commitment. General Counsel owns that exposure. Head of IS proposes because the controls are hers. [TODO: cite Halden schedule clause]
-- **D03**: The observed failure was that EUR 180,000 and EUR 420,000 exposures were accepted outside delegated authority (`gaps.csv` GAP-06, GAP-07). Above EUR 50,000 the CEO decides; the CFO is consulted so financial authority stays visible. [TODO: cite delegation of authority clause]
+- **D01**: Strategy is direction, a governance act. The board's strategy decision of 20 November 2026 requires security governance by end of Q1 2027. Management drafts and executes.
+- **D02**: A customer schedule is a contractual obligation, so a deviation is a legal commitment. General Counsel owns that exposure. Head of IS proposes because the controls are hers. Basis: `charter.md` s.3 and s.7.
+- **D03**: The observed failure was that EUR 180,000 and EUR 420,000 exposures were accepted outside delegated authority (`gaps.csv` GAP-06, GAP-07). Above EUR 50,000 the CEO decides; the CFO is consulted so financial authority stays visible. Basis: board mandate and `charter.md` s.10; live threshold tested by RFC-P2-0002.
 - **D04**: Low-value acceptances are a management decision and need speed. The operations manager may accept up to EUR 50,000 only under a current written delegation, with Head of IS consulted. An expired delegation or a higher amount escalates to D03 (CEO) automatically.
 - **D05**: `EVR-P2-0003` shows CHG-2026-118 and CHG-2026-144 (high risk) self-approved with no board decision. CHG-2026-088 shows the permitted pattern: emergency, different approver, retrospective approval after 22 hours. The change board decides; the requester never approves. Enforced by "change board Required" and "self-approval Blocked".
-- **D06**: The task requires one executive with stop authority. Head of IS is independent of delivery pressure (COO, IT Director). Only the CEO can override, and only by accepting the risk on record, which keeps the override auditable.
+- **D06**: Before RFC-P2-0002 no single authority could stop a release (`gaps.csv` GAP-10). Head of IS is independent of delivery pressure (COO, IT Director). Only the CEO can override, and only by accepting the risk on record, which keeps the override auditable.
 - **D07**: Routine patching is management, not governance. A pre-approved standard change keeps the operations meeting effective.
-- **D08**: `EVR-P2-0002` shows three Norvik identities with Domain Admin rights (one direct, two through `Norvik-Support`) and no employeeID (`gaps.csv` GAP-01 to GAP-03). The contract does not by itself grant standing privilege [TODO: cite Norvik clause]. Head of IS approves; IT executes; review uses effective membership.
-- **D09**: INC-2026-027 reached the CEO nine days after detection against a 24-hour customer-notice requirement (`gaps.csv` GAP-08). Head of IS owns the trigger; the CEO is informed at once; General Counsel advises on the customer notice. Telling the CEO is not notifying the customer.
+- **D08**: `EVR-P2-0002` shows three Norvik identities with Domain Admin rights (one direct, two through `Norvik-Support`) and no employeeID (`gaps.csv` GAP-01 to GAP-03). The contract does not by itself grant standing privilege. Head of IS approves; IT executes; review uses effective membership.
+- **D09**: INC-2026-027 reached the CEO nine days after detection against a 24-hour customer-notice requirement (`gaps.csv` GAP-08, `EVR-P2-0005`: detected 2026-11-01, CEO notified 2026-11-10). Head of IS owns the trigger; the CEO is informed at once; General Counsel advises on the customer notice. Telling the CEO is not notifying the customer.
 - **D10**: Requiring management to report is the "monitor" act of governance. The board delegates this to the Security steering group under the charter; the group sets the measures and management reports back. Because the group met only once in six scheduled sessions, without quorum, failure of quorum escalates to the Board of Directors.
 - **D11**: Hiring within an approved budget is implementation. The CFO checks the budget but does not decide.
 - **D12**: A disagreement between executives cannot be settled by one of the parties. The CEO decides, and the board decides if the CEO is a party.
+
+## Proposed policy versus applied state
+
+This file is the **proposed policy**. It counts as **applied** only because of the three independent proofs below, not because the file exists or because a request was submitted:
+
+1. **Portal approval:** RFC-P2-0002 was approved by the CEO (Marten Vos), the approver required by the board mandate.
+2. **Post-implementation evidence:** status APPLIED, post-implementation check passed, role groups and rule tests listed below.
+3. **Lab state:** Check my lab returned "State: rights applied: passed" (token in `3-flags.txt`).
+
+No directory group or approval table was edited directly.
 
 ## Verification after application (RFC-P2-0002)
 

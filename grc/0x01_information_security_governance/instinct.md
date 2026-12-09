@@ -1,44 +1,29 @@
+# instinct.md: Initial Decision-Right Assumptions (Task 0)
 
-# 2 — Data paths
+**Prepared by:** GRC Lead, Corvant Logistics
+**For:** Nadia Hartmann, Head of Information Security
+**Status:** Tentative. Written before opening the P2 pack or the Service Desk Portal. No evidence was consulted.
 
-## Assessment summary
+## Working assumptions
 
-Three different authorization mechanisms appear in the Alderbrook evidence: a wildcard bucket policy/public object ACL, a cross-account bucket policy for Northmoor, and a SigV4 pre-signed object URL. They are distinct grants. The evidence proves one successful data retrieval through the signed URL. It does not prove anonymous Internet access or effective access by a Northmoor principal.
+- Governance (evaluate, direct, monitor) belongs to the board and to any committee the board explicitly mandates. Management executes.
+- Each decision has exactly one accountable authority. Others recommend, are consulted, execute or provide assurance.
+- A job title is not proof of delegated authority. Every allocation below must later be confirmed against the delegation of authority, the board decision of 20 November 2026 and live records.
+- The person who operates a system should normally execute decisions about it, not approve them.
 
-| Route | Authorizing configuration | Resource and access mechanism | Evidence and destination |
-|---|---|---|---|
-| Wildcard policy and public ACL | Raw `get-bucket-policy` output shows `LegacyClinicSync`, `Effect: Allow`, `Principal: "*"`, `s3:ListBucket` on `arn:aws:s3:::alderbrook-phi-records-ab7f3a`, and `s3:GetObject` on `arn:aws:s3:::alderbrook-phi-records-ab7f3a/*`; it has no `Condition`. `get-bucket-policy-status` reports `IsPublic: true`. The exports object ACL grants `READ` to `http://acs.amazonaws.com/groups/global/AllUsers`; `HeadObject` reports that `exports/clinic-rollup.csv` is currently 0 bytes. | Anonymous `ListBucket` / `GetObject` against the records bucket and object; anonymous `GetObject` against the exports object. | No successful anonymous retrieval is established. The signed account-level Block Public Access query returned `404 NoSuchPublicAccessBlockConfiguration` (request ID `G5MK2jRLvaAC4XsYhOt01JiiyuQVFKC3jCRAvazro7RQcU6K3Msx`), so no account-level configuration was found. CloudTrail records a bucket-level public-access-block write by `sec-reviewer` at `2026-11-20T00:09:49Z` (`c6b65cb5-7937-49a6-b08e-4333cc7abb42`); the supplied evidence says all four flags were false. A later bucket-level read returned 500, so current flags were not independently read. Anonymous loopback probes returned HTTP 403; `--no-sign-request` CLI probes returned `MissingAuthenticationToken`, which is an endpoint response, not an S3 authorization decision. The endpoint listens only on `127.0.0.1:4566`, and the LAN connection failed. The policy/ACL grants are configured, but effective anonymous reach and external exfiltration are **not established**. |
-| Northmoor cross-account policy | Raw `get-bucket-policy` output shows `PartnerFeed`, `Effect: Allow`, `Principal: {"AWS":"arn:aws:iam::905501234789:root"}`, actions `s3:GetObject` and `s3:ListBucket`, and resources `arn:aws:s3:::alderbrook-partner-share-ab7f3a` and `arn:aws:s3:::alderbrook-partner-share-ab7f3a/*`; no `Condition` is present. | An eligible identity in account `905501234789` calls `GetObject` on `share/partner-feed.json` or `ListBucket` on the bucket. | This establishes the resource-side delegation only. `aws configure list-profiles` returned only `default`; the known default caller is `arn:aws:iam::734112396500:user/sec-reviewer`, not Northmoor. Attempts using `AWS_PROFILE=northmoor` and `AWS_PROFILE=PROFILE_NAME` both stopped locally because those profiles are not configured. An earlier literal `<northmoor-profile>` attempt was parsed by Bash as redirection. None made a request as a Northmoor identity. Caller-side permission and effective object/bucket reach remain **unverified**. The anonymous 403 is not a Northmoor test. |
-| Time-limited SigV4 URL | Support ticket CL-4471 contains a pre-signed `GetObject` URL. It was signed by credentials whose request CloudTrail attributes to `arn:aws:iam::734112396500:user/grant-issuer`. | A holder sends HTTP `GetObject` to the lab endpoint for `alderbrook-partner-share-ab7f3a/share/partner-feed.json`, without presenting a separate AWS login. | Executed from this workstation: HTTP 200, 68 response bytes, body discarded. CloudTrail event `f94fa759-101b-4113-841a-884e30d530a4` records success from source `127.0.0.1`. Here `127.0.0.1` is this same workstation's loopback interface. This proves a local bearer-URL retrieval, not remote Northmoor access or delivery to an external recipient. |
+## Decision table
 
-The public-policy/ACL route, Northmoor resource-policy route, and pre-signed URL are separate grants and use different S3 authorization mechanisms. The first two are configuration findings, not executed successful routes. Only the signed URL has a successful access result, and it delivered the response to a local process; no external recipient or remote delivery is confirmed. Therefore, the evidence does **not** establish three exfiltration routes under a criterion requiring each route to have a successful execution and confirmed recipient.
+| # | Decision | Who should decide (accountable) | Who should execute | Uncertainty that could change the allocation |
+|---|----------|---------------------------------|--------------------|----------------------------------------------|
+| 1 | Approve the annual security strategy | Board, on the CEO's recommendation (drafted by the Head of Information Security) | Head of Information Security, through the executive team | Whether the board delegated strategy approval to the CEO or to a committee in its 20 November 2026 decision. |
+| 2 | Accept a material cyber risk above an operational manager's normal limit | CEO, or the executive named for that amount in the delegation of authority; Head of IS recommends | Business risk owner applies and monitors the treatment; GRC records it in the risk register | The actual monetary threshold, whether the current delegation is still valid, and whether the CFO holds the financial authority for amounts of that size. |
+| 3 | Approve a routine patch deployment | Change management, under a pre-approved standard-change category owned by the IT Director | IT operations | Whether "routine" is formally defined as a standard change. A patch to customer-data systems may need to be treated as a normal change. |
+| 4 | Authorise an urgent high-risk production change | Emergency change board (chair named in advance, never the requester), with full retrospective review | IT operations engineer | Whether the emergency procedure allows retrospective approval, within what time window, and who is available to approve out of hours. |
+| 5 | Stop a release that has an open critical finding | Head of Information Security holds the stop authority; only the CEO can override it, with a recorded risk acceptance | Release manager under the IT Director halts the deployment | Whether the Head of IS has executive standing to stop the business, and how "critical" is defined. |
+| 6 | Decide who can sponsor vendor privileged access | Head of Information Security approves the rule and each sponsorship; the sponsor must be a named Corvant contract owner | IT Director's identity team provisions time-bound accounts and removes them | What the Norvik contract actually permits, and whether privileged access must be just-in-time rather than standing. |
+| 7 | Trigger a customer-data incident escalation | Rule-based trigger on classification; Head of Information Security is accountable for escalating to the CEO; CEO, advised by General Counsel, decides on customer notification | Service Desk incident manager | Who classifies the incident, when the clock starts if it is first misclassified, and what notice period customer contracts (such as Halden's) require. |
+| 8 | Require management to report on risk treatment progress | Board, directly or through a mandated security committee (monitor function) | CEO and executive team report; Head of IS compiles the evidence | Whether the committee actually meets with quorum, and which measures it will accept as evidence of progress. |
 
-## Pre-signed URL: lifetime, use, and limits
+## How this differs from my P1 `governance.drawio`
 
-The ticket URL's query parameters record `X-Amz-Date=20261119T234926Z` and `X-Amz-Expires=604800`, for a stated expiry of `2026-11-26T23:49:26Z`, subject to earlier invalidation of the signing credentials. The raw URL and signature are intentionally omitted here.
-
-The URL was fetched from this workstation with Python `urllib`; the response body was streamed and discarded. The command reported `HTTP 200` and `bytes=68`. The matching CloudTrail record is:
-
-- Event ID: `f94fa759-101b-4113-841a-884e30d530a4`
-- Event time: `2026-11-20T19:48:16Z`
-- Trail object: `AWSLogs/734112396500/CloudTrail/eu-west-1/2026/11/20/734112396500_CloudTrail_eu-west-1_20261120T1948Z_Dd299e7B0be369bA.json.gz`
-- Event source/name: `s3.amazonaws.com` / `GetObject`
-- Recorded principal: `arn:aws:iam::734112396500:user/grant-issuer`
-- Source address: `127.0.0.1`
-- User agent: `Python-urllib/3.12 (presigned)`
-- Error code: none
-- CloudTrail `additionalEventData.AuthenticationMethod`: null
-
-This URL is a bearer capability: the signature authorizes possession of the URL and does not prove that the requester is the intended Northmoor recipient. Disabling that recipient does not bind or revoke the URL. Revoking the signing credentials or waiting for expiry can invalidate it. The event identifies the signing principal, not the human who held the URL. The successful response went to a process on this same workstation. Since `127.0.0.1` resolves to the machine making the request, this test shows no transfer to Northmoor, another host, or any other remote recipient. The ticket's claim that Northmoor could use the URL remotely is not established by this test.
-
-## Northmoor effective-access result
-
-The exact resource-side grant is shown above. For cross-account access, that grant must be combined with permission for the actual Northmoor caller and any applicable boundary or organization controls. No Northmoor principal ARN, identity policy, permissions boundary, SCP, or authenticated S3 response was available in the supplied evidence. The missing CLI profiles and malformed placeholder command are not S3 denials and cannot be used to infer which policy would allow or deny the call. A valid test requires Northmoor-issued credentials or a Northmoor role that this workstation is authorized to assume; neither is present in the available configuration.
-
-**Current result: effective Northmoor access is undetermined.** To settle it, test with an authorized Northmoor identity and capture its caller ARN plus the S3 `GetObject` result for `share/partner-feed.json`. A successful response establishes access to that object. A denial must be evaluated against that caller's identity policies, boundary/SCP, and the `PartnerFeed` resource policy before attributing it to a specific layer. Test `ListBucket` separately if bucket listing is in scope.
-
-## Telemetry and evidence limits
-
-The successful signed-URL use generated an S3 CloudTrail data event. The collected record provides event ID/time, event source/name, caller ARN, source IP, user agent, request bucket/key, and outcome (no `errorCode`). It did not populate `additionalEventData.AuthenticationMethod`, and it does not identify the URL holder or destination. The client output supplies the 68-byte response count; CloudTrail does not establish those bytes or where the client stored them.
-
-For future `GetObject` investigations, retain the S3 data event fields `eventID`, `eventTime`, `eventSource`, `eventName`, `userIdentity`, `sourceIPAddress`, `userAgent`, `requestParameters.bucketName`, `requestParameters.key`, `additionalEventData.AuthenticationMethod`, `errorCode`, and `errorMessage` where present. Compare the caller/session and source context with an approved workflow. The successful event above is evidence of the local signed-URL test, not proof of Northmoor account access or remote exfiltration.
+My P1 governance.drawio mainly drew reporting lines: who reports to whom, with the Head of Information Security and a steering group placed under the executive team. It implied that a reporting line carries decision authority. This tentative model separates those two things. It allocates each decision to one accountable authority and keeps execution with the people who operate systems, so the IT Director executes patches, changes and access removal but does not approve his own high-risk work. It also moves material risk acceptance and release stop upward to named executives instead of leaving them with an unspecified "steering group". Finally, it treats the board's role as evaluate, direct and monitor, including requiring progress reports, which P1 showed only as a box at the top. The weakest points are the monetary threshold for risk acceptance, the Head of IS's actual standing, and whether the steering group can meet with quorum. I expect the evidence to change at least one of these.
