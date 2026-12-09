@@ -15,7 +15,7 @@ This directory is the task-specific submission path: `grc/0x00_information_secur
 | `cut.md` | Definitive year-one decision under the revised limit. | Requires CFO thread, initiative register, dependencies, annex, and approval record; not yet completed because the artifact pack is unavailable. |
 | `governance.drawio` | Editable governance diagram. | Requires organization material to establish named decision rights; not yet validated against that material. |
 | `board.md` | Three board-ready answers. | Must reconcile diagnosis, cut, and governance; not yet completed because source pack and approved decision are unavailable. |
-| `mirabel.md` | Listed deliverable; task instructions were not provided in the available brief. | Source task/material not available. |
+| `mirabel.md` | Transfer method for Mirabel Pay, explicitly limited to known case facts and evidence requests. | Task 8 brief; no Mirabel operational evidence supplied, so case-specific facts are explicitly marked unknown. |
 | `audit.txt` | Evidence index with scope, provenance, hashes, and missing documentary sources. | EVR-P1-0002, EVR-P1-0004 through EVR-P1-0019 and lab Check my lab results. |
 
 ## Evidence handling
