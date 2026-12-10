@@ -126,27 +126,41 @@ The Group reviews this charter annually and after any material incident. Amendme
 
 ---
 
-## Worked example A: a risk acceptance above delegated authority
+## Worked example A: a risk acceptance beyond delegated authority
 
-**Situation.** An operations manager wants to accept a EUR 420,000 exposure to keep a supplier integration running.
+**Situation.** An operations manager wants to accept a EUR 420,000 exposure, the same amount as the 2026 acceptance recorded as GAP-07 in `gaps.csv`.
 
-1. **Evidence.** The risk owner prepares the risk description, the amount, the treatment options and the expiry date. The Head of Information Security adds her assessment.
-2. **Control.** The operations manager tries to record the acceptance. The Service Desk blocks it, because the amount exceeds the EUR 50,000 operational limit (rule loaded by RFC-P2-0002).
-3. **Authority.** The request goes to the CEO under `rights.md` D03. The CFO and General Counsel are consulted.
-4. **Decision.** The CEO accepts the risk for six months with a treatment plan, or rejects it. If the amount exceeds the Board's risk appetite, the CEO refers it to the Board instead.
-5. **Record.** The exception register entry holds the approver (CEO), the amount, the rationale, the expiry and the evidence IDs. The Group sees it at the next meeting and confirms it was taken by the right authority.
+- **Deciding authority:** CEO (Marten Vos), under `rights.md` D03. Live mapping: DR-D03-Accountable = Role-CEO (RFC-P2-0002).
+- **Operational executor:** the business risk owner, who applies and monitors the treatment. The operations manager cannot decide because the amount is above the EUR 50,000 delegation (D04).
+- **Consulted:** CFO, General Counsel. **Proposer:** risk owner with the Head of Information Security's assessment.
 
-**Auditable trail:** exception register ID, CEO decision record, Service Desk block event, Group minute.
+| Step | Who | What happens | Auditable evidence |
+|---|---|---|---|
+| 1 | Operations manager | Tries to record the acceptance in the Service Desk | Blocked by the approval rule. Proven live by RFC-P2-0002 rule test "EUR 420,000 risk accepted by an operations manager: blocked" |
+| 2 | Head of Information Security | Sends the request, amount, options and expiry to the CEO | Risk register entry (status: pending CEO) |
+| 3 | CEO | Accepts with a treatment plan and an expiry date, rejects it, or refers it to the Board if it exceeds the risk appetite | CEO decision recorded in the exception register with approver, amount, rationale, expiry |
+| 4 | Business risk owner | Applies the treatment | Treatment actions in the Group action register |
+| 5 | Security steering group | Confirms at its next quorate meeting that the right authority decided | Group minute citing the exception register entry and the D03 decision |
+
+**Direction to action:** the Group directs that every acceptance above EUR 50,000 carries a CEO decision; management reports each one back with its register entry. The 2026 acceptance (GAP-07) is not validated retroactively and must go through steps 2 to 5 again.
 
 ## Worked example B: operations reports an unresolved critical finding before release
 
-**Situation.** At the weekly operations meeting, the release manager reports that tomorrow's release still has an open critical security finding.
+**Situation.** At the weekly operations meeting, the release manager reports that tomorrow's production release still has an open critical security finding.
 
-1. **Evidence.** The finding ID, its severity and the release ID are logged in the Service Desk.
-2. **Authority.** The operations meeting does not decide. Under `rights.md` D06 the Head of Information Security decides whether to stop the release.
-3. **Decision.** She stops the release. The IT Director halts the deployment.
-4. **Objection.** The COO objects because of a customer commitment. Under D12 the objection goes to the CEO within five business days, or immediately if the release date requires it.
-5. **Override (if any).** The CEO may override the stop only by recording a D03 risk acceptance for the exposure.
-6. **Record.** Release-stop record (finding ID, time, decision-maker), any CEO override with its D03 entry, and a Group minute reviewing the case.
+- **Deciding authority:** Head of Information Security (Nadia Hartmann), under `rights.md` D06. Live mapping: DR-D06-Accountable = Role-HeadOfIS (RFC-P2-0002).
+- **Operational executor:** IT Director (Paolo Ricci), whose operations team halts the deployment. The operations meeting reports the finding but does not decide.
+- **Override:** only the CEO, under D12, and only by recording a D03 risk acceptance.
 
-**Auditable trail:** finding ID, release-stop record, D12/D03 decision records, Group minute.
+| Step | Who | What happens | Auditable evidence |
+|---|---|---|---|
+| 1 | Release manager (proposer) | Logs the open critical finding against the release | Service Desk finding ticket and the release change record (high-risk tier) |
+| 2 | Head of Information Security | Decides to stop the release | Release-stop decision recorded on the release change record: finding ticket, decision time, decision-maker |
+| 3 | IT Director's operations team | Halts the deployment | Release change record status changed to stopped. A high-risk change cannot proceed without a change board decision, a rule proven live by RFC-P2-0002 test "high-risk change approved by its own requester, no change board: blocked" |
+| 4 | COO (if objecting) | Objects because of a customer commitment | Objection recorded under D12 and routed to the CEO |
+| 5 | CEO | Upholds the stop, or overrides it only with a D03 acceptance | D12 decision record, and if overridden, a D03 entry in the exception register |
+| 6 | Security steering group | Reviews the stop and any override at its next meeting | Group minute citing the finding ticket, the release-stop decision and any D12/D03 record |
+
+**Direction to action:** the Group directs that no release with an open critical finding proceeds without a recorded D06 decision; the IT Director reports every stopped or overridden release in the quarterly oversight pack (section 11).
+
+**Evidence scope.** No release has yet been stopped under this charter, so no release-stop record exists in the current exports. The live evidence today is that the D06 authority and the change board rule are configured (RFC-P2-0002). The records in the table are those this charter requires each stop to leave.

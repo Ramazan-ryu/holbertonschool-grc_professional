@@ -108,7 +108,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Required record:** event log with detection, classification, escalation, recipient, decision and notice outcome
 - **Escalation route:** CEO immediately; Board at its next meeting
 - **Authority basis:** board mandate; `charter.md` s.10 and s.11
-- **Why:** `EVR-P2-0005` shows INC-2026-027 detected on 2026-11-01 and the CEO notified on 2026-11-10, with no customer-notification event (`gaps.csv` GAP-08). Telling the CEO is not notifying the customer.
+- **Why:** `EVR-P2-0005` shows INC-2026-027 detected on 2026-11-01 and the CEO notified on 2026-11-10, with no customer-notification event (`gaps.csv` GAP-08). Telling the CEO is not notifying the customer. The timed rule was applied by RFC-P2-0008, approved by the Head of IS; test incident TST-0001 reached the CEO and opened the 24-hour customer-notification workflow.
 
 ### D10 · Set quarterly risk reporting direction
 - **Accountable (one):** Security steering group
