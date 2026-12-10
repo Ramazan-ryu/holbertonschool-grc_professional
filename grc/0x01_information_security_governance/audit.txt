@@ -2,24 +2,78 @@ AUDIT INTERVIEW PREPARATION: Ilse de Wit, Halden
 Corvant Logistics, P2 Information Security Governance
 Prepared by: GRC Lead
 
-W1. ONE DECISION-RIGHT ALLOCATION: D05, AUTHORISE A HIGH-RISK OR EMERGENCY PRODUCTION CHANGE
+W1. ONE DECISION-RIGHT ALLOCATION: D05, AUTHORIZE EMERGENCY HIGH-RISK PRODUCTION CHANGE
 
-Allocation: the change board is the single accountable authority (rights.md D05). The requester proposes and can never approve. The IT Director's operations team implements. The Head of Information Security and the service owner are consulted. If the change board cannot convene in time, the route is the CEO.
+Allocation (rights.md D05): the change board is the single accountable authority.
+- Accountable: change board (emergency session). The requester can never approve their own request.
+- Implementing role: IT operations under the IT Director. It deploys the change but does not authorise it.
+- Proposer: the change requester.
+- Consulted: Head of Information Security and the service owner.
+- Escalation: the CEO, if the change board cannot convene in time.
 
-Source evidence: EVR-P2-0003 lists 150 changes from July to December 2026. Of 18 high-risk changes, 16 show a different approver and a change board decision one hour before approval. Two do not: CHG-2026-118 and CHG-2026-144 were approved by their own requesters with no change board decision. Walkthrough EVR-P2-0004 replays CHG-2026-118: requested by CV0119 at 08:00Z, approved by CV0119 at 08:03Z, "no change board decision recorded", status approved. The one emergency change, CHG-2026-088, shows the permitted pattern: a different approver and a retrospective approval 22 hours after the request.
+Delegated authority and its source:
+- The board's strategy decision of 20 November 2026 mandates clear security governance by the end of Q1 2027.
+- Under that mandate the CEO approved the decision-rights model in rights.md.
+- charter.md s.3 and s.10 (for Board adoption in March 2027) place high-risk and emergency changes with the change board and require the Security steering group to review them.
+- The authority comes from this chain, not from anyone's job title.
 
-Delegated authority: rights.md was approved by the CEO under the board mandate of 20 November 2026 and applied as RFC-P2-0002. The change board holds D05 because it is independent of the person doing the work; the requester has an interest in the change going ahead.
+Why this allocation (source evidence):
+- EVR-P2-0003 (150 changes, July to December 2026, with approval and board-decision timestamps): of 18 high-risk changes, 16 show a different approver and a change board decision one hour before approval.
+- CHG-2026-118 and CHG-2026-144 were approved by their own requesters, with no change board decision.
+- Walkthrough EVR-P2-0004 replays CHG-2026-118: requested by CV0119 at 08:00Z, approved by CV0119 at 08:03Z, "no change board decision recorded", status approved.
+- The one emergency change, CHG-2026-088, shows the permitted pattern: a different approver and a retrospective approval 22 hours after the request. The approval timestamp is what separates it from the two self-approvals.
 
-Accountable and implementer: accountable is the change board (directory group DR-D05-Accountable, mapped to Role-ChangeBoard). Implementer is IT operations under the IT Director.
-
-Proof it now works: RFC-P2-0002 is APPLIED (2026-12-10T05:19:35Z, approved by the CEO) and its post-implementation tests show "high-risk change approved by its own requester, no change board: blocked" and "high-risk change with change board approval: allowed". Check my lab reported "State: rights applied: passed". The tests show the rule is enforced, not just written. The ongoing proof is a periodic change export showing zero high-risk changes without a change board decision.
+Applied portal state (and only to that extent):
+- RFC-P2-0002 "Apply rights.md" was routed to the CEO and approved. Workflow: SUBMITTED, PENDING_APPROVAL, APPROVED, EXECUTING, APPLIED at 2026-12-10T05:19:35Z. Post-implementation check passed.
+- Post-implementation result: DR-D05-Accountable = Role-ChangeBoard.
+- Rule tests: "high-risk change approved by its own requester, no change board: blocked" and "high-risk change with change board approval: allowed".
+- Check my lab: "State: rights applied: passed".
+- I claim the rule is enforced in the Service Desk only on the basis of these records. Submitting the RFC alone, or writing rights.md, would not have shown it.
 
 W2. ONE GAP: GAP-02, NESTED DOMAIN ADMIN PRIVILEGE FOR NORVIK IDENTITIES
 
-Proving requests: EVR-P2-0001 (direct members of Domain Admins as of 2027-01-08) returned seven rows: five Corvant accounts, norvik-admin-1 and a group object, Norvik-Support. EVR-P2-0002 (effective membership, nested groups expanded, same date) returned eight user accounts, including norvik-admin-2 and norvik-admin-3, both "via Norvik-Support". All three Norvik accounts are partner accounts with no employeeID, so none can be joined to the HR roster.
+Precise requests:
+- EVR-P2-0001: Domain Admins, direct members only, as of 2027-01-08. 7 rows: five Corvant accounts, norvik-admin-1, and a group object Norvik-Support.
+- EVR-P2-0002: Domain Admins, effective membership with nested groups expanded, as of 2027-01-08. 8 user accounts, including norvik-admin-2 and norvik-admin-3, both "via Norvik-Support".
+- All three Norvik accounts are partner accounts with no employeeID, so none can be joined to the HR roster.
 
-What the evidence establishes: on 8 January 2027 three external Norvik identities held effective Domain Admin rights, two of them only through a nested group that a direct-member review does not show. No Corvant sponsor or employeeID ties them to an accountable person.
+What the evidence proves:
+- On 8 January 2027, three external Norvik identities held effective Domain Admin rights.
+- Two of them held those rights only through a nested group that a direct-member review does not show.
+- No employeeID or Corvant sponsor ties them to an accountable person.
 
-What it does not establish: it does not show that any Norvik account was misused, logged in or changed anything. It does not by itself show when the access was granted or by whom. Whether the access breached the Norvik contract depends on the contract's access clauses, not on the export. It also says nothing against bg-admin-01, which is the documented, monitored break-glass account and was cleared as an exception, not a finding.
+What remains unverified:
+- That any Norvik account logged in, was used or was misused.
+- When the access was granted, and by whom.
+- Whether it breached the Norvik contract. That depends on the contract's access clauses, not on the export.
+- Membership on dates other than 2027-01-08.
+- Nothing in the export counts against bg-admin-01. It is the documented, monitored break-glass account and was cleared as an exception, not a finding.
 
-Why the correction follows: the problem is a privilege path, not only three names. Removing the direct member alone would have left two identities with Domain Admin rights through Norvik-Support. The correction therefore removed both the direct membership and the nested path, under D08 with Head of Information Security approval (RFC-P2-0006, APPLIED 2026-12-10T06:27:20Z). The post-implementation result shows 5 effective Domain Admin accounts and the nightly bg-admin-01 test passed. The lasting correction is the rule that privileged access reviews always use effective membership with HR reconciliation, so the same path cannot return unnoticed.
+Why the correction follows:
+- The problem is a privilege path, not just three names. Removing only the direct member would have left two identities with Domain Admin rights through Norvik-Support.
+- The correction removed the direct membership, the Norvik-Support nesting and its two member edges, under rights.md D08, with Head of Information Security approval: RFC-P2-0006, APPLIED 2026-12-10T06:27:20Z.
+- Post-implementation result: 5 effective Domain Admin accounts; nightly bg-admin-01 test passed. Check my lab: "State: remediation done: passed".
+- The lasting control is that privileged reviews always use effective membership with HR reconciliation.
+
+POLICY DESIGN VERSUS DEMONSTRATED OPERATION
+
+I separate what has been designed from what has been shown to operate:
+
+1. charter.md: DESIGN ONLY. It is a draft for Board adoption in March 2027. It is not signed and has no effect yet. It does not retroactively validate the 2026 risk acceptances or the inquorate steering group session.
+
+2. rights.md (D01 to D12): APPLIED AS CONFIGURATION, PARTLY DEMONSTRATED.
+- RFC-P2-0002 shows the role groups and approval rules are live.
+- Only D03, D04 and D05 were exercised by rule tests.
+- D01, D02, D06, D10, D11 and D12 are configured, but no live decision has yet tested them.
+
+3. Customer-data escalation (D09): DEMONSTRATED ON A TEST INCIDENT.
+- RFC-P2-0008 was approved by the Head of IS.
+- Test incident TST-0001 reached the CEO and opened the 24-hour customer-notification workflow.
+- Scope limit: this is one synthetic test, not a real incident. INC-2026-027 (EVR-P2-0005: CEO notified 216 hours after detection) predates the rule and is not corrected retroactively.
+
+4. Norvik remediation (D08): DEMONSTRATED. RFC-P2-0006 post-check shows 5 effective Domain Admins and a passing break-glass test. A fresh effective-membership export would confirm this independently of the RFC's own report.
+
+Where material:
+- Scope: every directory finding is as of 2027-01-08.
+- Timestamps: the change findings depend on approval and board-decision timestamps. Without them CHG-2026-088 would look like CHG-2026-118.
+- Acceptance authority: above EUR 50,000 only the CEO may accept risk (D03). The Service Desk now blocks an operations manager, as the EUR 420,000 test showed. The 2026 EUR 180,000 and EUR 420,000 acceptances remain invalid until re-decided by the CEO.
