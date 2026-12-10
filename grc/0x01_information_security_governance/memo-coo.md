@@ -19,9 +19,18 @@ The same records show three places where a decision had no owner with the author
 2. **A customer-data incident that never reached the right person in time.** INC-2026-027 was categorised as customer data from its first event on 1 November 2026. Every event for nine days was routed to operations; the CEO was notified on 10 November, 216 hours after detection, and the history contains no customer-notification event (`EVR-P2-0005`). Halden's schedule requires notice within 24 hours. The ticket was handled, but nobody with authority to notify a customer owned the deadline.
 3. **Privileged access nobody had approved.** On 8 January 2027, three Norvik IT Services accounts held Domain Admin rights, two of them through a nested group that the usual direct-member view does not show (`EVR-P2-0001` compared with `EVR-P2-0002`).
 
-The 2026 acceptances of EUR 180,000 and EUR 420,000 exposures follow the same pattern: they were accepted outside delegated authority (`gaps.csv` GAP-06, GAP-07). Meanwhile the existing steering group met once in six scheduled sessions, without quorum (`gaps.csv` GAP-09), so it could not fill these gaps either.
+Two further problems come from the P2 document pack rather than from a portal export, so I treat them as supporting context, not as proof: the 2026 acceptances of EUR 180,000 and EUR 420,000 exposures outside delegated authority (mail threads; `gaps.csv` GAP-06, GAP-07), and the steering group meeting once in six scheduled sessions without quorum (calendar invitations and minutes; `gaps.csv` GAP-09).
 
 None of these is a failure of effort by your team. They are decisions that an operations meeting is not entitled to take: accepting material risk, overriding a release stop, granting standing privilege to a supplier, or deciding whether to notify a customer.
+
+## 2a. What each piece of evidence proves, and what it does not
+
+| Evidence ID | Source | What it establishes | What it does not establish |
+|---|---|---|---|
+| `EVR-P2-0003` | Service Desk change records, 150 changes, July to December 2026, with approval and board-decision timestamps | 148 of 150 changes had a separate approver. CHG-2026-118 and CHG-2026-144 (high risk) were approved by their own requester with no change board decision. CHG-2026-088 was a permitted emergency retrospective approval | That either self-approved change caused harm, or why the requester approved it |
+| `EVR-P2-0004` | Approval walkthrough of CHG-2026-118 | The recorded path: requested by CV0119 at 08:00Z, approved by CV0119 at 08:03Z, "no change board decision recorded", status approved | Who CV0119 is, or whether the operations meeting discussed the change |
+| `EVR-P2-0005` | Full event history of INC-2026-027 (14 events) | Detection on 2026-11-01 (E01), CEO notified on 2026-11-10 (E14), 216 hours later. Events E01 to E13 were sent only to operations. There is no customer-notification event | When the customer was actually affected, or whether Halden learned of it by another route. A ticket summary alone could not show this delay |
+| `EVR-P2-0001` / `EVR-P2-0002` | Domain Admins as of 2027-01-08: direct members / effective members with nested groups expanded | Three Norvik accounts held Domain Admin rights, two of them only through `Norvik-Support`, which the direct view does not show | That any Norvik account was used or misused |
 
 ## 3. The additional authority you asked about
 
@@ -51,5 +60,4 @@ You asked what extra authority the charter creates. It creates none for itself. 
 
 ## 6. A test you can hold us to
 
-Three months after the Board adopts the charter, request a fresh change-records export from the Service Desk for that period. **If it shows even one high-risk change approved by its own requester or without a change board decision, the charter has not achieved anything and you should say so to the Board.**
-
+Three months after the Board adopts the charter, request a fresh change-records export from the Service Desk for that period. **If it shows even one high-risk change approved by its own requester or without a change board decision, the charter has not achieved anything and you should say so to the Board.
