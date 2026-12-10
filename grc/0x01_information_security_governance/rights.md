@@ -2,6 +2,7 @@
 
 **Owner:** GRC Lead, for Nadia Hartmann, Head of Information Security
 **Authority for this model:** board mandate of 20 November 2026 (security governance to be made clear by end of Q1 2027); model approved by the CEO (Marten Vos) under that mandate; committee powers defined in `charter.md` for Board adoption in March 2027.
+**Applied-state statement:** this file is a proposed policy. I claim that the live directory and Service Desk reflect it **only because all three required proofs exist**: (1) portal approval: RFC-P2-0002 approved by the CEO in the Service Desk workflow; (2) post-implementation check: RFC-P2-0002 status APPLIED with post-implementation check passed and four rule tests as expected; (3) lab state flag: Check my lab "State: rights applied: passed" (`3-flags.txt`). Without any one of these, the policy would be reported as proposed, not applied. Nothing was changed directly in AD, database rows or approval tables. Details are in Part C.
 **Scope:** exactly the twelve decisions supplied in the P2 decision-rights material and listed in the Service Desk change form "Apply rights.md". No decision has been added, merged or renamed.
 
 Each decision below has **one** accountable authority, a **proposer**, a separate **operational executor**, consulted roles, an approval threshold, a required record, an escalation route and the **authority basis** (board mandate, charter section or delegation). A job title on its own is never treated as authorisation.
