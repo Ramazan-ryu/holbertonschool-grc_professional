@@ -7,6 +7,28 @@
 
 Each decision below has **one** accountable authority, a **proposer**, a separate **operational executor**, consulted roles, an approval threshold, a required record, an escalation route, the **authority basis** (board mandate, charter section or delegation) and **traceable live evidence** (RFC or EVR ID). A job title on its own is never treated as authorisation.
 
+
+## Allocation summary (one accountable authority per decision)
+
+Where the accountable authority is a body (Board, Change board, Security steering group), it decides as **one body by a recorded decision under its chair**, never as several individuals. Body names are the role options in the Service Desk change form.
+
+| ID | Decision (as supplied) | Accountable (exactly one) | Proposer | Operational executor |
+|---|---|---|---|---|
+| D01 | Approve annual information security strategy | Board of Directors (one resolution) | Head of Information Security (Nadia Hartmann) | Head of Information Security (Nadia Hartmann) |
+| D02 | Approve exceptions to customer security schedule | General Counsel (Ana Ferreira) | Head of Information Security (Nadia Hartmann) | Head of Information Security (Nadia Hartmann) |
+| D03 | Accept risk exposure above €50,000 | CEO (Marten Vos) | Business risk owner | Business risk owner |
+| D04 | Accept risk exposure up to €50,000 | Operations manager (under current written delegation) | Business risk owner | Business risk owner |
+| D05 | Authorize emergency high-risk production change | Change board (one recorded decision; requester excluded) | Change requester | IT Director (Paolo Ricci) |
+| D06 | Stop a production release with open critical security finding | Head of Information Security (Nadia Hartmann) | Release manager | IT Director (Paolo Ricci) |
+| D07 | Approve routine patch deployment | IT Director (Paolo Ricci) | Patch owner in IT operations | IT operations patch owner |
+| D08 | Approve supplier privileged access renewal | Head of Information Security (Nadia Hartmann) | Named Corvant contract sponsor | IT Director (Paolo Ricci) |
+| D09 | Trigger notification for customer-data incident | Head of Information Security (Nadia Hartmann) | Service Desk incident manager | Service desk manager |
+| D10 | Set quarterly risk reporting direction | Security steering group (one quorate decision, chaired by the CEO) | Head of Information Security (Nadia Hartmann) | CEO (Marten Vos) |
+| D11 | Approve staffing implementation within agreed budget | Head of Information Security (Nadia Hartmann) | Security team lead | HR hiring owner |
+| D12 | Escalate unresolved security-control disagreement | CEO (Marten Vos) | Objecting executive | Executive named in the CEO decision |
+
+For all twelve decisions the accountable authority is different from the proposer. In D01 and D02 the Head of Information Security both proposes and executes, but never approves. In D03 and D04 the business risk owner proposes and executes, but the CEO or operations manager approves.
+
 ---
 
 ## Part A. Catalogue
@@ -62,7 +84,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 ### D05 · Authorize emergency high-risk production change
 - **Accountable (one):** Change board (emergency session)
 - **Proposer:** change requester
-- **Operational executor:** IT operations under the IT Director
+- **Operational executor:** IT Director (Paolo Ricci), through IT operations
 - **Consulted:** Head of Information Security, service owner
 - **Approval threshold:** every high-risk or emergency change. The requester can never approve. Emergency changes may be approved retrospectively only by a different approver within the procedure window.
 - **Required record:** change record with approver, approval timestamp and change board decision
@@ -74,7 +96,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 ### D06 · Stop a production release with open critical security finding
 - **Accountable (one):** Head of Information Security
 - **Proposer:** release manager or security testing (reports the finding)
-- **Operational executor:** IT Director (halts the deployment)
+- **Operational executor:** IT Director (Paolo Ricci), who halts the deployment
 - **Consulted:** COO, IT Director
 - **Approval threshold:** any open critical finding at the release gate
 - **Required record:** release-stop record with finding ID, decision time and decision-maker
@@ -86,7 +108,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 ### D07 · Approve routine patch deployment
 - **Accountable (one):** IT Director
 - **Proposer:** patch owner in IT operations
-- **Operational executor:** IT operations
+- **Operational executor:** IT operations patch owner
 - **Consulted:** service owner
 - **Approval threshold:** pre-approved standard changes only
 - **Required record:** standard change record
@@ -98,7 +120,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 ### D08 · Approve supplier privileged access renewal
 - **Accountable (one):** Head of Information Security
 - **Proposer:** named Corvant contract sponsor
-- **Operational executor:** IT Director's identity team (grants and removes access)
+- **Operational executor:** IT Director (Paolo Ricci), whose identity team grants and removes access
 - **Consulted:** IT Director, General Counsel
 - **Approval threshold:** every renewal; access is time-bound and checked against effective membership
 - **Required record:** access record with sponsor, contract reference, expiry and an effective-membership export ID
@@ -110,7 +132,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 ### D09 · Trigger notification for customer-data incident
 - **Accountable (one):** Head of Information Security
 - **Proposer:** Service Desk incident manager (classifies the incident)
-- **Operational executor:** Service Desk incident workflow
+- **Operational executor:** Service desk manager, through the Service Desk incident workflow
 - **Consulted:** General Counsel
 - **Approval threshold:** any confirmed or suspected customer-data incident; CEO escalation within 4 hours and customer notice within 24 hours of detection
 - **Required record:** event log with detection, classification, escalation, recipient, decision and notice outcome
@@ -122,7 +144,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 ### D10 · Set quarterly risk reporting direction
 - **Accountable (one):** Security steering group
 - **Proposer:** Head of Information Security
-- **Operational executor:** CEO and executive team (report back as directed)
+- **Operational executor:** CEO (Marten Vos), who makes the executive team report back as directed
 - **Consulted:** CEO, CFO, General Counsel
 - **Approval threshold:** quarterly; valid only at a quorate meeting or by written resolution
 - **Required record:** committee minute stating the required measures, owners and deadlines
@@ -134,7 +156,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 ### D11 · Approve staffing implementation within agreed budget
 - **Accountable (one):** Head of Information Security
 - **Proposer:** security team leads
-- **Operational executor:** HR, on the Head of Information Security's decision
+- **Operational executor:** HR hiring owner, on the Head of Information Security's decision
 - **Consulted:** CFO (budget check)
 - **Approval threshold:** within the budget already approved
 - **Required record:** staffing decision referencing the budget line
