@@ -56,14 +56,31 @@ Selected total €720,000; deferred total €355,000; all twelve = €1,075,000.
 
 ## 5. Deferrals
 
-Rule (P1-D12): a significant deferral is accepted by an executive within that role's authority, with documented exposure and a follow-up review date. A technical team cannot accept material retained exposure (P1-D08). None of the deferred items is a Halden obligation.
+**Decision path for every deferral.** Rule (P1-D12): a significant deferral is accepted by an executive within that role's authority, with documented exposure and a follow-up review date. A technical team cannot accept material retained exposure (P1-D08), so the Head of IS and IT Director only report. The CEO is the accountable decision role because D12 gives the CEO coordination of executive commitments. **Authority caveat:** D12 sets no monetary or risk-level limit for the CEO, and the board retains oversight of security strategy; each CEO acceptance is therefore conditional on board confirmation on 20 November 2026. If the board does not confirm, the item returns to the CFO for a funding decision. None of the deferred items is a Halden obligation (H1–H4 are funded in section 3).
 
-| Deferred initiative | Accountable decision role | Authority caveat | Retained exposure | Review date |
-|---|---|---|---|---|
-| CV-I09 Backup recovery validation (€105,000) | CEO | D12 gives the CEO executive coordination but sets no monetary limit; the board is informed at the 20 Nov 2026 meeting and may reverse the decision. | Corvant cannot prove it can restore critical systems in time after an outage or ransomware event. | 30 Jun 2027 |
-| CV-I10 Vulnerability reporting and remediation (€110,000) | CEO | As above; IT Director (implementer, D12) reports interim patch status but does not accept the risk. | Unpatched weaknesses may stay unseen because monthly reporting does not cover the full system population. | 30 Jun 2027 |
-| CV-I11 Awareness behaviour programme (€65,000) | CEO | As above; Head of IS (proposes and monitors, D12) tracks phishing reports but does not accept the risk. | Staff may keep missing or not reporting phishing, and incident trends will not be measured by population. | 30 Jun 2027 |
-| CV-I12 External assurance review (€75,000) | CEO, reported to the board | The board retains oversight of security strategy (D12), so this deferral is presented to the board for explicit confirmation. | The board and Halden must rely on internal evidence only, without an independent opinion on control effectiveness. | After the first two CV-I07 quarterly reports |
+**CV-I09 — Backup recovery validation (€105,000), deferred**
+- Accountable decision role: CEO, within executive-coordination authority (D12), subject to board confirmation on 20 Nov 2026. IT Director reports; does not accept.
+- Retained exposure: For year one, Corvant has no tested restore of its dispatch and warehouse systems, so recovery time after an outage like COR-INC-080 (P1-D06) cannot be proven.
+- Interim measure: IT Director documents the manual dispatch procedure used in COR-INC-080.
+- Review: 30 June 2027, or earlier after any outage longer than one working day.
+
+**CV-I10 — Vulnerability reporting and remediation (€110,000), deferred**
+- Accountable decision role: CEO, within executive-coordination authority (D12), subject to board confirmation on 20 Nov 2026. IT Director reports; does not accept.
+- Retained exposure: Until 30 June 2027, missing patches on servers and endpoints outside the current report scope may go undetected, because no population-aware monthly patch report exists.
+- Interim measure: IT Director reports critical vendor advisories to the CV-I07 steering group monthly.
+- Review: 30 June 2027.
+
+**CV-I11 — Awareness behaviour programme (€65,000), deferred**
+- Accountable decision role: CEO, within executive-coordination authority (D12), subject to board confirmation on 20 Nov 2026. Head of IS monitors; does not accept.
+- Retained exposure: For year one, office and warehouse staff receive no targeted phishing training, and reported incidents cannot be compared by population to show whether behaviour improves.
+- Interim measure: Head of IS reports phishing incidents by OU in the CV-I07 quarterly report.
+- Review: 30 June 2027.
+
+**CV-I12 — External assurance review (€75,000), deferred**
+- Accountable decision role: CEO proposes; the board confirms explicitly on 20 Nov 2026, because the board retains oversight of security strategy (D12). Head of IS reports; does not accept.
+- Retained exposure: For year one, the H1–H4 evidence sent to Halden and the board will be internally produced only, with no independent opinion, which leaves open the evidence limitation internal audit raised in P1-D05.
+- Interim measure: internal audit samples the H1–H4 evidence packs before they are sent to Halden.
+- Review: after the first two CV-I07 quarterly board reports.
 
 ## 6. Change from `bet.md`
 
