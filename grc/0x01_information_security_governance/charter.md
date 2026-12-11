@@ -2,10 +2,26 @@
 
 **Submitted to:** Board of Directors, March 2027 meeting
 **Prepared by:** GRC Lead, for Nadia Hartmann, Head of Information Security, sponsored by Marten Vos, CEO
-**Mandate source:** Board strategy decision of 20 November 2026 requiring clear security governance by the end of Q1 2027
+**Mandate source:** Board resolution of 20 November 2026 (P2-D06), which requested a Security Governance Charter with decision rights, escalation, quorum, regular monitoring and authorities by the March 2027 board meeting, and did not authorize self-approval of changes or manager-only acceptance of high material risks
 **Companion document:** `rights.md` (decision-rights catalogue D01 to D12, applied in the Service Desk as RFC-P2-0002)
 
 ---
+
+
+## 0. What this charter replaces
+
+The board secretary's template (P2-D10) is marked "template, not approved" and deliberately models poor governance. The existing draft steering charter (P2-D04) has no binding quorum or decision-recording rule. This charter replaces their weak clauses as follows:
+
+| Template clause (P2-D10) | Problem | Replaced by |
+|---|---|---|
+| Purpose: "review all tickets and direct IT daily" | Turns governance into operations | s.1: evaluate, direct and monitor; operations stay with management |
+| Chair: IT Director | The operator would oversee his own work | s.4: CEO chairs; CFO deputy; independent challenge member |
+| Membership: "one representative chosen by IT" | No executive authority, no independence | s.4: named executives with votes and named alternates |
+| Quorum: "any attendee" | One person can bind the company | s.5: four voting members incl. chair or deputy and one non-proposer |
+| Frequency: "whenever convenient" | Five of six 2026 sessions were cancelled (calendar STEER-2026-01 to -06) | s.6: monthly, urgent meetings, written resolutions |
+| Risk acceptance: "any department manager may approve any risk" | Contradicts the EUR 50,000 ceiling in P2-D03 | s.3 and s.10: above EUR 50,000 only the CEO (rights.md D03) |
+| Release: "go-live deadlines override all security concerns" | How REL-2026-044 shipped with an open critical finding (P2-D11) | s.10: release stop by Head of IS (D06); CEO override only with recorded D03 acceptance |
+| Reporting: "no board report required" | Board cannot monitor | s.8 and s.11: quarterly oversight pack to the Board |
 
 ## 1. Purpose
 
@@ -55,7 +71,7 @@ Where `rights.md` names an individual as accountable (for example the CEO for D0
 - An inquorate meeting may discuss and gather information. It **cannot** take decisions, accept risk or approve exceptions. Its notes must be headed "No quorum: no decisions taken".
 - A decision is valid only when it is taken at a quorate meeting or by written resolution (section 6), and recorded in the minutes with: decision ID, decision text, authority used (`rights.md` row), evidence considered (evidence IDs), votes, declared conflicts, owner and deadline.
 
-**Lesson from the record.** In 2026 the existing steering group had six sessions scheduled; five were cancelled and the only one held lacked quorum (`gaps.csv` GAP-09). Under this charter, that pattern cannot leave a decision untaken: section 9 moves any item still undecided after one inquorate or cancelled meeting to the CEO or the Board.
+**Lesson from the record.** In 2026 the existing steering group had six sessions scheduled (15 July to 2 December). Five were cancelled with no minutes, and the only one held, on 9 September 2026, lacked quorum and recorded no risk decision (calendar STEER-2026-01 to -06; P2-D04; `gaps.csv` GAP-09). Under this charter, that pattern cannot leave a decision untaken: section 9 moves any item still undecided after one inquorate or cancelled meeting to the CEO or the Board.
 
 **No retroactive effect.** This charter applies to decisions taken after its adoption by the Board. It does not validate any earlier decision taken without quorum or outside delegated authority, including the 2026 acceptances of EUR 180,000 and EUR 420,000 exposures (`gaps.csv` GAP-06, GAP-07). Any such decision still relied upon must be re-submitted to the competent authority and recorded as a new decision.
 

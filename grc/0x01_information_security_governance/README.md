@@ -17,6 +17,27 @@ All operational evidence comes from the Service Desk Portal on `CORVANT-SRV01` (
 | RFC-P2-0008 | Change: Customer-data incident escalation rule | Approved by Head of IS; APPLIED 2026-12-10T07:48:25Z; test incident TST-0001 reached Head of IS (level 2), CEO escalation at T0+4h, customer-notification workflow opened due T0+24h; highest level 3 | escalation.drawio, 6-flags.txt |
 | RFC-P2-0006 | Change: Remove accounts from privileged groups | Removed norvik-admin-1, Norvik-Support nesting and its two members; approved by Head of IS; APPLIED; 5 effective Domain Admins; bg-admin-01 test passed | gaps.csv, audit.txt, 7-flags.txt |
 
+## P2 document pack (claims tested against the portal)
+
+| Reference | Document | Used in |
+|---|---|---|
+| P2-D01 | Information security policy v2.1, s.4 and s.6 | gaps.csv, rights.md, audit.txt |
+| P2-D02 | Organisation chart, January 2027 | gaps.csv, rights.md |
+| P2-D03 | Delegation of authority schedule v2026-09 (EUR 50,000 ceiling) | gaps.csv, rights.md, charter.md, audit.txt |
+| P2-D04 | Steering group draft charter and minutes | gaps.csv, charter.md |
+| P2-D05 | Weekly operations meeting notes | gaps.csv, memo-coo.md |
+| P2-D06 | Board minutes extract, 20 November 2026 | rights.md, charter.md, audit.txt |
+| P2-D07 | Norvik IT Services access clauses | gaps.csv, rights.md, audit.txt |
+| P2-D08 | Break-glass account procedure (bg-admin-01) | gaps.csv, audit.txt |
+| P2-D09 | Halden follow-up and security schedule (24-hour notice) | gaps.csv, rights.md |
+| P2-D10 | Board secretary charter template (flawed) | charter.md s.0 |
+| P2-D11 | Transport management release record REL-2026-044 | gaps.csv, rights.md, charter.md, memo-coo.md |
+| JD01–JD06 | Job descriptions | rights.md, gaps.csv, memo-coo.md |
+| mail/ | Risk acceptance EUR 180,000 (22 Sep 2026) and EUR 420,000 (16 Oct 2026) | gaps.csv, memo-coo.md |
+| calendar/ | STEER-2026-01 to -06 | gaps.csv, charter.md |
+| data/ | hr_roster.csv (380 rows), decision_rights_catalogue.csv (D01–D12) | gaps.csv, rights.md |
+| transfer/ | K01–K03 Kessler Gears | transfer.md |
+
 ## Files
 
 | File | Task | Description | Evidence behind it |
@@ -31,5 +52,5 @@ All operational evidence comes from the Service Desk Portal on `CORVANT-SRV01` (
 | `6-flags.txt` | 6 | Check my lab token for "State: escalation live" | RFC-P2-0008, test incident TST-0001 |
 | `7-flags.txt` | 7 | Check my lab token for "State: remediation done" | RFC-P2-0006 |
 | `memo-coo.md` | 8 | Reply to the COO: what the operations meeting does well, what it cannot decide, the division of work, the interface and a measurable three-month test | EVR-P2-0001 to EVR-P2-0005 |
-| `transfer.md` | 9 | Decision-rights method applied to Kessler Gears | Transfer pack K01 to K03 |
+| `transfer.md` | 9 | Five Kessler Gears issues (CH-41, CH-52, RSK-07, INC-13, missing decision-rights schedule) with recommender, accountable authority, executor and escalation; no imported threshold; 50-word first change | K01, K02, K03 |
 | `audit.txt` | 10 | Prepared answers for the Halden audit interview: one allocation (D05) and one gap (GAP-02) | EVR-P2-0001 to EVR-P2-0004, RFC-P2-0002, RFC-P2-0006 |

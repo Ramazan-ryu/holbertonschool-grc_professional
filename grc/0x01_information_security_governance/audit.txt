@@ -12,7 +12,9 @@ Allocation (rights.md D05): the change board is the single accountable authority
 - Escalation: the CEO, if the change board cannot convene in time.
 
 Delegated authority and its source:
-- The board's strategy decision of 20 November 2026 mandates clear security governance by the end of Q1 2027.
+- Board resolution of 20 November 2026 (P2-D06) requested a charter with decision rights by the March 2027 board and did not authorize self-approval of changes.
+- Delegation of authority schedule v2026-09 (P2-D03): high-risk production changes need independent change-board approval, except under the documented retrospective emergency procedure.
+- Information security policy v2.1 s.4 (P2-D01): a requester may not be the sole final approver of the same high-risk request.
 - Under that mandate the CEO approved the decision-rights model in rights.md.
 - charter.md s.3 and s.10 (for Board adoption in March 2027) place high-risk and emergency changes with the change board and require the Security steering group to review them.
 - The authority comes from this chain, not from anyone's job title.
@@ -45,9 +47,9 @@ What the evidence proves:
 What remains unverified:
 - That any Norvik account logged in, was used or was misused.
 - When the access was granted, and by whom.
-- Whether it breached the Norvik contract. That depends on the contract's access clauses, not on the export.
+- Contract position: the Norvik access clauses (P2-D07) say supplier access must be sponsored and attributable and give no permanent unconstrained Domain Admin privileges. The export shows the privilege; the clauses show it was not authorised by the contract. Neither shows who granted it.
 - Membership on dates other than 2027-01-08.
-- Nothing in the export counts against bg-admin-01. It is the documented, monitored break-glass account and was cleared as an exception, not a finding.
+- Nothing in the export counts against bg-admin-01. The break-glass procedure (P2-D08) documents it as sealed, monitored and tested nightly, so it was cleared as an exception, not a finding.
 
 Why the correction follows:
 - The problem is a privilege path, not just three names. Removing only the direct member would have left two identities with Domain Admin rights through Norvik-Support.

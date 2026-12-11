@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Corvant Synthetic Lab//EN
+BEGIN:VEVENT
+UID:STEER-2026-03@corvant.example
+DTSTAMP:20270112T090000Z
+DTSTART;VALUE=DATE:20260909
+SUMMARY:Security steering group meeting
+STATUS:CONFIRMED
+DESCRIPTION:Held without quorum; no risk decision recorded
+END:VEVENT
+END:VCALENDAR

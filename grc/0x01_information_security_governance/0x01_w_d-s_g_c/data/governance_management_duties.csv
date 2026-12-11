@@ -1,0 +1,11 @@
+duty_id,statement
+T01,Set acceptable enterprise cyber risk appetite
+T02,Schedule a routine patch job
+T03,Review whether management has effective incident escalation
+T04,Configure a firewall change
+T05,Approve enterprise risk oversight reports
+T06,Reassign a support ticket
+T07,Direct management to close a customer obligation gap
+T08,Restore a file from backup
+T09,Monitor enterprise security programme performance
+T10,Create individual user accounts

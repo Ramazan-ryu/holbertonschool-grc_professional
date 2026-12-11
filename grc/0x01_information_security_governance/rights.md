@@ -3,7 +3,7 @@
 **Owner:** GRC Lead, for Nadia Hartmann, Head of Information Security
 **Authority for this model:** board mandate of 20 November 2026 (security governance to be made clear by end of Q1 2027); model approved by the CEO (Marten Vos) under that mandate; committee powers defined in `charter.md` for Board adoption in March 2027.
 **Applied-state statement:** this file is a proposed policy. I claim that the live directory and Service Desk reflect it **only because all three required proofs exist**: (1) portal approval: RFC-P2-0002 approved by the CEO in the Service Desk workflow; (2) post-implementation check: RFC-P2-0002 status APPLIED with post-implementation check passed and four rule tests as expected; (3) lab state flag: Check my lab "State: rights applied: passed" (`3-flags.txt`). Without any one of these, the policy would be reported as proposed, not applied. Nothing was changed directly in AD, database rows or approval tables. Details are in Part C.
-**Scope:** exactly the twelve decisions supplied in the P2 decision-rights material and listed in the Service Desk change form "Apply rights.md". No decision has been added, merged or renamed.
+**Scope:** exactly the twelve decisions supplied in `data/decision_rights_catalogue.csv` (P2 pack) and listed in the Service Desk change form "Apply rights.md". No decision has been added, merged or renamed.
 
 Each decision below has **one** accountable authority, a **proposer**, a separate **operational executor**, consulted roles, an approval threshold, a required record, an escalation route, the **authority basis** (board mandate, charter section or delegation) and **traceable live evidence** (RFC or EVR ID). A job title on its own is never treated as authorisation.
 
@@ -19,7 +19,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** once a year, and on any material change; Board resolution
 - **Required record:** Board minute citing the approved strategy version
 - **Escalation route:** none above the Board
-- **Authority basis:** board mandate 20 Nov 2026; `charter.md` s.3 reserves strategy approval to the Board
+- **Authority basis:** board mandate 20 Nov 2026; `charter.md` s.3 reserves strategy approval to the Board; board resolution P2-D06 (20 Nov 2026) requests a Security Governance Charter with decision rights by the March 2027 board; P2-D03 (board retains oversight of enterprise risk appetite)
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D01-Accountable = Role-Board; no live event exists yet for this decision; the record above is what each decision must leave
 - **Why:** setting direction is a governance act; management drafts and executes but cannot approve its own strategy
 
@@ -31,7 +31,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** any deviation from a contractual customer security schedule (for example Halden)
 - **Required record:** exception register entry with expiry date and customer impact
 - **Escalation route:** CEO when the exception is material or the customer must be told
-- **Authority basis:** board mandate; `charter.md` s.3 and s.7 (exception register)
+- **Authority basis:** board mandate; `charter.md` s.3 and s.7 (exception register); P2-D03 (board retains oversight of material customer commitments; no binding contractual duty may be waived by a manager); JD05 (General Counsel interprets customer notification contracts); P2-D09 (Halden schedule)
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D02-Accountable = Role-GeneralCounsel; no live event exists yet for this decision; the record above is what each decision must leave
 - **Why:** a deviation from a customer contract is a legal commitment; the security function proposes because it owns the controls, but cannot approve its own exception
 
@@ -43,9 +43,9 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** any exposure above €50,000, or any acceptance relying on an expired delegation
 - **Required record:** risk register acceptance with amount, rationale, expiry and approver
 - **Escalation route:** Board of Directors when the exposure exceeds the Board's risk appetite
-- **Authority basis:** board mandate; `charter.md` s.3 and s.10; €50,000 delegation limit loaded as a Service Desk rule by RFC-P2-0002
+- **Authority basis:** board mandate; `charter.md` s.3 and s.10; €50,000 delegation limit loaded as a Service Desk rule by RFC-P2-0002; P2-D03 delegation schedule v2026-09 (above EUR 50,000 requires an appropriately authorized executive decision); P2-D06 (no manager-only acceptance of high material risks); JD01 (CEO accountable for risk decisions delegated by the board)
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D03-Accountable = Role-CEO; rule test in RFC-P2-0002: EUR 420,000 accepted by an operations manager = blocked
-- **Why:** the €180,000 and €420,000 exposures were accepted outside delegated authority (`gaps.csv` GAP-06, GAP-07). The CFO is consulted so that financial authority stays visible.
+- **Why:** the €180,000 exposure was accepted by an operations manager "without CEO referral" (mail of 22 Sep 2026) and the €420,000 exposure by a regional operations manager with "no board escalation" (mail of 16 Oct 2026), both above the P2-D03 ceiling (`gaps.csv` GAP-06, GAP-07). The CFO is consulted so that financial authority stays visible.
 
 ### D04 · Accept risk exposure up to €50,000
 - **Accountable (one):** Operations manager
@@ -55,7 +55,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** exposure of €50,000 or less, and only under a current written delegation
 - **Required record:** risk register acceptance with expiry
 - **Escalation route:** D03 (CEO) if the delegation has expired or the amount is uncertain
-- **Authority basis:** written delegation limited to €50,000 by this model; `charter.md` s.3 (left with management, reported to the Group)
+- **Authority basis:** written delegation limited to €50,000 by this model; `charter.md` s.3 (left with management, reported to the Group); P2-D03 (operational managers may accept up to EUR 50,000 provided no binding contractual duty is waived)
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D04-Accountable = Role-OperationsManager; rule test in RFC-P2-0002: EUR 40,000 accepted by an operations manager = allowed
 - **Why:** low-value acceptance is a management decision that needs speed, but an expired delegation can never be used
 
@@ -67,7 +67,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** every high-risk or emergency change. The requester can never approve. Emergency changes may be approved retrospectively only by a different approver within the procedure window.
 - **Required record:** change record with approver, approval timestamp and change board decision
 - **Escalation route:** CEO if the change board cannot convene in time
-- **Authority basis:** board mandate; `charter.md` s.3 and s.10
+- **Authority basis:** board mandate; `charter.md` s.3 and s.10; P2-D01 policy s.4 (requester may not be sole final approver); P2-D03 (independent change-board approval except documented retrospective emergency procedure)
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D05-Accountable = Role-ChangeBoard; rule tests in RFC-P2-0002: self-approved high-risk change without change board = blocked, with change board = allowed; baseline evidence EVR-P2-0003 and EVR-P2-0004
 - **Why:** `EVR-P2-0003` and walkthrough `EVR-P2-0004` show CHG-2026-118 and CHG-2026-144 approved by their own requesters with no change board decision (`gaps.csv` GAP-04, GAP-05). CHG-2026-088 shows the permitted emergency pattern (EXC-02).
 
@@ -79,9 +79,9 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** any open critical finding at the release gate
 - **Required record:** release-stop record with finding ID, decision time and decision-maker
 - **Escalation route:** CEO under D12; the CEO alone may override, and only by recording a D03 risk acceptance
-- **Authority basis:** board mandate; `charter.md` s.9 (objection route)
+- **Authority basis:** board mandate; `charter.md` s.9 (objection route); P2-D11 (REL-2026-044 shipped because no role was empowered to stop it); P2-D02 (no charter resolves release-gate disputes); JD02 (Head of IS establishes security requirements)
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D06-Accountable = Role-HeadOfIS; no live event exists yet for this decision; the record above is what each decision must leave
-- **Why:** one named authority is needed, independent of delivery pressure (`gaps.csv` GAP-10)
+- **Why:** REL-2026-044 shipped on 19 Dec 2026 with a critical finding open because no role could stop it (P2-D11; `gaps.csv` GAP-10). One named authority is needed, independent of delivery pressure.
 
 ### D07 · Approve routine patch deployment
 - **Accountable (one):** IT Director
@@ -91,7 +91,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** pre-approved standard changes only
 - **Required record:** standard change record
 - **Escalation route:** change board (D05) if the patch is reclassified as high risk
-- **Authority basis:** delegation to the IT Director for pre-approved standard changes; `charter.md` s.3
+- **Authority basis:** delegation to the IT Director for pre-approved standard changes; `charter.md` s.3; JD03 (IT Director owns technical implementation subject to approval controls)
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D07-Accountable = Role-ITDirector; baseline evidence EVR-P2-0003 (131 standard changes)
 - **Why:** routine patching is management, not governance; 131 of the 150 changes in `EVR-P2-0003` are standard
 
@@ -103,7 +103,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** every renewal; access is time-bound and checked against effective membership
 - **Required record:** access record with sponsor, contract reference, expiry and an effective-membership export ID
 - **Escalation route:** CEO if a sponsor insists on access the Head of IS refuses
-- **Authority basis:** board mandate; `charter.md` s.3 and s.11
+- **Authority basis:** board mandate; `charter.md` s.3 and s.11; P2-D07 Norvik clauses (sponsored, attributable, withdrawn when unnecessary; no permanent Domain Admin); P2-D01 policy s.6 (named authorization and periodic review); P2-D08 (break-glass is not a blanket approval for supplier identities)
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D08-Accountable = Role-HeadOfIS; remediation under this right: RFC-P2-0006 approved by Head of IS (effective Domain Admins 5, bg-admin-01 test passed); baseline evidence EVR-P2-0001 and EVR-P2-0002
 - **Why:** `EVR-P2-0002` shows three Norvik identities with Domain Admin rights, two of them through `Norvik-Support`, and no employeeID (`gaps.csv` GAP-01 to GAP-03)
 
@@ -115,7 +115,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** any confirmed or suspected customer-data incident; CEO escalation within 4 hours and customer notice within 24 hours of detection
 - **Required record:** event log with detection, classification, escalation, recipient, decision and notice outcome
 - **Escalation route:** CEO immediately; Board at its next meeting
-- **Authority basis:** board mandate; `charter.md` s.10 and s.11
+- **Authority basis:** board mandate; `charter.md` s.10 and s.11; P2-D01 policy s.6 (escalation to accountable security and executive decision makers); P2-D09 (24-hour customer notice); JD05 (General Counsel advises on incident clocks)
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D09-Accountable = Role-HeadOfIS; rule applied by RFC-P2-0008 approved by Head of IS (test TST-0001 reached CEO, 24h customer workflow opened); baseline evidence EVR-P2-0005
 - **Why:** `EVR-P2-0005` shows INC-2026-027 detected on 2026-11-01 and the CEO notified on 2026-11-10, with no customer-notification event (`gaps.csv` GAP-08). Telling the CEO is not notifying the customer. The timed rule was applied by RFC-P2-0008, approved by the Head of IS; test incident TST-0001 reached the CEO and opened the 24-hour customer-notification workflow.
 
@@ -127,7 +127,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** quarterly; valid only at a quorate meeting or by written resolution
 - **Required record:** committee minute stating the required measures, owners and deadlines
 - **Escalation route:** Board of Directors if quorum fails or management misses a direction twice
-- **Authority basis:** board mandate; `charter.md` s.3 delegates reporting direction to the Group
+- **Authority basis:** board mandate; `charter.md` s.3 delegates reporting direction to the Group; P2-D06 (charter with regular monitoring); P2-D04 (previous draft had no binding quorum); calendar STEER-2026-01 to -06
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D10-Accountable = Role-SteeringGroup; no live event exists yet for this decision; the record above is what each decision must leave
 - **Why:** requiring management to report is the "monitor" act of governance. The previous group met once in six sessions without quorum (`gaps.csv` GAP-09).
 
@@ -139,7 +139,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** within the budget already approved
 - **Required record:** staffing decision referencing the budget line
 - **Escalation route:** CFO and CEO if the budget would be exceeded
-- **Authority basis:** delegation within the budget approved by the Board; `charter.md` s.3
+- **Authority basis:** delegation within the budget approved by the Board; `charter.md` s.3; JD04 (CFO certifies budgets)
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D11-Accountable = Role-HeadOfIS; no live event exists yet for this decision; the record above is what each decision must leave
 - **Why:** hiring within an approved budget is implementation; the CFO checks the budget but does not decide
 
@@ -151,7 +151,7 @@ Each decision below has **one** accountable authority, a **proposer**, a separat
 - **Approval threshold:** a disagreement not resolved at the Group within one cycle, or one that blocks a release or incident deadline
 - **Required record:** decision record with options considered and the outcome
 - **Escalation route:** Board of Directors if the CEO is a party or the exposure exceeds appetite
-- **Authority basis:** board mandate; `charter.md` s.9
+- **Authority basis:** board mandate; `charter.md` s.9; P2-D02 (no charter currently resolves disputes between delivery and security); JD06 (COO has no unilateral authority to waive board risk standards)
 - **Traceable live evidence:** RFC-P2-0002 post-implementation result DR-D12-Accountable = Role-CEO; no live event exists yet for this decision; the record above is what each decision must leave
 - **Why:** a party to a disagreement cannot settle it (`gaps.csv` GAP-11)
 

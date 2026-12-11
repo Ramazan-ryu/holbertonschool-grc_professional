@@ -1,0 +1,13 @@
+decision_id,decision,category,accountable_role,responsible_role,consulted_roles,informed_roles
+D01,Approve annual information security strategy,Strategic,,,,
+D02,Approve exceptions to customer security schedule,Strategic,,,,
+D03,"Accept risk exposure above €50,000",Risk,,,,
+D04,"Accept risk exposure up to €50,000",Risk,,,,
+D05,Authorize emergency high-risk production change,Change,,,,
+D06,Stop a production release with open critical security finding,Release,,,,
+D07,Approve routine patch deployment,Operations,,,,
+D08,Approve supplier privileged access renewal,Access,,,,
+D09,Trigger notification for customer-data incident,Incident,,,,
+D10,Set quarterly risk reporting direction,Governance,,,,
+D11,Approve staffing implementation within agreed budget,Operations,,,,
+D12,Escalate unresolved security-control disagreement,Governance,,,,
