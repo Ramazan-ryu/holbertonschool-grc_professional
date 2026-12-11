@@ -14,20 +14,20 @@ Where the accountable authority is a body (Board, Change board, Security steerin
 
 | ID | Decision (as supplied) | Accountable (exactly one) | Proposer | Operational executor |
 |---|---|---|---|---|
-| D01 | Approve annual information security strategy | Board of Directors (one resolution) | Head of Information Security (Nadia Hartmann) | Head of Information Security (Nadia Hartmann) |
-| D02 | Approve exceptions to customer security schedule | General Counsel (Ana Ferreira) | Head of Information Security (Nadia Hartmann) | Head of Information Security (Nadia Hartmann) |
-| D03 | Accept risk exposure above €50,000 | CEO (Marten Vos) | Business risk owner | Business risk owner |
-| D04 | Accept risk exposure up to €50,000 | Operations manager (under current written delegation) | Business risk owner | Business risk owner |
+| D01 | Approve annual information security strategy | Board of Directors (one resolution) | CEO (Marten Vos), presenting the Head of IS draft | Head of Information Security (Nadia Hartmann) |
+| D02 | Approve exceptions to customer security schedule | General Counsel (Ana Ferreira) | Customer account owner requesting the exception | Head of Information Security (Nadia Hartmann) |
+| D03 | Accept risk exposure above €50,000 | CEO (Marten Vos) | Head of Information Security (Nadia Hartmann) | Business risk owner |
+| D04 | Accept risk exposure up to €50,000 | Operations manager (under current written delegation) | Head of Information Security (Nadia Hartmann) | Business risk owner |
 | D05 | Authorize emergency high-risk production change | Change board (one recorded decision; requester excluded) | Change requester | IT Director (Paolo Ricci) |
 | D06 | Stop a production release with open critical security finding | Head of Information Security (Nadia Hartmann) | Release manager | IT Director (Paolo Ricci) |
-| D07 | Approve routine patch deployment | IT Director (Paolo Ricci) | Patch owner in IT operations | IT operations patch owner |
+| D07 | Approve routine patch deployment | IT Director (Paolo Ricci) | Vulnerability management owner | IT operations engineer |
 | D08 | Approve supplier privileged access renewal | Head of Information Security (Nadia Hartmann) | Named Corvant contract sponsor | IT Director (Paolo Ricci) |
 | D09 | Trigger notification for customer-data incident | Head of Information Security (Nadia Hartmann) | Service Desk incident manager | Service desk manager |
 | D10 | Set quarterly risk reporting direction | Security steering group (one quorate decision, chaired by the CEO) | Head of Information Security (Nadia Hartmann) | CEO (Marten Vos) |
 | D11 | Approve staffing implementation within agreed budget | Head of Information Security (Nadia Hartmann) | Security team lead | HR hiring owner |
 | D12 | Escalate unresolved security-control disagreement | CEO (Marten Vos) | Objecting executive | Executive named in the CEO decision |
 
-For all twelve decisions the accountable authority is different from the proposer. In D01 and D02 the Head of Information Security both proposes and executes, but never approves. In D03 and D04 the business risk owner proposes and executes, but the CEO or operations manager approves.
+For all twelve decisions the accountable authority, the proposer and the operational executor are three different roles. No role approves its own proposal, and no executor approves its own work.
 
 ---
 
@@ -35,8 +35,8 @@ For all twelve decisions the accountable authority is different from the propose
 
 ### D01 · Approve annual information security strategy
 - **Accountable (one):** Board of Directors
-- **Proposer:** Head of Information Security, presented through the CEO
-- **Operational executor:** Head of Information Security (executes the approved strategy)
+- **Proposer:** CEO (Marten Vos), presenting the strategy drafted by the Head of Information Security
+- **Operational executor:** Head of Information Security (Nadia Hartmann), who executes the approved strategy
 - **Consulted:** CEO, CFO, COO, General Counsel, IT Director
 - **Approval threshold:** once a year, and on any material change; Board resolution
 - **Required record:** Board minute citing the approved strategy version
@@ -47,9 +47,9 @@ For all twelve decisions the accountable authority is different from the propose
 
 ### D02 · Approve exceptions to customer security schedule
 - **Accountable (one):** General Counsel
-- **Proposer:** Head of Information Security
-- **Operational executor:** Head of Information Security (operates the compensating controls)
-- **Consulted:** CEO, COO, customer account owner
+- **Proposer:** customer account owner who needs the exception
+- **Operational executor:** Head of Information Security (Nadia Hartmann), who operates the compensating controls
+- **Consulted:** CEO, COO, Head of Information Security
 - **Approval threshold:** any deviation from a contractual customer security schedule (for example Halden)
 - **Required record:** exception register entry with expiry date and customer impact
 - **Escalation route:** CEO when the exception is material or the customer must be told
@@ -59,9 +59,9 @@ For all twelve decisions the accountable authority is different from the propose
 
 ### D03 · Accept risk exposure above €50,000
 - **Accountable (one):** CEO
-- **Proposer:** business risk owner, with the Head of Information Security's assessment
-- **Operational executor:** business risk owner (applies and monitors the treatment)
-- **Consulted:** CFO, General Counsel
+- **Proposer:** Head of Information Security (Nadia Hartmann), who assesses the risk and recommends treatment
+- **Operational executor:** business risk owner, who applies and monitors the treatment
+- **Consulted:** CFO, General Counsel, business risk owner
 - **Approval threshold:** any exposure above €50,000, or any acceptance relying on an expired delegation
 - **Required record:** risk register acceptance with amount, rationale, expiry and approver
 - **Escalation route:** Board of Directors when the exposure exceeds the Board's risk appetite
@@ -71,9 +71,9 @@ For all twelve decisions the accountable authority is different from the propose
 
 ### D04 · Accept risk exposure up to €50,000
 - **Accountable (one):** Operations manager
-- **Proposer:** business risk owner
-- **Operational executor:** business risk owner
-- **Consulted:** Head of Information Security, IT Director
+- **Proposer:** Head of Information Security (Nadia Hartmann), who assesses the risk
+- **Operational executor:** business risk owner, who applies and monitors the treatment
+- **Consulted:** IT Director, business risk owner
 - **Approval threshold:** exposure of €50,000 or less, and only under a current written delegation
 - **Required record:** risk register acceptance with expiry
 - **Escalation route:** D03 (CEO) if the delegation has expired or the amount is uncertain
@@ -107,8 +107,8 @@ For all twelve decisions the accountable authority is different from the propose
 
 ### D07 · Approve routine patch deployment
 - **Accountable (one):** IT Director
-- **Proposer:** patch owner in IT operations
-- **Operational executor:** IT operations patch owner
+- **Proposer:** vulnerability management owner
+- **Operational executor:** IT operations engineer
 - **Consulted:** service owner
 - **Approval threshold:** pre-approved standard changes only
 - **Required record:** standard change record
