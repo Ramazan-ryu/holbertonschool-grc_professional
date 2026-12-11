@@ -22,14 +22,18 @@ Source of the ceiling: CFO Clara Lindgren, 5 Nov 2026 (Message-ID `cfo-cut-20261
 - **Grand total: €720,000 ≤ €760,000.** €40,000 is not allocated; no remaining initiative fits within it.
 - Dependency closure: CV-I01 → CV-I03, CV-I02 → CV-I04, CV-I05 → CV-I04, CV-I08 → CV-I03. All prerequisites are funded; CV-I03 and CV-I04 are each counted once.
 
-## 3. Halden traceability (P1-D02, Annex A — due 30 December 2026)
+## 3. Halden traceability (P1-D02, Annex A — all due 30 December 2026)
 
-| ID | Funded work | Evidence due by 30 Dec 2026 |
-|---|---|---|
-| H1 | CV-I03 → CV-I01 (and CV-I08 for shared warehouse sign-in) | IdP population export and completed registration record incl. all OUs |
-| H2 | CV-I04 → CV-I02 | Effective privilege export and named owner approvals / recertification |
-| H3 | CV-I04 → CV-I05 | Supplier access register and approved entitlements (Arkwell accounts) |
-| H4 | CV-I06 | Approved playbook and witnessed test record |
+Every binding action is mapped to funded work with its full prerequisite chain. None is deferred, and the budget cut is not used as an exception.
+
+| ID | Binding action | Funded path (prerequisite → control) | Cost of path (€) | Accountable owner | Evidence Halden receives by 30 Dec 2026 | Status |
+|---|---|---|---|---|---|---|
+| H1 | MFA for all human access incl. warehouse supervisors | CV-I03 → CV-I01; CV-I08 provides the alternative sign-in for shared scanners required by P1-D09 | 55,000 + 130,000 + 80,000 | Head of IS (CV-I01), COO (CV-I08) | IdP population export and completed registration record incl. all OUs | Funded, due 30 Dec 2026 |
+| H2 | Review all effective privileged accounts incl. nested and shared; named approvals | CV-I04 → CV-I02 | 115,000 + 95,000 | IT Director | Effective privilege export and named owner approvals / recertification | Funded, due 30 Dec 2026 |
+| H3 | Supplier privileged access under named sponsorship, scope, expiry | CV-I04 (shared, counted once) → CV-I05 | 85,000 | Head of IS | Supplier access register and approved entitlements for the Arkwell accounts | Funded, due 30 Dec 2026 |
+| H4 | Customer-data incident escalation, 24-hour notice route | CV-I06 | 90,000 | General Counsel | Approved playbook and witnessed test record | Funded, due 30 Dec 2026 |
+
+Milestones: prerequisites CV-I03 and CV-I04 start immediately after the 20 November 2026 board meeting; dependent controls CV-I01, CV-I02, CV-I05 and CV-I08 follow; evidence packs for H1–H4 are assembled by the Head of IS and sent to Halden by 30 December 2026.
 
 ## 4. All twelve initiatives — status
 
@@ -52,14 +56,14 @@ Selected total €720,000; deferred total €355,000; all twelve = €1,075,000.
 
 ## 5. Deferrals
 
-P1-D12: significant deferrals must be accepted by an executive within that role's authority, with documented exposure and a follow-up review date. P1-D08: a technical team cannot unilaterally accept material retained exposure. D12 sets no monetary limits, so each acceptance below is **proposed for the named executive's confirmation and reported to the board on 20 November 2026**.
+Rule (P1-D12): a significant deferral is accepted by an executive within that role's authority, with documented exposure and a follow-up review date. A technical team cannot accept material retained exposure (P1-D08). None of the deferred items is a Halden obligation.
 
-| ID | Accepting executive (authority) | Retained exposure | Review |
-|---|---|---|---|
-| CV-I09 Backup recovery validation | CEO (coordinates executive commitments, D12); IT Director informs | Corvant cannot prove it can restore critical systems in time after an outage or ransomware event. | Q2 2027 budget review |
-| CV-I10 Vulnerability reporting and remediation | CEO; IT Director informs | Unpatched weaknesses may stay unseen because monthly reporting does not cover the full system population. | Q2 2027 budget review |
-| CV-I11 Awareness behaviour programme | CEO; Head of IS informs | Staff may keep missing or not reporting phishing, and reported-incident trends will not be measured by population. | Q2 2027 budget review |
-| CV-I12 External assurance review | CEO, with board informed (board retains oversight, D12) | The board and Halden must rely on internal evidence only, without an independent opinion on control effectiveness. | After first two CV-I07 quarterly reports |
+| Deferred initiative | Accountable decision role | Authority caveat | Retained exposure | Review date |
+|---|---|---|---|---|
+| CV-I09 Backup recovery validation (€105,000) | CEO | D12 gives the CEO executive coordination but sets no monetary limit; the board is informed at the 20 Nov 2026 meeting and may reverse the decision. | Corvant cannot prove it can restore critical systems in time after an outage or ransomware event. | 30 Jun 2027 |
+| CV-I10 Vulnerability reporting and remediation (€110,000) | CEO | As above; IT Director (implementer, D12) reports interim patch status but does not accept the risk. | Unpatched weaknesses may stay unseen because monthly reporting does not cover the full system population. | 30 Jun 2027 |
+| CV-I11 Awareness behaviour programme (€65,000) | CEO | As above; Head of IS (proposes and monitors, D12) tracks phishing reports but does not accept the risk. | Staff may keep missing or not reporting phishing, and incident trends will not be measured by population. | 30 Jun 2027 |
+| CV-I12 External assurance review (€75,000) | CEO, reported to the board | The board retains oversight of security strategy (D12), so this deferral is presented to the board for explicit confirmation. | The board and Halden must rely on internal evidence only, without an independent opinion on control effectiveness. | After the first two CV-I07 quarterly reports |
 
 ## 6. Change from `bet.md`
 
@@ -72,11 +76,11 @@ P1-D12: significant deferrals must be accepted by an executive within that role'
 
 Total moved from €905,000 to €720,000 (−€185,000). No binding action was removed or relabelled as optional.
 
-## 7. Decision points to escalate (not claimed as complete)
+## 7. Escalation triggers
 
-1. **Delivery date, not funding, is the main contractual risk.** Funding H1–H4 does not prove completion by 30 Dec 2026, about six weeks after the board meeting. Escalate to the **CEO and General Counsel** (contract interpretation, D12) to confirm with Halden what dated evidence will be accepted on that date, and to agree any phasing in writing before the deadline (P1-D02 allows phasing of enhancements, not relabelling).
-2. **Warehouse sign-in alternative (H1).** P1-D09 requires an alternative sign-in procedure for shared scanners. If CV-I08 cannot deliver it by 30 Dec, escalate to the **COO and CEO**; do not record H1 as met.
-3. **COO authority.** The COO owns CV-I08 in the register but is not named in P1-D12. Confirm the COO's delegated authority with the CEO.
-4. **Unallocated €40,000.** CFO to decide whether it is held as contingency for H1–H4 delivery or returned.
+These are conditions for escalation, not unmet obligations. All four Halden actions are funded and mapped in section 3.
 
-No residual risk is accepted by this document until the named executives confirm.
+1. **H1–H4 delivery date.** If any evidence pack is at risk of missing 30 December 2026, the accountable owner escalates within two working days to the CEO and General Counsel (contract interpretation, P1-D12), who inform Halden in writing before the deadline. The obligation stays binding; it is not relabelled as optional (P1-D02).
+2. **Warehouse sign-in (H1).** If the CV-I08 alternative sign-in procedure is not in use by all warehouse supervisors by 15 December 2026, the COO escalates to the CEO and H1 is reported as not yet met.
+3. **COO authority.** The COO owns CV-I08 in the register but is not named in P1-D12; the CEO confirms the COO's delegated authority at the 20 November 2026 board meeting.
+4. **Unallocated €40,000.** The CFO (certifies affordability, P1-D12) decides whether it is held as contingency for H1–H4 delivery or returned.
