@@ -1,25 +1,70 @@
-Corvant P1 evidence index — evidence recorded 2026-12-10
+Corvant P1 evidence index (for Halden's auditor)
 
-## Operational exports
+How to read this index: each line gives the source, its scope or date, what it shows,
+its limit, and the project decision it supports. Layers are kept separate:
+[OBLIGATION] documented duty, [OBSERVED] system state, [DECISION] business decision.
 
-- MFA registration: EVR-P1-0019 (same content and SHA-256 as EVR-P1-0015 / EVR-P1-0007 / EVR-P1-0004). Identity-provider report; Office and Warehouse OUs; 60 rows; extracted 2026-11-04 09:00 UTC; 51 registered (85%); Office 47/50, Warehouse supervisors 4/10. SHA-256: f03a7df497f272f60ab6e0d29d78aaef35a9648a4c312d8e6915cbd12f34d08d.
-- Effective Domain Admins membership: EVR-P1-0021 (same content/hash as EVR-P1-0012 / EVR-P1-0005). Nested groups expanded; 11 user accounts; membership path and account type included; two Arkwell identities via Arkwell-Operators (partner and shared). SHA-256: 73290c843ad97c3e1b469fda26b8ecccb5a2a53be6af4d4eb3fb63ecec4fb397.
-- Direct Domain Admins membership, for reconciliation only: EVR-P1-0020 (same content/hash as EVR-P1-0013 / EVR-P1-0010 / EVR-P1-0008 / EVR-P1-0002). Ten rows include nine named Corvant users and the nested group object; this is not the complete effective population. SHA-256: 030e65dc2f23fe421153fc62fe45e5fd1409415c8aaad59818d9f311c858c315.
-- Service-desk ticket history: EVR-P1-0022 (same content/hash as EVR-P1-0009 / EVR-P1-0006 / EVR-P1-0003). Types requested included Access review, Endpoint issue, Network change, Password reset; opened 2025-01-01 through 2026-12-31; 72 rows and no Access review tickets. SHA-256: 42b0e0f366aca6fe139e1cc4df41733a37f781482e973b5cb1df1590b6cbca91. This establishes no matching service-desk ticket in this export’s scope, not that no review ever happened.
+== Contract obligations ==
+[OBLIGATION] P1-D02 Halden security schedule and Annex A
+  Scope: four binding actions H1-H4, all due 30 December 2026; acceptance evidence named per action.
+  Supports: diagnosis.md (obligations table), bet.md section 2, cut.md section 3.
+  Limit: interpretation of "relevant business applications" (H1) belongs to General Counsel (P1-D12).
+[OBLIGATION] P1-D01 Halden high-risk notification, issued 6 October 2026
+  Shows: progress statements alone are not completion evidence.
 
-## Contract, finance, and decisions
+== Observed system state (CORVANT-SRV01 service desk portal) ==
+[OBSERVED] MFA registration: EVR-P1-0019 (same content and SHA-256 as EVR-P1-0015 / 0007 / 0004)
+  SHA-256 f03a7df497f272f60ab6e0d29d78aaef35a9648a4c312d8e6915cbd12f34d08d
+  Scope: identity-provider export, Office and Warehouse OUs, 60 accounts, extracted 2026-11-04 09:00 UTC.
+  Shows: 51/60 registered; Office/Other 47/50; Warehouse supervisors 4/10.
+  Limit: registration only; does not show enforcement or compensating controls.
+  Reconciles with: P1-D07 (94% headline covers office OUs only, warehouse OUs excluded).
+  Supports: diagnosis.md; H1 mapping in cut.md. Lab check: 1-mfa-flag.txt.
+[OBSERVED] Effective Domain Admins: EVR-P1-0021 (same content and SHA-256 as EVR-P1-0012 / 0005)
+  SHA-256 73290c843ad97c3e1b469fda26b8ecccb5a2a53be6af4d4eb3fb63ecec4fb397
+  Scope: nested membership expanded; type, company, enabled state, membership path.
+  Shows: 11 user accounts incl. one Arkwell partner and one Arkwell shared account via Arkwell-Operators.
+  Limit: no business justification, credential custody or usage data.
+  Supports: diagnosis.md; H2/H3 mapping in cut.md. Lab check: 1-privileged-flag.txt.
+[OBSERVED] Direct Domain Admins (reconciliation only): EVR-P1-0020 (same as 0013 / 0010 / 0008 / 0002)
+  SHA-256 030e65dc2f23fe421153fc62fe45e5fd1409415c8aaad59818d9f311c858c315
+  Shows: 9 named users + the Arkwell-Operators group object. Not the complete effective population.
+[OBSERVED] 24-month access-review request: EVR-P1-0022 (same as 0009 / 0006 / 0003)
+  SHA-256 42b0e0f366aca6fe139e1cc4df41733a37f781482e973b5cb1df1590b6cbca91
+  Scope: ticket types Access review, Endpoint issue, Network change, Password reset;
+         opened 2025-01-01 to 2026-12-31.
+  Shows: 72 tickets; none of type Access review.
+  Limit: no record in this service desk and window; not proof that no review ever occurred.
+  Corroborated by: P1-D05 (audit received no dated recertification file), P1-D04 COR-R03.
 
-- Halden contract annex: required source for H1-H4 and the 30 December 2026 deadline. The annex was not supplied in the workspace; the obligations and optional pack improvements cannot yet be indexed or independently distinguished.
-- Draft strategy and organization / delegation material: not supplied. Any decision rights in governance.drawio are marked proposed pending confirmation.
-- CFO Clara Lindgren budget thread: required source for the revised €760,000 maximum; thread not supplied. The original €950,000 envelope and revised maximum are stated in task instructions, but no email provenance is available here.
-- cut.md: current draft explicitly records no selected initiatives or approved total because the initiative register, costs, dependencies, annex, and CFO thread are unavailable. It is not evidence of an approved funding decision.
-- governance.drawio: editable proposed oversight and escalation flow; named authority and approval record remain unverified because organization material was not supplied. No residual risk acceptance is evidenced.
+== Financial evidence ==
+[DECISION] CFO budget thread, mail/2026-11-05_cfo_budget_thread.pdf
+  Message-ID cfo-cut-20261105@corvant.example, 5 Nov 2026 11:40 +0100, from Clara Lindgren.
+  Shows: EUR 950,000 scenario no longer funded; maximum EUR 760,000 for year one.
+  Original envelope: Marten Vos, 2 Nov 2026 (same thread).
+[DECISION] data/initiatives.csv with P1-D11
+  Shows: the only permissible initiative IDs, one-year EUR costs and direct dependencies.
 
-## Lab validation
+== Business decisions ==
+[DECISION] cut.md (definitive year-one funding decision)
+  Selected: CV-I01-I08, total EUR 720,000 <= EUR 760,000; all prerequisites funded.
+  Deferred: CV-I09, CV-I10, CV-I11, CV-I12, each with proposed executive owner and exposure.
+  Change from bet.md: EUR 905,000 -> EUR 720,000; CV-I10 and CV-I12 deferred.
+  Escalated: delivery of H1-H4 evidence by 30 Dec 2026 (CEO + General Counsel).
+  Limit: a funding decision, not evidence that any control is implemented.
 
-- Check my lab reported population-complete MFA evidence passed; token is in 1-mfa-flag.txt.
-- Check my lab reported effective nested privileged-population evidence passed; token is in 1-privileged-flag.txt.
+== Governance, approval and oversight ==
+[DECISION] P1-D12 Governance and delegated authority overview, 3 Nov 2026
+  Shows: board retains oversight; CEO coordinates; CFO certifies affordability; Head of IS proposes
+  and monitors; IT Director implements; General Counsel owns contract interpretation; significant
+  deferrals accepted by an executive within role authority with exposure and review date.
+[DECISION] P1-D10 Board pack preparation memo, 1 Nov 2026: board meets 20 Nov 2026;
+  draft slides are not approved funding.
+[DECISION] governance.drawio: proposed oversight and escalation model based on P1-D12.
+  Missing evidence: no signed board minute or executive acceptance record of the 20 Nov 2026
+  decision is in the pack. Until it exists, deferral acceptances in cut.md remain proposed.
 
-## Interpretation boundary
-
-These exports are observed P1 operational states, not proof that controls are effective. Contractual duties are documented obligations only when supported by the annex. Funding and risk acceptance require separate approved business decisions. Do not treat absence of a ticket as proof of absence of activity outside the returned service-desk scope.
+== Interpretation boundary ==
+Exports show observed state at extraction, not control effectiveness. Obligations come only from
+P1-D02. Funding (cut.md) is not implementation. Risk acceptance requires a dated record from an
+authorised executive. Absence of a ticket is limited to the queried system and window.

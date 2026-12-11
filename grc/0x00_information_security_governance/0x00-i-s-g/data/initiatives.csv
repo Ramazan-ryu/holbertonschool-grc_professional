@@ -1,0 +1,13 @@
+initiative_id,title,cost_eur,depends_on,obligation_id,proposed_owner,deliverable
+CV-I01,Customer identity MFA rollout,130000,CV-I03,Halden-H1,Head of IS,Coverage and registrations by operational OU
+CV-I02,Quarterly access recertification,95000,CV-I04,Halden-H2,IT Director,Tracked owner attestations and exception closure
+CV-I03,Identity application population inventory,55000,,Halden-H1,IT Director,Scope register for warehouse and office accounts
+CV-I04,Privileged identity normalization,115000,,Halden-H2,IT Director,Named operators and nested rights clean-up
+CV-I05,Supplier access governance,85000,CV-I04,Halden-H3,Head of IS,Named supplier owners and restricted accounts
+CV-I06,Incident reporting and exercise,90000,,Halden-H4,General Counsel,Customer notification runbook and test
+CV-I07,Security steering and board oversight,70000,,Programme,CEO,Quarterly board reporting and decision log
+CV-I08,Warehouse account attribution,80000,CV-I03,Programme,COO,Replace shared operational patterns
+CV-I09,Backup recovery validation,105000,,Programme,IT Director,Restore exercise and recovery evidence
+CV-I10,Vulnerability reporting and remediation,110000,,Programme,IT Director,Population-aware monthly patch reporting
+CV-I11,Awareness behaviour programme,65000,,Programme,Head of IS,Reported incidents by population and follow-up
+CV-I12,External assurance review,75000,CV-I07,Programme,Head of IS,Independent verification and board opinion
