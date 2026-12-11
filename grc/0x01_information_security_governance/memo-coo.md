@@ -34,9 +34,15 @@ None of these is a failure of effort by your team. They are decisions that an op
 | `EVR-P2-0005` | Full event history of INC-2026-027 (14 events) | Detection on 2026-11-01 (E01), CEO notified on 2026-11-10 (E14), 216 hours later. Events E01 to E13 were sent only to operations. There is no customer-notification event | When the customer was actually affected, or whether Halden learned of it by another route. A ticket summary alone could not show this delay |
 | `EVR-P2-0001` / `EVR-P2-0002` | Domain Admins as of 2027-01-08: direct members / effective members with nested groups expanded | Three Norvik accounts held Domain Admin rights, two of them only through `Norvik-Support`, which the direct view does not show | That any Norvik account was used or misused |
 
+**Evidence used for this argument:** two independent Corvant sources, each cited with its limits above:
+1. the Service Desk **change approval trace**: `EVR-P2-0003`, with the walkthrough `EVR-P2-0004`;
+2. the Service Desk **incident event history**: `EVR-P2-0005`.
+
+These are supported by the directory export `EVR-P2-0002` and by the steering group quorum record (calendar STEER-2026-01 to -06, P2-D04). No external case is used as evidence of how Corvant behaves.
+
 ## 3. The additional authority you asked about
 
-You asked what extra authority the charter creates. It creates none for itself. It makes **existing** authority explicit and enforceable:
+You asked what extra authority the charter creates. Its mandate comes from the Board: on 20 November 2026 the Board asked for a Security Governance Charter with decision rights, escalation, quorum, regular monitoring and authorities by the **March 2027 board meeting** (P2-D06). The charter creates no new power for itself. It makes the Board's existing authority explicit and enforceable:
 
 - The decision-rights model (`rights.md`) names one accountable authority for each of twelve decisions. It is applied in the Service Desk (RFC-P2-0002): an operations manager can no longer accept a EUR 420,000 risk, and a requester can no longer approve their own high-risk change. Both were tested and blocked.
 - The Security Steering Group does not run operations. It checks that these decisions were taken by the right person, issues directions with owners and deadlines, and escalates to the CEO or Board when quorum fails or a direction is missed twice.
