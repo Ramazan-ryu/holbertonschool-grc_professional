@@ -28,12 +28,16 @@ Every binding action is mapped to funded work with its full prerequisite chain. 
 
 | ID | Binding action | Funded path (prerequisite → control) | Cost of path (€) | Accountable owner | Evidence Halden receives by 30 Dec 2026 | Status |
 |---|---|---|---|---|---|---|
-| H1 | MFA for all human access incl. warehouse supervisors | CV-I03 → CV-I01; CV-I08 provides the alternative sign-in for shared scanners required by P1-D09 | 55,000 + 130,000 + 80,000 | Head of IS (CV-I01), COO (CV-I08) | IdP population export and completed registration record incl. all OUs | Funded, due 30 Dec 2026 |
-| H2 | Review all effective privileged accounts incl. nested and shared; named approvals | CV-I04 → CV-I02 | 115,000 + 95,000 | IT Director | Effective privilege export and named owner approvals / recertification | Funded, due 30 Dec 2026 |
-| H3 | Supplier privileged access under named sponsorship, scope, expiry | CV-I04 (shared, counted once) → CV-I05 | 85,000 | Head of IS | Supplier access register and approved entitlements for the Arkwell accounts | Funded, due 30 Dec 2026 |
-| H4 | Customer-data incident escalation, 24-hour notice route | CV-I06 | 90,000 | General Counsel | Approved playbook and witnessed test record | Funded, due 30 Dec 2026 |
+| H1 | MFA for all human access incl. warehouse supervisors | CV-I03 → CV-I01 | 55,000 + 130,000 | Head of IS | IdP population export and completed registration record incl. all OUs | Funded; planned delivery by 30 Dec 2026; not yet delivered |
+| H2 | Review all effective privileged accounts incl. nested and shared; named approvals | CV-I04 → CV-I02 | 115,000 + 95,000 | IT Director | Effective privilege export and named owner approvals / recertification | Funded; planned delivery by 30 Dec 2026; not yet delivered |
+| H3 | Supplier privileged access under named sponsorship, scope, expiry | CV-I04 (shared, counted once) → CV-I05 | 85,000 | Head of IS | Supplier access register and approved entitlements for the Arkwell accounts | Funded; planned delivery by 30 Dec 2026; not yet delivered |
+| H4 | Customer-data incident escalation, 24-hour notice route | CV-I06 | 90,000 | General Counsel | Approved playbook and witnessed test record | Funded; planned delivery by 30 Dec 2026; not yet delivered |
 
-Milestones: prerequisites CV-I03 and CV-I04 start immediately after the 20 November 2026 board meeting; dependent controls CV-I01, CV-I02, CV-I05 and CV-I08 follow; evidence packs for H1–H4 are assembled by the Head of IS and sent to Halden by 30 December 2026.
+Shared prerequisite: CV-I04 is reused by the H2 and H3 paths and is counted once in the total (section 2).
+
+CV-I08 (Warehouse account attribution) is a programme item in `data/initiatives.csv`, not part of any H1–H4 path. It supports H1 delivery by giving warehouse supervisors an attributable sign-in alternative to shared scanners (P1-D09), but H1 does not depend on it.
+
+Planned milestones (proposed, not yet delivered): prerequisites CV-I03 and CV-I04 start after the 20 November 2026 board meeting; CV-I01, CV-I02 and CV-I05 follow once their prerequisite is in place; the Head of IS will assemble the acceptance evidence for H1–H4 and send it to Halden by 30 December 2026. Until Halden receives that evidence, no obligation is reported as met.
 
 ## 4. All twelve initiatives — status
 
@@ -91,13 +95,17 @@ Selected total €720,000; deferred total €355,000; all twelve = €1,075,000.
 | CV-I09, CV-I11 | Deferred | Deferred | Unchanged | Unchanged |
 | Binding chain CV-I01–I06 (H1–H4) | Selected | Selected | Binding; not reduced by the cut | — |
 
-Total moved from €905,000 to €720,000 (−€185,000). No binding action was removed or relabelled as optional.
+**Comparison with the bet.**
+- Original planning envelope: €950,000 (CFO thread, 2 Nov 2026). Original bet's selected total: **€905,000** (`bet.md`).
+- Revised ceiling: €760,000 (CFO, 5 Nov 2026). Revised selected total: **€720,000**.
+- Change in selected spend: €905,000 − €720,000 = **−€185,000** (CV-I10 €110,000 + CV-I12 €75,000 deferred).
+- No binding action was removed or relabelled as optional.
 
 ## 7. Escalation triggers
 
 These are conditions for escalation, not unmet obligations. All four Halden actions are funded and mapped in section 3.
 
 1. **H1–H4 delivery date.** If any evidence pack is at risk of missing 30 December 2026, the accountable owner escalates within two working days to the CEO and General Counsel (contract interpretation, P1-D12), who inform Halden in writing before the deadline. The obligation stays binding; it is not relabelled as optional (P1-D02).
-2. **Warehouse sign-in (H1).** If the CV-I08 alternative sign-in procedure is not in use by all warehouse supervisors by 15 December 2026, the COO escalates to the CEO and H1 is reported as not yet met.
+2. **Warehouse sign-in (H1).** If shared scanners stop warehouse supervisors registering MFA under CV-I01 by 15 December 2026, the COO escalates to the CEO; CV-I08 is the supporting fix. H1 is reported as not yet met until the full-population registration evidence exists.
 3. **COO authority.** The COO owns CV-I08 in the register but is not named in P1-D12; the CEO confirms the COO's delegated authority at the 20 November 2026 board meeting.
 4. **Unallocated €40,000.** The CFO (certifies affordability, P1-D12) decides whether it is held as contingency for H1–H4 delivery or returned.
