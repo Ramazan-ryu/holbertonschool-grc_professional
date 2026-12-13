@@ -24,7 +24,7 @@ Source of the ceiling: CFO Clara Lindgren, 5 Nov 2026 (Message-ID `cfo-cut-20261
 
 ## 3. Halden traceability (P1-D02, Annex A — all due 30 December 2026)
 
-Every binding action is mapped to funded work with its full prerequisite chain. None is deferred, and the budget cut is not used as an exception.
+Each binding action is mapped to a proposed, funded work path with its full prerequisite chain. Funding is not delivery: none of H1–H4 is fulfilled yet. None is deferred, and the budget cut is not used as an exception.
 
 | ID | Binding action | Funded path (prerequisite → control) | Cost of path (€) | Accountable owner | Evidence Halden receives by 30 Dec 2026 | Status |
 |---|---|---|---|---|---|---|
@@ -35,7 +35,7 @@ Every binding action is mapped to funded work with its full prerequisite chain. 
 
 Shared prerequisite: CV-I04 is reused by the H2 and H3 paths and is counted once in the total (section 2).
 
-CV-I08 (Warehouse account attribution) is a programme item in `data/initiatives.csv`, not part of any H1–H4 path. It supports H1 delivery by giving warehouse supervisors an attributable sign-in alternative to shared scanners (P1-D09), but H1 does not depend on it.
+H1 supporting work: in `data/initiatives.csv` the H1 dependency is CV-I01 → CV-I03. Because warehouse supervisors use shared scanners (P1-D09), H1 evidence for the warehouse population may also need CV-I08 (Warehouse account attribution, programme item, €80,000). CV-I08 is therefore **also funded**, and its own prerequisite CV-I03 is funded, so the H1 path is covered in either case.
 
 Planned milestones (proposed, not yet delivered): prerequisites CV-I03 and CV-I04 start after the 20 November 2026 board meeting; CV-I01, CV-I02 and CV-I05 follow once their prerequisite is in place; the Head of IS will assemble the acceptance evidence for H1–H4 and send it to Halden by 30 December 2026. Until Halden receives that evidence, no obligation is reported as met.
 
@@ -64,7 +64,7 @@ Selected total €720,000; deferred total €355,000; all twelve = €1,075,000.
 
 **CV-I09 — Backup recovery validation (€105,000), deferred**
 - Accountable decision role: CEO, within executive-coordination authority (D12), subject to board confirmation on 20 Nov 2026. IT Director reports; does not accept.
-- Retained exposure: For year one, Corvant has no tested restore of its dispatch and warehouse systems, so recovery time after an outage like COR-INC-080 (P1-D06) cannot be proven.
+- Retained exposure: Corvant's delivery-dispatch and warehouse systems have no tested restore in year one, so after an outage like COR-INC-080 (P1-D06) Corvant cannot tell customers, including Halden, when deliveries would resume.
 - Interim measure: IT Director documents the manual dispatch procedure used in COR-INC-080.
 - Review: 30 June 2027, or earlier after any outage longer than one working day.
 
@@ -76,7 +76,7 @@ Selected total €720,000; deferred total €355,000; all twelve = €1,075,000.
 
 **CV-I11 — Awareness behaviour programme (€65,000), deferred**
 - Accountable decision role: CEO, within executive-coordination authority (D12), subject to board confirmation on 20 Nov 2026. Head of IS monitors; does not accept.
-- Retained exposure: For year one, office and warehouse staff receive no targeted phishing training, and reported incidents cannot be compared by population to show whether behaviour improves.
+- Retained exposure: Office and warehouse staff receive no targeted phishing training in year one, so stolen-password attacks against warehouse supervisors, the group with the lowest MFA registration, remain more likely and their reporting rate stays unmeasured.
 - Interim measure: Head of IS reports phishing incidents by OU in the CV-I07 quarterly report.
 - Review: 30 June 2027.
 
@@ -103,7 +103,7 @@ Selected total €720,000; deferred total €355,000; all twelve = €1,075,000.
 
 ## 7. Escalation triggers
 
-These are conditions for escalation, not unmet obligations. All four Halden actions are funded and mapped in section 3.
+These are conditions for escalation. All four Halden actions have a funded, proposed path in section 3; none is yet delivered.
 
 1. **H1–H4 delivery date.** If any evidence pack is at risk of missing 30 December 2026, the accountable owner escalates within two working days to the CEO and General Counsel (contract interpretation, P1-D12), who inform Halden in writing before the deadline. The obligation stays binding; it is not relabelled as optional (P1-D02).
 2. **Warehouse sign-in (H1).** If shared scanners stop warehouse supervisors registering MFA under CV-I01 by 15 December 2026, the COO escalates to the CEO; CV-I08 is the supporting fix. H1 is reported as not yet met until the full-population registration evidence exists.
