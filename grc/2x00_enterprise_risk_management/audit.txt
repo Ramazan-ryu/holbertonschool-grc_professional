@@ -1,0 +1,67 @@
+Internal auditor's interview - Oriana Retail Group, project P1
+Respondent: CRO | Date: 2026-12-15
+Each answer: CLAIM / REFERENCE / LIMITATION
+
+1. Which source establishes the scope of the full evidence population?
+CLAIM: The scope receipts on the portal exports. EVR-P1-0001 covers ranges development and store_or_server (35 hosts). EVR-P1-0002 covers accounts ori-retail-main and ori-innovation-unmanaged (21 resources). EVR-P1-0003 covers statuses active, retired and decommissioned (45 items). Each receipt has a row count and a SHA-256 population hash.
+REFERENCE: README.md (evidence table); 1a-network-flag.txt; 1a-cloud-flag.txt; assets.csv column evidence_ids.
+LIMITATION: The receipts prove the scope the portal applied. They cannot prove that no range or account exists outside the portal's own catalogue.
+
+2. Which apparently sufficient request would have silently omitted a relevant group or event?
+CLAIM: A store_or_server-only network export would have omitted ORI-NET-018 (payment_test, development range). A main-account-only cloud export would have omitted ORI-CL-014 (loyalty database replica) and ORI-CL-005. A CMDB export without retired items would have hidden ORI-CMDB-008 and ORI-CMDB-021, which were retired but still answering.
+REFERENCE: assets.csv rows ORI-NET-018, ORI-CL-014, ORI-CL-005, ORI-CMDB-008, ORI-CMDB-021.
+LIMITATION: I did not request the narrower exports, so the omissions are inferred from the network and account attributes in the full exports, not shown side by side.
+
+3. Which record most clearly contradicts a manager's or an old report's statement?
+CLAIM: ORI-CL-014, a running loyalty database_replica billed to Oriana in ori-innovation-unmanaged. It contradicts the claim that the main console shows no replica, and D03's legacy topology, which covers main office ranges only.
+REFERENCE: EVR-P1-0002; register.csv DIS-01; assets.csv ORI-CL-014.
+LIMITATION: I have not confirmed whether the replica holds production customer data or test data.
+
+4. Which business asset or process carries the material consequence, and why?
+CLAIM: Loyalty customer data (ORI-CMDB-017, a crown jewel, and the unmanaged copy ORI-CL-014). Its exposure triggers GDPR notification and is rated I4. It is the only area with two Critical inherent ratings (INH-04, DIS-01), and loyalty incidents total EUR 132000 over 24 months.
+REFERENCE: register.csv INH-04, DIS-01; criteria.csv I4; EVR-P1-0004.
+LIMITATION: The number of loyalty records is unknown, so I4 versus I5 is unresolved.
+
+5. What calculation can the auditor reproduce from your files?
+CLAIM: Total recorded loss is EUR 506000 over 24 months, or EUR 253000 a year. By category: phishing 144000 (6 events), loyalty 132000 (6), payment 120000 (5), network 110000 (5). By year: 2024 EUR 156000, 2025 EUR 350000. INH-05 is I2 x L5 = 10 High, worked step by step in memo-cfo.md section 2.
+REFERENCE: EVR-P1-0004 (hash 32e5d3c8...1ff4); memo-cfo.md sections 2-3; criteria.csv.
+LIMITATION: I have not verified that impact_eur includes indirect costs (staff time, chargebacks, recovery).
+
+6. What assumption most affects that calculation, and how did you bound it?
+CLAIM: The peak/off-peak revenue assumption (peak hourly revenue = 2x off-peak) that converts outage hours into euros. I bounded it by rating both cases. INH-07 is High either way (I2 x L5 = 10 off-peak, I3 x L5 = 15 peak), so the treat decision does not depend on it.
+REFERENCE: criteria.csv column peak_offpeak_assumption; memo-cfo.md section 3.
+LIMITATION: No POS revenue data was supplied; the 2x factor is a placeholder for Finance to replace.
+
+7. Which person has decision or acceptance authority, and which delegation proves it?
+CLAIM: The Retail operations director decides registration and decommission and accepts operational disruption within the threshold. The CFO handles financial acceptance above the threshold. The Risk committee approves appetite exceptions, such as keeping a retired-but-live asset or the unmanaged replica as it is. RFC-P1-0001 was approved by the Retail operations director.
+REFERENCE: D05_delegation_of_authority.md; RFC-P1-0001; register.csv columns owner_role and owner_authority_ref.
+LIMITATION: The D05 numeric threshold annex was not in the pack. The I4 escalation point is my proposal, not an approved figure.
+
+8. Which decoy or alternative explanation did you reject, on what evidence?
+CLAIM: I rejected ORI-CMDB-033 (retired) as a discrepancy, because it is retired and not responding, so the record is correct. I also rejected using finance_fixed_assets.csv as an inventory: its 36 FIN rows carry no technical identifier and cannot prove that an asset is live.
+REFERENCE: EVR-P1-0003 row ORI-CMDB-033; assets.csv rows FIN-0001..FIN-0036.
+LIMITATION: The finance-to-CMDB mapping is still open; some FIN rows may correspond to live but unregistered assets.
+
+9. Which limitation must be disclosed before a board decision?
+CLAIM: There are three. (a) 34 network hosts and 19 cloud resources have no shared key with the CMDB, so they are not yet correlated. (b) The incident history records nothing after 2025-09-30, although the export covers dates to 2025-12-31, so a peak quarter may be under-recorded. (c) The D05 thresholds are missing.
+REFERENCE: assets.csv (discrepancy column); EVR-P1-0004; memo-cfo.md section 4.
+LIMITATION: Each of these can change ratings. The register is decision-ready only on a provisional basis.
+
+10. If a control or change was involved, what confirms the operational state rather than the intention?
+CLAIM: RFC-P1-0001 reached APPLIED with "Post-implementation check: passed". The lab's independent check then issued the CMDB reconciled-state flag (2-flag.txt). The post-change CMDB re-export is the evidence of the resulting state.
+REFERENCE: RFC-P1-0001; 2-flag.txt; README.md (post-change export entry).
+LIMITATION: The portal check confirms the CMDB state. A fresh network discovery is still needed to prove that ORI-CMDB-008 and ORI-CMDB-021 no longer answer.
+
+11. How would the recommended decision change under an alternative valid scenario?
+CLAIM: If the business showed that ORI-CMDB-008 or ORI-CMDB-021 must stay in service, the right route would be formal acceptance as an appetite exception by the Risk committee/CFO, not decommission by the Retail operations director. If ORI-CL-014 turns out to hold only synthetic test data, DIS-01 falls from I4 to I2 (rating 8, Medium) and the decision becomes "register and monitor" rather than urgent removal.
+REFERENCE: D05; register.csv DIS-01; criteria.csv I2/I4.
+LIMITATION: No business justification for either alternative was presented.
+
+12. Which file would you hand to the next risk analyst, and what still needs verification?
+CLAIM: register.csv, together with assets.csv and README.md. Still to verify:
+- the ownership of ORI-NET-018 (registered as Warehouse IT, but the CMDB maps payment services to Store operations);
+- the purpose of ORI-CL-005;
+- crown-jewel flags against the D07 nominations (no payment or warehouse CI is flagged);
+- the correlation of hosts and cloud resources to CMDB items.
+REFERENCE: register.csv DIS-02; assets.csv discrepancy column; D07_crown_jewels_workshop.md.
+LIMITATION: Owner attestations (D05) have not been obtained for any asset record.
