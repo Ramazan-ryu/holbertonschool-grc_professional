@@ -1,0 +1,62 @@
+Internal Auditor Interview - 2x04 Executive Risk Dashboard
+Format per answer: Claim / Reference / Limitation
+
+1. Which source establishes the scope of the full evidence population?
+Claim: The daily loyalty sign-in export covering both outcomes, daily granularity and 2027-01-01 to 2027-12-28.
+Reference: EVR-P5-0001 (336 rows, 6,576 failed, 385,504 total); passed Check my lab completeness (2a-flag.txt).
+Limitation: Each month has 28 days and no row is flagged is_generated_attack = yes.
+
+2. Which apparently sufficient request would have silently omitted a relevant group or event?
+Claim: A pre-reset daily export that returned rows but ended 2027-10-28, omitting November and December peak days.
+Reference: Pre-reset EVR-P5-0002 (280 rows) and monthly EVR-P5-0001 (10 rows); both rejected; see README evidence log.
+Limitation: Pre-reset exports are no longer on record in the portal; cited from my notes.
+
+3. Which record most clearly contradicts a manager's or an old report's statement?
+Claim: The SIEM alert trail shows 5 KRI-OLD-01 breaches against a 5,000 threshold, but no month exceeds 1,271 failed sign-ins.
+Reference: EVR-P5-0004 vs EVR-P5-0002 / EVR-P5-0001; D02 heat map.
+Limitation: Cannot see how the SIEM computed its count; the trail may cover other populations.
+
+4. Which business asset or process carries the material consequence, and why?
+Claim: Customer loyalty accounts and points balances; compromise means customer harm, fraud handling and trust loss.
+Reference: RUN-P5-FCEB9199 (429 accounts compromised).
+Limitation: EUR loss per account not evidenced.
+
+5. What calculation can the auditor reproduce from your files?
+Claim: Seasonal KRI = failed / (failed + successful) x 100: off-peak 2,793 / 234,128 = 1.193%; peak 3,783 / 151,376 = 2.499%.
+Reference: kri.csv; EVR-P5-0001; 4-values-flag.txt.
+Limitation: Season boundary (Oct to Dec) is my choice, based on the traffic step on 2027-10-01.
+
+6. What assumption most affects that calculation, and how did you bound it?
+Claim: The peak/off-peak boundary. Daily rates are 1.143% to 1.253% before October and 2.472% to 2.526% from October; no day falls between, so moving the boundary by a month changes the season rate by a whole month's weight but not the threshold logic.
+Reference: EVR-P5-0001 daily rows.
+Limitation: Candidate CSV labels September as peak and December as off-peak; rejected as provisional.
+
+7. Which person has decision or acceptance authority, and which delegation proves it?
+Claim: The CRO authorises the seasonal KRI alert; the CISO approval would not make it live.
+Reference: D04 handover note; RFC-P5-0007 workflow (approved by Chief risk officer).
+Limitation: Risk acceptance for the residual 429-account exposure is not yet signed by the risk owner.
+
+8. Which decoy or alternative explanation did you reject, on what evidence?
+Claim: Rejected the candidate KRI history CSV (rates 1.8% to 4.1%, volumes about 8x the portal) as the source of truth.
+Reference: data/candidate_kri_history.csv vs EVR-P5-0001; artifact README provisional-label notice.
+Limitation: I cannot explain the volume difference; it may be a different population.
+
+9. Which limitation must be disclosed before a board decision?
+Claim: The daily export contains no attack-flagged rows and only 28 days per month; loss in EUR is not evidenced; two month labels are provisional.
+Reference: EVR-P5-0001; artifact README.
+Limitation: Board decision on MFA relies on the simulation outcome rather than observed production losses.
+
+10. If a control or change was involved, what confirms the operational state rather than the intention?
+Claim: RFC-P5-0007 APPLIED with post-implementation check passed (representative peak event triggers) and Check my lab live-state flag. Earlier RFCs were applied but failed the post-check, and two were rejected for no rollback plan.
+Reference: RFC-P5-0001 to RFC-P5-0007; 4-state-flag.txt.
+Limitation: Verified against simulated history only, not a production attack.
+
+11. How would the recommended decision change under an alternative valid scenario?
+Claim: If a no-treatment baseline run showed far more than 429 compromised accounts, the P4 plan is partly effective and the committee could accept residual risk instead of funding MFA immediately; if MFA proved already deployed on some client populations, the decision narrows to the uncovered populations.
+Reference: RUN-P5-FCEB9199; pack.md Section 6.
+Limitation: No baseline run requested.
+
+12. Which file would you hand to the next risk analyst, and what still needs verification?
+Claim: README.md (evidence log) with register.csv.
+Reference: README.md; register.csv.
+Limitation: Still to verify: post-reset attack run ID, P1 scenario IDs, P4 control names, service desk incident IDs for the run, and SME sign-off of provisional month labels.

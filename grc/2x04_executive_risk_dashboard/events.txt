@@ -1,0 +1,50 @@
+Oriana Retail Group - P5 loyalty credential-stuffing run record
+================================================================
+
+Run ID:                RUN-P5-FCEB9199
+Evidence export:       EVR-P5-0005 (attack simulation), created 2026-12-16T05:15:39+00:00
+Export population hash (SHA-256):
+  69ec41837fddda192a75b5260c2aca0e506e95b9faf49aa6572fe44bcd02c7d7
+NOTE: this run was recorded BEFORE the lab reset (~05:28 UTC). TODO: re-run the attack
+simulation and replace the export reference, run ID and hashes with the post-reset values.
+
+Runtime plan input
+------------------
+Plan identity:         Approved P4 fallback (fixed scenario); the student-authored plan.md is
+                       not a signed runtime input
+Funded controls:       T01 + T03 + T10
+Funded plan total:     EUR 315,000
+Signed input hash (SHA-256):
+  fceb919958285b0ce1ee340222e12dae67a2f7cf363900ca666a3fa7482ef75b
+
+Observed outcome (simulation)
+-----------------------------
+Attack type:                    credential_stuffing
+Attempts:                       28,000
+Compromised loyalty accounts:   429
+Compromise rate per attempt:    429 / 28,000 x 100 = 1.53 %
+Detection delay:                32 minutes
+
+Service desk incident / event IDs
+---------------------------------
+TODO: add the service desk incident IDs and timestamps raised for the run.
+Historic related incidents (artifact pack, incident_history_extract.csv; account_abuse):
+  INC-E-003 (2027-03), INC-E-009 (2027-08), INC-E-012 (2027-11),
+  INC-E-006 (2027-12, provisional label, source 2027-05)
+
+SIEM alert events at time of run
+--------------------------------
+Inherited rule KRI-OLD-01 (raw failed count, threshold 5,000) - EVR-P5-0003 / EVR-P5-0004.
+Seasonal rate rule live only from RFC-P5-0007 (applied 2026-12-16T05:39:03+00:00).
+
+Controls plausibly affecting detection and loss
+-----------------------------------------------
+Only T01, T03 and T10 are assumed in place. Deferred / unselected P4 controls are assumed
+NOT to operate. No control is claimed to have operated without execution evidence.
+TODO: name each control from P4 plan.md.
+
+Limitations
+-----------
+- Simulation outcome; kept separate from observed sign-in rates, thresholds and accepted risk.
+- The daily sign-in export EVR-P5-0001 has no rows with is_generated_attack = yes, so attack
+  attempts are not joined to the daily population.
