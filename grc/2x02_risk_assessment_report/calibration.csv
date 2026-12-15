@@ -1,0 +1,21 @@
+prompt_id,estimate_0_100,evidence_id,confidence,limitations
+P01,35,EVR-P3-0008,medium,Subjective; 20 realized payment_outage events in 24 months suggests most quarters see at least one; no verified outcome
+P02,15,D03,low,Count prompt forced onto 0-100 scale; 0 realized loyalty events in EVR-P3-0008 but sign-in logs not available
+P03,75,EVR-P3-0008,low,180 of 240 SIEM events blocked overall; not specific to login attempts; no verified outcome
+P04,20,D03,low,Hours prompt forced onto 0-100 scale; no outage duration data in portal or pack
+P05,40,D06,low,Subjective; peak-season exposure stated by CFO but no incident timing by trading volume
+P06,50,D04,low,Not a quantity; scored as relative variability 0-100; D04 lists categories without figures
+P07,40,D03,low,Subjective; D03 says warehouse recovery is tested quarterly but gives no restore times
+P08,20,EVR-P3-0008,medium,Count prompt forced onto 0-100 scale; 0 realized supplier events in 24 months; 40 blocked attempts
+P09,60,D03,low,Subjective; D03 says vendor-admin control documented but monitoring uneven; MFA enforcement not evidenced
+P10,25,D04,low,Count prompt forced onto 0-100 scale; customer-support cost named in D04 without figures
+P11,50,D04,low,Subjective; no recovery data supplied
+P12,20,EVR-P3-0008,medium,12 of 60 realized events joined to an incident; treated as percent; definition of confirmed incident not documented
+P13,15,D05,low,Subjective; no privacy complaint records supplied
+P14,20,D04,low,Hours prompt forced onto 0-100 scale; response labour named in D04 without figures
+P15,30,EVR-P3-0012,low,Subjective; cloud_replica_exposure coverage 73 percent; no inventory data
+P16,60,internal_loss_history.csv,medium,14 of 20 loss rows marked verified and 6 estimated; none linked to incident IDs
+P17,30,D06,low,Subjective; no hourly revenue data supplied
+P18,10,D04,low,Subjective; no churn data supplied
+P19,40,D04,low,Subjective; no authorization data supplied
+P20,15,Distribution!B16,low,Workbook P90 below 2.5m EUR for all scenarios under my inputs; model is illustrative and uncalibrated

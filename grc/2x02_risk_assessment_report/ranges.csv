@@ -1,0 +1,7 @@
+scenario,freq_annual_low,freq_annual_high,loss_low_eur,loss_high_eur,annual_loss_low_eur,annual_loss_high_eur,confidence
+payment_outage,6.63,14.53,88695,183130,587811,2661064,medium
+gift_card_fraud,6.63,14.53,54469,148904,360984,2163725,medium
+cloud_replica_exposure,6.63,14.53,71582,166017,474397,2412395,medium
+loyalty_credential_abuse,0.0,1.5,20243,114678,0,171772,low
+warehouse_ransomware,0.0,1.5,37356,131791,0,197405,low
+supplier_incident,0.0,1.5,20243,183130,0,274304,low
