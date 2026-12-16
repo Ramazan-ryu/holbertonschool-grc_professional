@@ -1,3 +1,3 @@
-period,numerator,denominator,rate,unit
-off_peak,2793,234128,1.193,percent
-peak,3783,151376,2.499,percent
+period,numerator,denominator,rate,unit,date_from,date_to,days,numerator_definition,denominator_definition,failed,successful,source,calendar_basis
+off_peak,2793,234128,1.193,percent,2027-01-01,2027-09-28,252,failed loyalty sign-ins,failed + successful loyalty sign-ins (total),2793,231335,EVR-P5-0001 daily export (both outcomes),daily dates from the portal export; candidate CSV provisional month labels not used
+peak,3783,151376,2.499,percent,2027-10-01,2027-12-28,84,failed loyalty sign-ins,failed + successful loyalty sign-ins (total),3783,147593,EVR-P5-0001 daily export (both outcomes),daily dates from the portal export; candidate CSV provisional month labels not used
