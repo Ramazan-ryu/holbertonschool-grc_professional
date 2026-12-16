@@ -1,62 +1,66 @@
-Internal Auditor Interview - 2x04 Executive Risk Dashboard
+Internal Auditor Interview - 2x04 Executive Risk Dashboard (Oriana Retail Group, P5)
 Format per answer: Claim / Reference / Limitation
+Evidence IDs are the portal receipts I was issued; none are invented. Rates are reproducible from kri.csv: rate = failed / (failed + successful) x 100.
 
 1. Which source establishes the scope of the full evidence population?
-Claim: The daily loyalty sign-in export covering both outcomes, daily granularity and 2027-01-01 to 2027-12-28.
-Reference: EVR-P5-0001 (336 rows, 6,576 failed, 385,504 total); passed Check my lab completeness (2a-flag.txt).
-Limitation: Each month has 28 days and no row is flagged is_generated_attack = yes.
+Claim: The daily loyalty sign-in export with BOTH outcomes (failed and successful), daily granularity, 2027-01-01 to 2027-12-28, all client populations. 336 rows; 6,576 failed + 378,928 successful = 385,504 sign-ins. Only a failed + successful population gives a valid denominator; a failed-only export would make every rate 100%.
+Reference: EVR-P5-0001 (scope receipt: outcomes failed, successful; granularity daily; window to 2027-12-28); monthly cross-check EVR-P5-0002 gives the same totals.
+Limitation: The export holds 28 days per month (days 29-31 are absent for every month) and no row is flagged is_generated_attack = yes, so the population is complete as defined by the portal, not a full calendar year.
 
 2. Which apparently sufficient request would have silently omitted a relevant group or event?
-Claim: A pre-reset daily export that returned rows but ended 2027-10-28, omitting November and December peak days.
-Reference: Pre-reset EVR-P5-0002 (280 rows) and monthly EVR-P5-0001 (10 rows); both rejected; see README evidence log.
-Limitation: Pre-reset exports are no longer on record in the portal; cited from my notes.
+Claim: My first daily request before the lab reset returned rows, both outcomes and a "daily" label, but ended at 2027-10-28 (280 days) and omitted November and December, the peak months. A monthly request of the same window hid daily variation. Neither was used.
+Reference: Pre-reset receipts EVR-P5-0001 (monthly, 10 rows) and EVR-P5-0002 (daily, 280 rows); numbering restarted after the reset; logged in README.md.
+Limitation: Those pre-reset receipts are no longer listed in the portal; they are cited from my saved copies.
 
 3. Which record most clearly contradicts a manager's or an old report's statement?
-Claim: The SIEM alert trail shows 5 KRI-OLD-01 breaches against a 5,000 threshold, but no month exceeds 1,271 failed sign-ins.
-Reference: EVR-P5-0004 vs EVR-P5-0002 / EVR-P5-0001; D02 heat map.
-Limitation: Cannot see how the SIEM computed its count; the trail may cover other populations.
+Claim: The SIEM alert trail records 5 KRI-OLD-01 breaches (Jan, Apr x2, Jul, Oct) against a 5,000 raw-count threshold, but no month exceeds 1,271 failed sign-ins, and none of those months matches an account_abuse record (Mar, Aug, Nov, Dec provisional). The prior heat map (D02) treated raw counts as the credential-abuse signal.
+Reference: EVR-P5-0003, EVR-P5-0004 (events KRI-E-012, KRI-E-003, KRI-E-015, KRI-E-006, KRI-E-009) vs EVR-P5-0001; incident_history_extract.csv; D02.
+Limitation: I cannot see how the SIEM computed its count; it may cover a different population.
 
 4. Which business asset or process carries the material consequence, and why?
-Claim: Customer loyalty accounts and points balances; compromise means customer harm, fraud handling and trust loss.
-Reference: RUN-P5-FCEB9199 (429 accounts compromised).
-Limitation: EUR loss per account not evidenced.
+Claim: Loyalty customer accounts and records (P1 INH-04, asset ORI-CMDB-017). A compromised account exposes customer data and points value; P1 rates impact I4 (10,000-99,999 records, EUR 250,000-999,999).
+Reference: ../2x00_enterprise_risk_management/register.csv INH-04; RUN-P5-FCEB9199 (429 accounts compromised).
+Limitation: EUR loss per compromised account is not evidenced.
 
 5. What calculation can the auditor reproduce from your files?
-Claim: Seasonal KRI = failed / (failed + successful) x 100: off-peak 2,793 / 234,128 = 1.193%; peak 3,783 / 151,376 = 2.499%.
-Reference: kri.csv; EVR-P5-0001; 4-values-flag.txt.
-Limitation: Season boundary (Oct to Dec) is my choice, based on the traffic step on 2027-10-01.
+Claim: Off-peak (2027-01-01 to 2027-09-28, 252 days): 2,793 / (2,793 + 231,335) = 2,793 / 234,128 = 1.193%. Peak (2027-10-01 to 2027-12-28, 84 days): 3,783 / (3,783 + 147,593) = 3,783 / 151,376 = 2.499%. Attack: 429 / 28,000 = 1.53% of attempts.
+Reference: kri.csv; EVR-P5-0001; EVR-P5-0005.
+Limitation: Season boundary is my choice, based on traffic doubling from 2027-10-01.
 
-6. What assumption most affects that calculation, and how did you bound it?
-Claim: The peak/off-peak boundary. Daily rates are 1.143% to 1.253% before October and 2.472% to 2.526% from October; no day falls between, so moving the boundary by a month changes the season rate by a whole month's weight but not the threshold logic.
-Reference: EVR-P5-0001 daily rows.
-Limitation: Candidate CSV labels September as peak and December as off-peak; rejected as provisional.
+6. What assumption most affects that calculation, and how did you bound it (threshold sensitivity)?
+Claim: The season boundary and the threshold level. No day falls between the two seasonal ranges (off-peak daily 1.143-1.253%, peak daily 2.472-2.526%), so the boundary is clear. Threshold sensitivity from the daily rows:
+  Off-peak (252 days): days above 1.20% = 103; above 1.25% = 4; above 1.30% = 0; above 1.5% = 0.
+  Peak (84 days): days above 2.48% = 64; above 2.49% = 53; above 2.50% = 42; above 2.51% = 27; above 2.52% = 12; above 2.45% = 84.
+  A single fixed 2.0% threshold fires on all 84 normal peak days and never off-peak.
+Reference: EVR-P5-0001 daily rows; kri.csv; RFC-P5-0007.
+Limitation: Pass/fail of the peak threshold depends on the portal's representative peak event, which is not exported; higher peak thresholds (RFC-P5-0001, 0002, 0005, 0006) failed that check.
 
 7. Which person has decision or acceptance authority, and which delegation proves it?
-Claim: The CRO authorises the seasonal KRI alert; the CISO approval would not make it live.
-Reference: D04 handover note; RFC-P5-0007 workflow (approved by Chief risk officer).
-Limitation: Risk acceptance for the residual 429-account exposure is not yet signed by the risk owner.
+Claim: The CRO authorises the seasonal KRI alert; a CISO approval would not make it live. Acceptance of INH-04 at Critical goes to the CFO above the financial threshold and to the risk committee for an appetite exception.
+Reference: D04 (SIEM change requires CRO approval); RFC-P5-0007 workflow (approved by Chief risk officer); P1 register.csv INH-04 owner_authority_ref (D05).
+Limitation: No acceptance of INH-04 at Critical has been signed yet.
 
 8. Which decoy or alternative explanation did you reject, on what evidence?
-Claim: Rejected the candidate KRI history CSV (rates 1.8% to 4.1%, volumes about 8x the portal) as the source of truth.
-Reference: data/candidate_kri_history.csv vs EVR-P5-0001; artifact README provisional-label notice.
-Limitation: I cannot explain the volume difference; it may be a different population.
+Claim: Rejected candidate_kri_history.csv as the source of truth: volumes about 8x the portal (210,000 vs 25,869 sign-ins in January), rates 1.8-4.1%, December labelled off-peak although portal traffic doubles, and two month labels flagged PROVISIONAL_REMAP_SME_APPROVAL_REQUIRED.
+Reference: data/candidate_kri_history.csv; artifact README.txt; EVR-P5-0001.
+Limitation: I cannot explain the volume difference.
 
-9. Which limitation must be disclosed before a board decision?
-Claim: The daily export contains no attack-flagged rows and only 28 days per month; loss in EUR is not evidenced; two month labels are provisional.
-Reference: EVR-P5-0001; artifact README.
-Limitation: Board decision on MFA relies on the simulation outcome rather than observed production losses.
+9. Which limitation must be disclosed before a board decision (missing calendar months)?
+Claim: (a) The provisional month labels (second January remapped to February, second May remapped to December) are unverified, so no calendar-month conclusion is drawn from the artifact CSVs. (b) The portal export has 28 days per month, so days 29-31 are missing for every month. (c) No attack-flagged rows in the daily export. (d) EUR loss per account not evidenced. (e) Attack outcome is a simulation.
+Reference: artifact README.txt; incident_history_extract.csv; EVR-P5-0001; EVR-P5-0005.
+Limitation: SME sign-off on the labels is pending.
 
-10. If a control or change was involved, what confirms the operational state rather than the intention?
-Claim: RFC-P5-0007 APPLIED with post-implementation check passed (representative peak event triggers) and Check my lab live-state flag. Earlier RFCs were applied but failed the post-check, and two were rejected for no rollback plan.
-Reference: RFC-P5-0001 to RFC-P5-0007; 4-state-flag.txt.
-Limitation: Verified against simulated history only, not a production attack.
+10. If a control or change was involved, what confirms the operational state rather than the intention (unsigned changes)?
+Claim: Only RFC-P5-0007 is operational: approved by Chief risk officer, executed, applied 2026-12-16T05:39:03Z, post-implementation check passed (representative peak event triggers; off-peak threshold above normal variation). RFC-P5-0003 and RFC-P5-0004 were rejected (no rollback plan) and changed nothing. RFC-P5-0001, 0002, 0005 and 0006 were approved and applied but failed the post-check. A submitted form, an unapproved request or a pasted kri.csv is not live state. Likewise my own plan.md is not a signed runtime input; only the portal-validated fallback was replayed.
+Reference: RFC-P5-0001 to RFC-P5-0007 workflow histories; D04.
+Limitation: Verified against simulated daily history only; must be re-checked after any SIEM change or reset.
 
-11. How would the recommended decision change under an alternative valid scenario?
-Claim: If a no-treatment baseline run showed far more than 429 compromised accounts, the P4 plan is partly effective and the committee could accept residual risk instead of funding MFA immediately; if MFA proved already deployed on some client populations, the decision narrows to the uncovered populations.
-Reference: RUN-P5-FCEB9199; pack.md Section 6.
-Limitation: No baseline run requested.
+11. How would the recommended decision change under an alternative valid scenario (P4 plan hash and replay)?
+Claim: The run replayed the approved P4 fallback, funded T01 + T03 + T10, EUR 315,000, signed input sha256 fceb919958285b0ce1ee340222e12dae67a2f7cf363900ca666a3fa7482ef75b. If a no-treatment run showed far more than 429 compromised accounts, the funded set would be shown partly effective and the committee could reasonably accept residual risk; if a plan with MFA on all client populations were replayed and compromise fell near zero, the decision becomes funding that control. I recommend Decision 1 in pack.md under the current evidence.
+Reference: RUN-P5-FCEB9199 / EVR-P5-0005 (export hash 69ec41837fddda192a75b5260c2aca0e506e95b9faf49aa6572fe44bcd02c7d7); pack.md Section 8.
+Limitation: No baseline or alternative-plan run was requested; individual control effectiveness is unverified.
 
-12. Which file would you hand to the next risk analyst, and what still needs verification?
-Claim: README.md (evidence log) with register.csv.
-Reference: README.md; register.csv.
-Limitation: Still to verify: post-reset attack run ID, P1 scenario IDs, P4 control names, service desk incident IDs for the run, and SME sign-off of provisional month labels.
+12. Which file would you hand to the next risk analyst, and what still needs verification (replay safety)?
+Claim: README.md (evidence log) with register.csv. Replay safety: the attack is a deterministic portal replay of a signed input, run only through the portal (no database edits, AD administration or scripts). RUN-P5-FCEB9199 was recorded before a lab reset; the next analyst should re-run it and confirm the same signed input hash before treating it as current evidence, and re-run the alert post-implementation check because a reset removes applied alert changes.
+Reference: README.md; register.csv; events.txt.
+Limitation: Still to verify: post-reset re-run of the attack, service desk incident IDs for the run, individual P4 control effectiveness, SME sign-off of provisional month labels, and EUR loss per account.
