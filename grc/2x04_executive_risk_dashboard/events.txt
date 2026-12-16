@@ -1,50 +1,75 @@
-Oriana Retail Group - P5 loyalty credential-stuffing run record
+Oriana Retail Group - P5 loyalty credential-stuffing attack run
 ================================================================
 
-Run ID:                RUN-P5-FCEB9199
-Evidence export:       EVR-P5-0005 (attack simulation), created 2026-12-16T05:15:39+00:00
-Export population hash (SHA-256):
-  69ec41837fddda192a75b5260c2aca0e506e95b9faf49aa6572fe44bcd02c7d7
-NOTE: this run was recorded BEFORE the lab reset (~05:28 UTC). TODO: re-run the attack
-simulation and replace the export reference, run ID and hashes with the post-reset values.
+1. Run identification
+---------------------
+Portal scenario run ID:    RUN-P5-FCEB9199
+Replay source:             Service Desk Portal -> Evidence request -> "Loyalty credential-stuffing:
+                           attack simulation" (ATTACK_SIM), deterministic replay of the fixed
+                           credential-stuffing scenario
+Evidence export:           EVR-P5-0005
+Export created (UTC):      2026-12-16T05:15:39+00:00
+Export rows:               8
+Export population hash:    69ec41837fddda192a75b5260c2aca0e506e95b9faf49aa6572fe44bcd02c7d7
 
-Runtime plan input
-------------------
-Plan identity:         Approved P4 fallback (fixed scenario); the student-authored plan.md is
-                       not a signed runtime input
-Funded controls:       T01 + T03 + T10
-Funded plan total:     EUR 315,000
-Signed input hash (SHA-256):
-  fceb919958285b0ce1ee340222e12dae67a2f7cf363900ca666a3fa7482ef75b
+2. Validated P4 input
+---------------------
+Runtime input:             Approved P4 fallback (fixed scenario), as labelled by the portal
+Input reference:           funded_plan = T01+T03+T10, total_plan_eur = 315000
+Signed input hash:         fceb919958285b0ce1ee340222e12dae67a2f7cf363900ca666a3fa7482ef75b
+Note:                      My own plan.md was NOT used as runtime input; a student-authored
+                           plan.md is not a signed input. The run used the explicitly approved
+                           fallback.
 
-Observed outcome (simulation)
------------------------------
-Attack type:                    credential_stuffing
-Attempts:                       28,000
-Compromised loyalty accounts:   429
-Compromise rate per attempt:    429 / 28,000 x 100 = 1.53 %
-Detection delay:                32 minutes
+3. Run outcome (simulated, as returned in EVR-P5-0005)
+------------------------------------------------------
+attack_type                      credential_stuffing
+attempts                         28000
+compromised_loyalty_accounts     429
+detection_delay_minutes          32
+Derived: compromise rate per attempt = 429 / 28000 x 100 = 1.53 %
 
-Service desk incident / event IDs
----------------------------------
-TODO: add the service desk incident IDs and timestamps raised for the run.
-Historic related incidents (artifact pack, incident_history_extract.csv; account_abuse):
-  INC-E-003 (2027-03), INC-E-009 (2027-08), INC-E-012 (2027-11),
-  INC-E-006 (2027-12, provisional label, source 2027-05)
+4. Event timestamps and record IDs
+----------------------------------
+2026-12-16T05:15:39Z  EVR-P5-0005 issued for RUN-P5-FCEB9199 (attack replay)
+2026-12-16T05:15:08Z  EVR-P5-0003 SIEM KRI definitions at time of run: only KRI-OLD-01 active
+                      (raw failed count, threshold 5000); no rate-based alert existed
+2026-12-16T05:15:21Z  EVR-P5-0004 SIEM alert trail: 16 events (KRI-E-001 to KRI-E-016), none
+                      linked to RUN-P5-FCEB9199
+2026-12-16T05:39:03Z  RFC-P5-0007 seasonal rate alert applied (after the run; it did not
+                      influence the 32-minute detection delay)
+Service desk incident IDs for this run: PENDING. The attack export did not return incident
+record IDs and I have not been issued any; none are invented here.
+Reset disclosure: the lab was reset at about 05:28 UTC after this run. The run record above is
+the export I received; a post-reset re-run is pending and would need to show the same signed
+input hash before it is treated as the same run.
 
-SIEM alert events at time of run
---------------------------------
-Inherited rule KRI-OLD-01 (raw failed count, threshold 5,000) - EVR-P5-0003 / EVR-P5-0004.
-Seasonal rate rule live only from RFC-P5-0007 (applied 2026-12-16T05:39:03+00:00).
+5. Fixed scenario vs. P4-dependent result
+-----------------------------------------
+Fixed by the scenario (same whatever P4 decided): attack type (credential stuffing), target
+(loyalty accounts), attacker volume (28000 attempts), timing six weeks after the decision.
+Dependent on the P4 treatment replayed: how many attempts succeed (429 accounts), how fast it
+is detected (32 min) and the resulting customer and financial fallout.
 
-Controls plausibly affecting detection and loss
------------------------------------------------
-Only T01, T03 and T10 are assumed in place. Deferred / unselected P4 controls are assumed
-NOT to operate. No control is claimed to have operated without execution evidence.
-TODO: name each control from P4 plan.md.
+6. Treatment status: effective vs. proposed
+-------------------------------------------
+Funded / proposed:   T01, T03, T10 (approved fallback, EUR 315000).
+Deferred:            all other P4 controls; assumed NOT operating.
+Evidenced effective: none individually. The export reports a combined outcome for the funded
+                     set only; there is no per-control execution evidence (no change record,
+                     log or post-check per control).
+Observed:            the funded set did not prevent compromise (429 accounts) and detection
+                     took 32 minutes while only the raw-count SIEM rule was active.
 
-Limitations
------------
-- Simulation outcome; kept separate from observed sign-in rates, thresholds and accepted risk.
-- The daily sign-in export EVR-P5-0001 has no rows with is_generated_attack = yes, so attack
-  attempts are not joined to the daily population.
+7. Counterfactual caution
+-------------------------
+- No no-treatment or alternative-plan run was requested, so I cannot say how many accounts
+  would have been compromised without T01+T03+T10. I make no claim that any control reduced
+  (or failed to reduce) the loss.
+- The 429 figure is a simulated outcome. It is kept separate from the observed sign-in rates
+  (EVR-P5-0001), the approved KRI thresholds (RFC-P5-0007) and any accepted residual risk.
+- The daily sign-in export EVR-P5-0001 has no rows flagged is_generated_attack = yes, so the
+  attack attempts are not joined to the daily population and are not in kri.csv.
+- Which control would have stopped credential stuffing depends on each control's scope in P4
+  plan.md; a second factor on every loyalty sign-in would act on likelihood, monitoring only on
+  detection, and controls such as backup or patching cannot stop valid-credential logins.
