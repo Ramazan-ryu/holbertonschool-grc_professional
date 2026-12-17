@@ -1,61 +1,69 @@
 Internal auditor's interview (Task 9)
 
+Format for every answer:
+- EVIDENCE = something observed in a cited record (export receipt, document, data file).
+- ESTIMATE = my own judgement or a model output, labelled as such.
+- REFERENCE = where the auditor can open it in my submitted files.
+- LIMITATION = what is not proven.
+
 1. Which source establishes the scope of the full evidence population?
-Claim: The SIEM export EVR-P3-0008 covers 2025-01-01 to 2026-12-31, both dispositions, all 6 scenarios, 240 rows.
-Reference: EVR-P3-0008 scope receipt, hash 84f8e1649d6cdf8d1f5019ce08e8940623dcd0b1aed8a945b975ee98067ac2fc; lab check SIEM_EVENTS_COMPLETE passed (1a-flag.txt).
-Limitation: The data has a fixed arithmetic pattern; completeness of the record set does not prove it is realistic.
+EVIDENCE: SIEM export EVR-P3-0008 receipt shows Dates 2025-01-01 to 2026-12-31, both dispositions, 6 scenarios, 240 rows, population hash 84f8e1649d6cdf8d1f5019ce08e8940623dcd0b1aed8a945b975ee98067ac2fc. The lab check SIEM_EVENTS_COMPLETE passed.
+REFERENCE: 1a-flag.txt; README.md (evidence IDs); report.md section 2.
+LIMITATION: A complete record set does not prove the events are realistic; the data follows a regular pattern.
 
 2. Which apparently sufficient request would have silently omitted a relevant group or event?
-Claim: The default request without dates returned only 2026 (119 rows), dropping 121 events from 2025.
-Reference: EVR-P3-0001 receipt (Dates 2026-01-01 to 2026-12-31, Rows 119) versus EVR-P3-0008.
-Limitation: The source label says "24 months" even on the 12-month receipt, so the label cannot be relied on; only the Dates and Rows fields can.
+EVIDENCE: The default SIEM request with no dates returned 2026 only: 119 rows instead of 240 (receipt EVR-P3-0001, Dates 2026-01-01 to 2026-12-31). The 121 events from 2025 were missing.
+REFERENCE: README.md (EVR-P3-0001 listed as rejected); report.md section 2.
+LIMITATION: The source label reads "24 months" even on the 12-month receipt, so only the Dates and Rows fields can be relied on.
 
 3. Which record most clearly contradicts a manager's or an old report's statement?
-Claim: D05 claims a red cell proves losses above 5m EUR and cites a 6.8m EUR loss event; the largest recorded loss is 183,130 EUR.
-Reference: D05; data/internal_loss_history.csv (LOSS-010); contrast.md P90 table.
-Limitation: The loss history ends in 2025-08 and is per service, so a later large loss cannot be excluded.
+EVIDENCE: D05 (AI draft) claims a red matrix cell proves losses above 5m EUR and cites a 6.8m EUR loss event. The largest loss in internal_loss_history.csv is LOSS-010 (183,130 EUR); no 6.8m EUR record exists.
+REFERENCE: report.md section 8; data/internal_loss_history.csv.
+LIMITATION: The loss history ends in 2025-08, so a later large loss cannot be ruled out.
 
 4. Which business asset or process carries the material consequence, and why?
-Claim: Store payments (payment_outage) carry the highest modelled exposure, P90 1.82m EUR.
-Reference: contrast.md workbook run for payment_outage; EVR-P3-0012 coverage 45 percent.
-Limitation: The lab validator rejected the payment_outage loss interval; the true magnitude is unverified.
+EVIDENCE: payment_outage has 20 realized events in 24 months (EVR-P3-0008) and the lowest control coverage, 45 percent (control-state export EVR-P3-0012). D03 states payment hardening is only partially deployed.
+ESTIMATE: It has the highest annual loss range in my ranges.csv and the highest modelled exposure in contrast.md section 4. Both are estimates, not observed losses.
+REFERENCE: ranges.csv row payment_outage; contrast.md sections 3 and 4.
+LIMITATION: Its per-event loss comes from the store_payments rows of the loss history; that mapping is my assumption.
 
 5. What calculation can the auditor reproduce from your files?
-Claim: Annual loss range = Poisson 90 percent frequency interval x per-event loss min/max; P90 from the workbook.
-Reference: ranges.csv; contrast.md inputs (B2-B8, B6 = 1000, B21 = 27183); EVR-P3-0008 counts.
-Limitation: Requires the same service-to-scenario mapping stated in report.md section 4.
+EVIDENCE: Inputs are the realized counts per scenario (EVR-P3-0008) and the loss rows listed per scenario (LOSS-IDs in the ranges.csv evidence column).
+ESTIMATE: Annual loss range = frequency low x loss low and frequency high x loss high, where frequency is a 90 percent Poisson interval from the realized count.
+REFERENCE: ranges.csv (evidence column states method and loss rows); contrast.md section 2 (method); contrast.md section 4 (workbook inputs B2-B8, B6 = 1000, B21 = 27183).
+LIMITATION: Reproducing it requires the same scenario-to-service mapping stated in contrast.md section 2.
 
 6. What assumption most affects that calculation, and how did you bound it?
-Claim: The upper frequency bound. Raising it by 50 percent moves payment_outage P90 from 1.82m to 2.44m EUR.
-Reference: contrast.md sensitivity table.
-Limitation: Loss mapping is a second major assumption that I could not validate.
+ESTIMATE: The upper frequency bound has the largest effect. I tested it by raising only that input by 50 percent and keeping all others fixed; changing only the seed had a much smaller effect.
+REFERENCE: contrast.md section 4 (sensitivity, one input at a time).
+LIMITATION: The loss mapping is a second major assumption that I could not validate against an approved source.
 
 7. Which person has decision or acceptance authority, and which delegation proves it?
-Claim: Not established. No document or portal record names a risk owner or a delegation of authority.
-Reference: documents D01-D06; portal templates (SIEM_EVENTS, RISK_CONTROL_STATE only).
-Limitation: Owners in report.md section 7 are proposals by function, not authorised acceptors. The analyst does not accept residual risk.
+EVIDENCE: No document (D01-D06) and no portal source (only SIEM events and control state are offered) names a risk owner or a delegation of authority.
+ESTIMATE: report.md section 7 proposes owners by business function; these are proposals, not authorised acceptors.
+REFERENCE: report.md section 7.
+LIMITATION: Acceptance cannot be recorded until a delegation document is provided. As analyst I do not accept residual risk.
 
 8. Which decoy or alternative explanation did you reject, on what evidence?
-Claim: I rejected treating all 240 SIEM events as losses; 180 are blocked attempts.
-Reference: EVR-P3-0008 summary (Realized 60, Blocked 180); EVR-P3-0005 (blocked only, 89 rows for 2026).
-Limitation: Whether "realized" means 60 successful events or 12 incident-joined events is not defined; I used 60.
+EVIDENCE: EVR-P3-0008 summary shows 60 realized events and 180 blocked attempts. I rejected counting all 240 events as losses; blocked attempts are excluded from every frequency.
+REFERENCE: ranges.csv evidence column ("blocked attempts excluded" per row); report.md section 2 (blocked vs realized table).
+LIMITATION: The receipt also shows 12 events joined to an incident. The task does not define whether "realized" means the 60 successful events or the 12 incident-joined ones; I chose the 60 successful events and say so.
 
 9. Which limitation must be disclosed before a board decision?
-Claim: All figures are provisional: no validated per-scenario loss reference, no verified calibration outcomes, no SME-approved ranking.
-Reference: report.md section 9; Check my lab result for ranges (not passed).
-Limitation: 3-flag.txt was not earned.
+ESTIMATE: All euro figures are provisional estimates. There is no approved per-scenario loss source, no verified calibration outcome and no SME-approved ranking.
+REFERENCE: report.md section 9; contrast.md section 5; calibration.csv (every row marked "not a calibration result").
+LIMITATION: Three scenarios have zero realized events, so their frequencies are assumed, not observed.
 
 10. If a control or change was involved, what confirms the operational state rather than the intention?
-Claim: Control state comes from the portal export, not from D03 wording: all 6 scenarios are partial with 45-80 percent coverage.
-Reference: EVR-P3-0012 (same hash as EVR-P3-0003).
-Limitation: No change was requested in P3 (read-only), so no post-change audit evidence exists.
+EVIDENCE: Control state comes from the portal export, not from D03 wording: all 6 scenarios are "partial", coverage 45 to 80 percent. Repeated requests returned the same hash (EVR-P3-0003 and EVR-P3-0012).
+REFERENCE: report.md section 5.
+LIMITATION: P3 is read-only, so no change was requested and no post-change evidence exists.
 
 11. How would the recommended decision change under an alternative valid scenario?
-Claim: If realized means incident-joined only (12 events), the three active scenarios' frequencies fall by about 5 times and none approaches appetite; the ranking of the top three stays the same.
-Reference: Alternative frequency 0.68-4.58 per year (90 percent Poisson interval for 4 events in 2 years).
-Limitation: Not run through the workbook; stated from the frequency change only.
+ESTIMATE: If "realized" meant only the 12 incident-joined events, the three active scenarios would have about one fifth of the frequency I used, and their annual ranges would fall accordingly. Their order relative to the zero-event scenarios would stay the same.
+REFERENCE: report.md section 4 (assumptions table, first row).
+LIMITATION: This alternative was not run through the workbook; it is stated from the change in frequency only.
 
 12. Which file would you hand to the next risk analyst, and what still needs verification?
-Claim: report.md together with ranges.csv and contrast.md.
-Reference: README.md lists each file and its source.
-Limitation: Still to verify: the per-scenario loss reference (payment_outage first), risk owners and delegation, and verified calibration outcomes.
+REFERENCE: report.md together with ranges.csv and contrast.md; README.md lists every file and its source.
+LIMITATION: Still to verify: an approved per-scenario loss source (payment_outage first), the risk owners and their delegation, and real outcomes for the calibration estimates.
