@@ -1,67 +1,71 @@
 # Matrix versus money (Task 5)
 
-## Inputs
+All figures below are **estimates** built from cited sources. Nothing here is a verified forecast or a reference answer.
 
-- Matrix ranks: my own ratings in `instinct.md` (D01 supplies the method but no scores).
-- Event frequency: EVR-P3-0008 (SIEM, 2025-01-01 to 2026-12-31, 240 rows, both dispositions, 6 scenarios, hash `84f8e164...67ac2fc`).
-- Realized = `event_type = successful_event` (60 events). Blocked attempts (180) are excluded from frequency.
-- Loss per event: min / median / max of `data/internal_loss_history.csv` for the mapped service (see `report.md`, Assumptions).
-- Model: `data/calibration_simulation_workbook.xlsx`, sheet `Distribution`, one scenario at a time, 1000 iterations (B6), seed 27183 (B21).
+## 1. Same five scenario IDs
 
-## Workbook runs (one scenario at a time)
+The same five scenario IDs are used in `instinct.md`, `ranges.csv` and this file:
 
-| Scenario | Events/yr min / central / max (B7 / B2 / B8) | Loss/event low / mode / high EUR (B3 / B4 / B5) | P50 (B15) | P90 (B16) | P95 (B17) |
-|---|---|---|---|---|---|
-| payment_outage | 6.63 / 10 / 14.53 | 88,695 / 135,913 / 183,130 | 1,383,992 | 1,821,732 | 1,953,198 |
-| cloud_replica_exposure | 6.63 / 10 / 14.53 | 71,582 / 118,800 / 166,017 | 1,207,847 | 1,608,826 | 1,743,480 |
-| gift_card_fraud | 6.63 / 10 / 14.53 | 54,469 / 101,687 / 148,904 | 1,032,627 | 1,402,646 | 1,537,091 |
-| warehouse_ransomware | 0 / 0.5 / 1.5 | 37,356 / 84,574 / 131,791 | 70,616 | 105,903 | 113,466 |
-| loyalty_credential_abuse | 0 / 0.5 / 1.5 | 20,243 / 67,461 / 114,678 | 53,503 | 88,790 | 96,353 |
+`warehouse_ransomware`, `payment_outage`, `loyalty_credential_abuse`, `gift_card_fraud`, `cloud_replica_exposure`
 
-All percentiles are conditional on these assumptions and are illustrative, not verified forecasts.
+(`supplier_incident` is the sixth portal scenario; it is not ranked here.)
 
-## Sensitivity (one assumption at a time, P90)
+## 2. Source chain for every euro range
 
-| Scenario | Base P90 | Max events x 1.5 | Seed 1 instead of 27183 |
+| Scenario | Frequency source (24 months, realized only) | Loss-per-event source | Euro range used |
 |---|---|---|---|
-| payment_outage | 1,821,732 | 2,442,346 | 1,812,034 |
-| cloud_replica_exposure | 1,608,826 | 2,150,415 | 1,611,999 |
-| gift_card_fraud | 1,402,646 | 1,871,802 | 1,406,715 |
-| warehouse_ransomware | 105,903 | 150,250 | 105,909 |
-| loyalty_credential_abuse | 88,790 | 116,024 | 88,796 |
+| payment_outage | SIEM export EVR-P3-0008: 20 `successful_event` rows | `internal_loss_history.csv`, service `store_payments`: LOSS-005, -010, -015, -020 | `ranges.csv` row payment_outage |
+| cloud_replica_exposure | EVR-P3-0008: 20 rows | service `ecommerce` (mapping is my assumption): LOSS-004, -009, -014, -019 | `ranges.csv` row cloud_replica_exposure |
+| gift_card_fraud | EVR-P3-0008: 20 rows | service `gift_cards`: LOSS-003, -008, -013, -018 | `ranges.csv` row gift_card_fraud |
+| warehouse_ransomware | EVR-P3-0008: 0 realized (40 blocked, excluded) | service `warehouse`: LOSS-002, -007, -012, -017 | `ranges.csv` row warehouse_ransomware |
+| loyalty_credential_abuse | EVR-P3-0008: 0 realized (40 blocked, excluded) | service `loyalty`: LOSS-001, -006, -011, -016 | `ranges.csv` row loyalty_credential_abuse |
 
-The upper frequency bound moves P90 by about 34 percent; the seed moves it by under 1 percent.
+Frequency interval: 90 percent Poisson interval per year from the realized count (20 events → 6.63–14.53 / yr). For zero realized events, I **assume** 0.05–1.5 / yr; this is an estimate, not an observation.
+Loss interval: lowest and highest `loss_eur` of the listed loss rows.
+Annual range: frequency low × loss low, and frequency high × loss high.
 
-## Rank comparison
+## 3. Matrix ordering versus documented euro ranges
 
-| Scenario | Matrix rank | Money rank (P90) | Change |
-|---|---|---|---|
-| warehouse_ransomware | 1 | 4 | down 3 |
-| payment_outage | 2 | 1 | up 1 |
-| loyalty_credential_abuse | 3 | 5 | down 2 |
-| gift_card_fraud | 4 | 3 | up 1 |
-| cloud_replica_exposure | 5 | 2 | up 3 |
+| Scenario | Matrix rank (`instinct.md`) | Matrix colour | Annual loss range, EUR (`ranges.csv`) | Money rank (by range high) |
+|---|---|---|---|---|
+| warehouse_ransomware | 1 | red | 1,868 – 197,405 | 4 |
+| payment_outage | 2 | amber | 587,811 – 2,661,064 | 1 |
+| loyalty_credential_abuse | 3 | amber | 1,012 – 171,772 | 5 |
+| gift_card_fraud | 4 | amber | 360,984 – 2,163,725 | 3 |
+| cloud_replica_exposure | 5 | amber | 474,397 – 2,412,395 | 2 |
 
-## Material reversals supported by the data
+### Reversals supported by the cited data
 
-1. **Warehouse ransomware: matrix 1 to money 4.** The red cell came from impact alone. EVR-P3-0008 has 40 ransomware events in 24 months and all 40 are blocked attempts; zero realized. The P90 of about 0.11m EUR rests only on an assumed frequency of at most 1.5 events per year.
-2. **Cloud replica exposure: matrix 5 to money 2.** Likelihood bin 2 hid 20 realized events in 24 months (about 10 per year). Frequency, not impact, drives its exposure.
+1. **warehouse_ransomware: matrix 1 → money 4.** Its red cell came from impact alone. EVR-P3-0008 shows no realized ransomware event in 24 months, so its euro range rests on an assumed frequency.
+2. **cloud_replica_exposure: matrix 5 → money 2.** A likelihood score of 2 hid 20 realized events in 24 months.
 
-Other moves (payment, gift card, loyalty) also change order, but by smaller steps. The reversal count depends on my own matrix ratings, because D01 supplies no reference scores.
+The ranges of payment_outage, cloud_replica_exposure and gift_card_fraud overlap, so their order among themselves is not certain. The gap between these three and the two zero-event scenarios is large and does not depend on the overlap.
 
-## Appetite comparison (D02: P90 annual loss above 2.5m EUR must be escalated)
+## 4. Illustrative simulation (labelled estimate)
 
-- No scenario breaches 2.5m EUR at base inputs. The highest is payment_outage at 1.82m EUR.
-- payment_outage comes within 0.06m EUR of the threshold when its upper frequency bound is raised by 50 percent (2.44m EUR).
-- **Status: no verified breach; payment_outage is the candidate, pending.** I cannot confirm a breach without a validated loss reference for payment_outage: the lab validator rejected the store_payments loss interval from `internal_loss_history.csv`.
+To compare against the board appetite (D02: escalate if modelled P90 annual loss exceeds €2.5m), I ran the course workbook **one scenario at a time**. These outputs are **model estimates conditional on the inputs above**, not observed losses and not a reference value.
 
-## Model limitations
+Workbook settings: `Distribution` sheet; frequency min / most likely / max in B7 / B2 / B8; loss low / mode / high in B3 / B4 / B5 (mode = median of the cited loss rows); iterations B6 = 1000; seed B21 = 27183.
 
-- One loss-per-event draw is applied to all events in a year (`Simulation!E = D x F`). This makes the tail wider than a compound model.
-- Loss data is per service, not per scenario, and covers 2024-01 to 2025-08 with no incident IDs.
-- Three scenarios have zero realized events; their frequency is an assumption.
-- D02 marks the 2.5m EUR threshold as an authored scenario input.
+| Scenario | Modelled P90, EUR (workbook B16) | Status against €2.5m |
+|---|---|---|
+| payment_outage | ≈ 1.82m | below; closest to threshold |
+| cloud_replica_exposure | ≈ 1.61m | below |
+| gift_card_fraud | ≈ 1.40m | below |
+| warehouse_ransomware | ≈ 0.11m | below |
+| loyalty_credential_abuse | ≈ 0.09m | below |
 
-## Business decision that could change
+Sensitivity, one input at a time: raising the maximum frequency by 50 percent moves the payment_outage estimate to about €2.44m. Changing the seed moves it by under 1 percent.
 
-A colour-based plan would fund ransomware hardening first. The money view points pre-peak spending at payment hardening (D03: partially deployed; EVR-P3-0012: 45 percent coverage, the lowest) and at cloud replica exposure. If the payment_outage loss reference turns out higher than my interval, payment_outage could cross appetite and require committee escalation before peak.
+**Appetite status: no breach established; payment_outage is the candidate, pending verification.** These estimates cannot confirm or rule out a breach until the per-scenario loss inputs are validated by an approved source.
+
+## 5. Limitations
+
+- Losses are recorded per service, not per scenario; the scenario-to-service mapping is my assumption.
+- Three of the five scenarios have zero realized events; their frequency is assumed.
+- The workbook applies one loss draw to all events in a year, which widens the upper tail.
+- Matrix ranks are my own (D01 provides the method but no scores).
+
+## 6. Business decision that could change
+
+A colour-based plan would fund ransomware first. The euro ranges point pre-peak spending at payment hardening (D03: partially deployed; control-state export: 45 percent coverage, the lowest) and at cloud replica exposure. If a validated loss source raises payment_outage per-event losses, it may cross the appetite and need committee escalation before peak.
