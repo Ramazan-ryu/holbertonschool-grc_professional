@@ -1,16 +1,20 @@
-# Starting obligation hypotheses
+# Harborline obligation hypotheses
 
-These six falsifiable hypotheses were recorded before opening the Harborline evidence pack. They are investigation starting points, not legal conclusions.
+## Starting position — recorded before opening the evidence pack
 
-| # | Potential obligation source | Expected owner | Possible conflict | Testable verification question |
+The entries below are falsifiable hypotheses, not legal conclusions. They record my initial position before reviewing Harborline evidence.
+
+| # | Potential obligation source | Expected owner | Possible conflict | Verification question |
 |---|---|---|---|---|
-| 1 | Northstar Annex S §6.1 incident notice | Harborline Director of Service Delivery | The contractual confirmed-impact trigger and 24-hour clock may differ from statutory incident reporting. | Does the signed clause require notice within 24 hours after Harborline determines a confirmed incident materially affected Northstar managed-service data? |
-| 2 | Cedarfield Schedule S §9 incident escalation | Harborline Service Delivery Owner | A suspected compromise and one-business-day escalation may be confused with a confirmed-impact or statutory significant-incident trigger. | Does the schedule require suspected service compromise to be escalated to Cedarfield’s security contact within one business day? |
-| 3 | Client backup, restore and patch duties | Harborline Service Delivery Owner | Central policies may be cited even when client-specific jobs fail, restore tests are missing or patch evidence is incomplete. | Which client-scoped job records, restore tests and patch-aging records show each contracted system’s status? |
-| 4 | NIS2 management-body duties, Article 20 | Harborline management body | Management approval and oversight may be assumed from delegated security work or an ISO certification plan. | Does the regulatory brief place Harborline in scope, and what records demonstrate management approval, oversight and training? |
-| 5 | NIS2 risk-management and incident-reporting duties, Articles 21 and 23 | Harborline security owner and incident lead | Customer contract notices may be treated as equivalent to NIS2 duties, though scope, trigger, recipient and reporting stages differ. | What evidence establishes Harborline’s in-scenario role and the incident criteria, awareness time, recipients and statutory reporting steps? |
-| 6 | GDPR processor duties, Articles 28, 32 and 33 | Harborline as processor; Northstar as controller under the supplied DPA | Processor-to-controller escalation may be confused with a controller’s conditional supervisory-authority notification. | What processing and DPA clauses apply, and are processor assistance, security and breach-escalation duties separately evidenced? |
+| 1 | Client contract incident-notification clause | Harborline service-delivery lead | A contractual notice clock may have a different trigger, recipient, or deadline from a statutory reporting clock. | What exact clause defines the event that starts the clock, the notice recipient, and the deadline? |
+| 2 | Client backup, restore, and patch commitments | Harborline service-delivery owner | A central policy or summary may be treated as proof even when client-specific jobs have failed or lack test evidence. | Which dated records show backup, restore-test, and patch status for each contracted client environment? |
+| 3 | NIS2 management-body duties | Harborline management body, if Harborline is in scope | Management approval and oversight may be assumed from delegated security work without evidence of management involvement. | What establishes whether Harborline is an in-scope entity, and what records show management approval and oversight? |
+| 4 | NIS2 cybersecurity risk-management measures | Harborline security owner, if Harborline is in scope | A control framework or certificate may be treated as proof that specific statutory measures are operating. | Which risk-management measures apply to Harborline, and what operating records show they are implemented? |
+| 5 | NIS2 significant-incident reporting | Harborline incident lead, if Harborline is in scope | A customer contract notice may be treated as equivalent to a statutory significant-incident report despite different triggers and recipients. | What event meets the statutory significance test, when did the entity become aware, and which recipient and reporting stages apply? |
+| 6 | GDPR processor security and breach-assistance duties | Harborline privacy lead as processor, if Harborline processes customer personal data | Processor notice to a controller may be confused with the controller’s separate supervisory-authority notification duty. | For each service, who is controller and processor, what personal data is processed, and what does the DPA require after a breach? |
 
-## Evidence-change notes
+## Evidence-change notes — added after reviewing the pack
 
-After reviewing the pack, D01 and D02 confirmed the client-contract clauses; D06 stated Harborline is an important entity for this fictional exercise; D07 named Northstar as controller and Harborline as processor. EVR-P1-0001.csv and EVR-P1-0002.csv show five enabled local administrators without enforced MFA who are absent from the IDP export. EVR-P1-0003.csv shows two failed backup jobs and four records with `lastTest=none`. These findings changed the investigation priorities but do not, by themselves, establish legal conclusions or remediation.
+The contract and regulatory documents confirmed that these hypotheses needed to be assessed separately: Northstar has a 24-hour confirmed-material-impact notice clause; Cedarfield has a one-business-day suspected-compromise escalation clause; the in-scenario regulatory brief identifies Harborline as an important entity; and the supplied Northstar DPA identifies Northstar as controller and Harborline as processor.
+
+The supplied RMM evidence also revealed enabled local administrator accounts without enforced MFA that are absent from the IDP inventory. Backup evidence includes failed jobs and records with no last restore-test date. These findings change the assessment priorities, but do not by themselves establish that the relevant legal or contractual duties have been met.
