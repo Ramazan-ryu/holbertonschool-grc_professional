@@ -1,0 +1,30 @@
+AUDITOR INTERVIEW PREP — HARBORLINE
+
+Evidence trail
+- EVR-P1-0001.csv: 62 enabled RMM identities across Northstar Healthcare, Cedarfield Logistics and Harborline Internal. Five local administrators (RMM-009, 017, 033, 051, 059) have MFA not enforced.
+- EVR-P1-0002.csv: 57 federated IDP identities; the five local RMM admins are absent.
+- EVR-P1-0003.csv: BKP-013 and BKP-026 failed. CED-06, HAR-03, HAR-12 and NOR-09 show lastTest=none. Patch compliance ranges from 85% to 99%.
+- EVR-P1-0004.csv: three service desk environments.
+- EVR-P1-0006: portal IDP export, 57 users.
+- EVR-P1-0007: portal service-desk environment export, 3 environments.
+- D01: Northstar Annex S §§4.2, 6.1, 8.2.
+- D02: Cedarfield Schedule S §§3, 7, 9.
+- D06: Harborline is an important entity for this fictional NIS2 exercise and acts as processor for customer-controlled data.
+- D07: Northstar is controller and Harborline is processor.
+- Lab checks: P1_RMM_COMPLETE passed; Compliance gap discovery passed. Tokens are in 1a-flag.txt and 6a-flag.txt.
+
+Twelve questions and responses
+1. Why include client interfaces in scope? Northstar §8.2 requires client systems administered through privileged Harborline interfaces in risk/trust-boundary analysis.
+2. Why include RMM? The gateway reaches two client environments; local and federated accounts are used by shared Harborline operators.
+3. Is the account population complete? The RMM completeness check passed. Reconcile the 62-account export against the 57-user IDP export and three portal environments.
+4. What did the IDP miss? Five local RMM administrators: RMM-009, 017, 033, 051 and 059.
+5. Does MFA registration prove enforcement? No. Those five local accounts show MFA not enforced.
+6. What backup evidence is weak? Two failed jobs and four records without a last-test date; obtain repair and restore evidence.
+7. Are patch values below 90% a breach? Not established; threshold, aging, severity and denominator are not supplied.
+8. What is Northstar’s notice clock? Annex S §6.1: within 24 hours after Harborline determines a confirmed incident materially affected Northstar managed-service data.
+9. How is Cedarfield’s clock different? Schedule S §9: suspected service compromise is escalated within one business day.
+10. How does NIS2 differ? Article 23 reporting applies to significant incidents and follows a staged statutory process separate from customer contract notices.
+11. What is Harborline’s GDPR role? Under the supplied DPA, Northstar is controller and Harborline processor. Processor-to-controller notice differs from controller-to-authority reporting.
+12. What sample would resolve remaining issues? Inspect account review records, backup repair/restore tests, patch aging, and a tabletop covering each contract and statutory notice pathway.
+
+Outstanding operating evidence is recorded in obligations.csv and gaps.csv.
