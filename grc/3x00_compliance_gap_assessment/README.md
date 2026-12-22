@@ -1,52 +1,69 @@
-# Harborline M3P1 Submission Map
+# Compliance gap assessment: Harborline Managed Services (P1)
 
-This map distinguishes submitted work products from the evidence used to prepare them. The scenario documents and datasets are training materials.
+ISO/IEC 27001 gap assessment for a fictional managed service provider, prepared in the role of ISMS Manager. It separates law, signed contract clauses, technical findings and voluntary frameworks, and tests written claims against exported evidence.
 
-## Submission files
+All people, clients and records are fictional training data. This is not legal advice.
 
-| File | Evidence source | Purpose | Limitation |
+## Main findings
+
+- **Hidden administrators:** 5 of 62 RMM accounts are local administrators without enforced MFA. The identity-provider report shows 100% enforcement because it does not include them.
+- **Client-level gaps:** 2 of 36 backup jobs failed, 4 systems have no recorded test, and 14 systems are below 90% patch compliance.
+- **Different clocks:** the Northstar, Cedarfield, NIS2 and GDPR notices have different triggers, recipients and deadlines.
+- **Certification dates:** if the 12-month periods start on the contract effective dates, a new 12-month programme finishes after both client milestones.
+
+## Submitted files
+
+| File | Task | Description | Evidence source |
 |---|---|---|---|
-| `README.md` | Submission contents and supplied evidence inventory | Maps each work product and evidence source | Index only; it adds no control evidence |
-| `instinct.md` | Initial hypotheses recorded before evidence review; post-review references D01–D09 and EVR-P1-0001.csv–EVR-P1-0004.csv | Preserves six falsifiable starting hypotheses and notes evidence that changed the assessment | Hypotheses are not legal findings |
-| `1a-flag.txt` | Token shown by the passed RMM completeness check | Records that checkpoint token | Does not prove each RMM control is effective |
-| `obligations.csv` | D01, D02, D06, D07; EVR-P1-0001.csv–EVR-P1-0004.csv | Registers contractual, NIS2 and GDPR obligations, roles, triggers, deadlines and evidence | Legal applicability and operational status are identified separately |
-| `scope.md` | D01, D02, D07, D08; EVR-P1-0001.csv and EVR-P1-0004.csv | Defines managed-service scope, interfaces, dependencies and contested exclusions | Supplied records do not provide a complete client asset inventory |
-| `crosswalk.csv` | D01, D02, D06, D07; cited NIS2, GDPR, NIST CSF 2.0 and ISO/IEC 27001:2022 references | Maps related requirements and distinguishes non-equivalent duties | A mapping does not establish equivalence or compliance |
-| `gaps.csv` | EVR-P1-0001.csv–EVR-P1-0004.csv; EVR-P1-0006; EVR-P1-0007; D01–D09 | Records CSF observations, targets, evidence, actions, owners and priorities | Each current-state observation is tied to source IDs; records do not by themselves prove remediation |
-| `6a-flag.txt` | Token shown by the passed Compliance gap discovery check | Records that checkpoint token | Does not prove that identified gaps have been remediated |
-| `roadmap.md` | Northstar Annex S §8.2; obligations and gaps in this submission | Sequences scope, risk, treatment, operation, audit, management review and certification gates | A planned sequence is not proof of readiness or certification |
-| `transfer.md` | DORA and ISO/IEC 27001:2022 references | Applies the mapping method to a separate fictional financial entity | Assumptions require confirmation for a real entity; no new-sector exports are claimed |
-| `audit.txt` | EVR-P1-0001.csv–EVR-P1-0004.csv; EVR-P1-0006; EVR-P1-0007; D01–D09 | Summarizes the evidence trail, interview responses and unresolved questions | Does not replace an independent audit or additional operating samples |
+| `README.md` | All | This guide to the files and evidence | All files below |
+| `instinct.md` | 0 | Six starting hypotheses about obligation sources | Project brief only; not evidence |
+| `1a-flag.txt` | 1 | Token for the RMM evidence checkpoint | Lab "Check my lab" page |
+| `obligations.csv` | 2 | Register of 38 rows with role, trigger, deadline, owner, clause and evidence, including lookalikes that Harborline does not owe | D01, D02, D03, D04, D06, D07; official NIS2, GDPR and 2024/2690 texts; EVR-P1-0001 to 0004 |
+| `scope.md` | 3 | Proposed certification boundary, interfaces, processor roles and contested exclusions | D01, D02, D06, D07, D08; EVR-P1-0001 to 0004 |
+| `crosswalk.csv` | 5 | 28 typed mappings between contracts, NIS2, GDPR, ISO/IEC 27001 and CSF 2.0 | D01, D02, D05, D07; official legal and NIST texts; ISO/IEC 27001 control references |
+| `6a-flag.txt` | 6 | Token for the discovery checkpoint | Lab "Check my lab" page |
+| `gaps.csv` | 7 | 13 gaps with current and target CSF state, action, owner and priority | EVR-P1-0001 to 0004; clauses in `obligations.csv`; D09 as template |
+| `roadmap.md` | 8 | Twelve-month plan with owners, dependencies and decision gates | `gaps.csv`, `obligations.csv`, `scope.md`; D01 and D02 |
+| `transfer.md` | 9 | Five DORA requirements mapped to ISO/IEC 27001 for another organisation | DORA text and ISO/IEC 27001 references; no lab evidence |
+| `audit.txt` | 10 | Trace from findings to evidence, with assumptions and open questions | All files above and EVR-P1-0001 to 0004 |
 
-## Evidence inventory
+## Lab evidence
 
-| Supplied evidence file | Source and contents | Used for | Limitation |
-|---|---|---|---|
-| `EVR-P1-0001.csv` | RMM accounts RMM-001–RMM-062; fields include client, identity kind, role, MFA and owner | RMM population, local/federated comparison and MFA observations | CSV content alone does not establish every operating control |
-| `EVR-P1-0002.csv` | IDP inventory for federated owner IDs | Reconciliation against RMM accounts | Federated identities only; not the RMM account population |
-| `EVR-P1-0003.csv` | Backup job IDs BKP-001–BKP-036, client, system, status, last test and patch percentage | Client-level backup, restore-test and patch observations | Contains no patch aging, severity or contractual threshold |
-| `EVR-P1-0004.csv` | CLI-1 Northstar Healthcare, CLI-2 Cedarfield Logistics, CLI-3 Harborline Internal | Environment scope and service owner | Three listed environments do not independently prove the full contracted asset inventory |
-| `EVR-P1-0006` | Portal IDP export; 57 users | Federated identity comparison | IDP export does not include tool-local RMM identities |
-| `EVR-P1-0007` | Portal service-desk export; 3 environments | Environment scope cross-check | Environment list does not establish backup/patch coverage per asset |
-| `stakeholder_obligations_seed.csv` | Draft rows SRC-01–SRC-06 with sources, draft responsibilities and `Unverified` state | Starting obligation-source inventory | Seed entries are explicitly unverified and are not treated as proof of binding obligations |
-| `D01_client_contract_northstar.md` | Northstar Annex S §§4.2, 6.1 and 8.2 | Audit rights, incident notice and certification/scope requirements | Scenario training contract; implementation evidence must be assessed separately |
-| `D02_client_contract_cedar.md` | Cedarfield Schedule S §§3, 7 and 9 | Role-based review, audit sampling and incident escalation | Scenario training contract; implementation evidence must be assessed separately |
-| `D03_questionnaire_northstar.md` | Northstar supplier questionnaire | Identifies customer evidence requests | Questionnaire questions are not proof that controls operate |
-| `D04_questionnaire_cedarfield.md` | Cedarfield supplier questionnaire | Identifies customer evidence requests | Questionnaire questions are not proof that controls operate |
-| `D05_questionnaire_harborline_internal_assessor.md` | Internal assessor questionnaire and legacy ISO crosswalk reference | Identifies internal assessment prompts | Questionnaire is not evidence of implementation |
-| `D06_regulatory_brief.md` | In-scenario NIS2 scope and role assumptions | NIS2 Articles 20, 21 and 23 analysis | Fictional exercise assumption, not a real-world legal determination |
-| `D07_data_processing_agreement.md` | Northstar controller/Harborline processor terms | GDPR processor-role and assistance analysis | Applies to the described Northstar processing; do not assume identical Cedarfield terms |
-| `D08_architecture_interview.md` | RMM gateway, local accounts, shared operators and client-interface statements | Scope and RMM dependency analysis | Interview statement should be corroborated with technical records |
-| `D09_csf_current_target_template.md` | CSF worksheet prompts | Current/target profile structure | Prompts are not observed control evidence |
-| `README.txt` | Archive note stating the pack contains fictional documents/static data and directs learners to the Service Desk Portal for live evidence | Evidence provenance and limitations | Not a project submission map and not a live-state export |
+| Reference | Content | Population |
+|---|---|---|
+| EVR-P1-0001 | RMM inventory | 62 accounts: 57 federated and 5 local, in 3 environments |
+| EVR-P1-0002 | Identity-provider MFA report | 57 federated identities |
+| EVR-P1-0003 | Backup, last test and patch compliance | 36 systems: 12 in each of 3 environments |
+| EVR-P1-0004 | Service scope | 3 environments: Northstar Healthcare, Cedarfield Logistics, Harborline Internal |
 
-## Itemized observations referenced in `gaps.csv`
+Row counts were recalculated from the CSV exports. Run time and population hash are on each portal scope receipt. SHA-256 hashes of the CSV files used are in `audit.txt`.
 
-- Local RMM MFA: EVR-P1-0001.csv records RMM-009, RMM-017, RMM-033, RMM-051 and RMM-059 as local administrators with `mfaEnforced=false`. Their owner IDs EMP-009, EMP-017, EMP-033, EMP-051 and EMP-059 do not appear in EVR-P1-0002.csv.
-- Failed backup jobs: EVR-P1-0003.csv records BKP-013 for Cedarfield Logistics and BKP-026 for Harborline Internal with `jobStatus=failed`.
-- Missing last-test values: EVR-P1-0003.csv records `lastTest=none` for CED-06, HAR-03, HAR-12 and NOR-09.
-- Patch values below 90%: EVR-P1-0003.csv records CED-03–CED-07, HAR-06–HAR-10 and NOR-01–NOR-04 below 90%. The CSV does not state that 90% is a contractual or policy threshold.
+## Artifact pack references
 
-## Checkpoint tokens
+| ID | Document |
+|---|---|
+| D01 | Northstar Healthcare agreement, Annex S |
+| D02 | Cedarfield Logistics MSA, Schedule S |
+| D03, D04 | Northstar and Cedarfield questionnaires (ISO/IEC 27001:2022) |
+| D05 | Internal assessor questionnaire (legacy ISO/IEC 27001:2013 numbering) |
+| D06 | Regulatory brief |
+| D07 | Northstar data-processing addendum |
+| D08 | Architecture interview |
+| D09 | CSF 2.0 current and target profile template |
 
-The contents of `1a-flag.txt` and `6a-flag.txt` are tokens issued by the lab checks. They record checkpoint results and are not evidence that the underlying control gaps have been remediated.
+These documents contain obligations and claims. They do not prove that a control works. The pack's `stakeholder_obligations_seed.csv` is unverified and was not used as evidence.
+
+## How the files connect
+
+1. Each row in `obligations.csv` cites a clause, an export and at least one `gapId`.
+2. Each `gapId` leads to a row in `gaps.csv` with the action and owner.
+3. `roadmap.md` places the gaps in the certification programme.
+4. `audit.txt` lets a reviewer follow the main conclusions back to their source.
+
+## Limits
+
+- Harborline's NIS2 and processor roles come from the training brief and are not confirmed by counsel.
+- Owners, the 95% patch target and the 90-day restore-test interval are proposals.
+- No Cedarfield data-processing agreement was found in the pack.
+- The exports do not prove access reviews, incident notifications or management approval. See the open questions in `audit.txt`.
+- P1 is read-only, so no change was made to any system.
