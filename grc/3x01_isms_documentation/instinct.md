@@ -1,13 +1,20 @@
 # First instinct: keep, merge or archive
 
-**Recorded:** 2026-12-24
-**Basis:** general knowledge of ISO/IEC 27001 and of what template toolkits usually contain. No DMS identifiers are used.
-**Disclosure:** this version was drafted with AI assistance after the P2 exports had been downloaded. It is a reasoned initial triage, not proof of a pre-register guess.
-**Rule:** the table is frozen once committed. Corrections go in the comparison section, never in the table.
+Twenty provisional choices about items that ISO/IEC 27001 toolkits commonly contain. Each one is a hypothesis to test, not a final decision.
 
-"Keep" means it probably earns a place as a controlled document. "Merge" means the content is needed but not as a separate file. "Archive" means it probably adds upkeep without supporting a decision.
+- **Keep:** probably earns a place as a controlled document.
+- **Merge:** the content is needed, but not as a separate file.
+- **Archive:** probably adds upkeep without supporting a decision.
 
-| # | Toolkit item | Choice | Reason | Uncertainty |
+## Source limitation
+
+- **Timing:** this table was drafted with AI assistance on 2026-12-24, after the P2 exports had been downloaded. No earlier record of these choices exists, so this file cannot prove a guess made before the register was available.
+- **Basis:** the items and reasons come from general knowledge of ISO/IEC 27001. No choice cites a DMS record, and none was changed to match the register.
+- **Rule:** the table is now fixed. Later findings go in the comparison section with their source.
+
+## Provisional choices
+
+| # | Toolkit item | Hypothesis | Reason | Uncertainty |
 |---|---|---|---|---|
 | 1 | ISMS scope statement | Keep | Clause 4.3 requires it; customers will check it | Low |
 | 2 | Information security policy | Keep | Clause 5.2 requires it | Low |
@@ -34,34 +41,32 @@
 
 ## Verification plan
 
-The choices above stay as first recorded. This plan lists the evidence to look for and the finding that would change each decision. A changed decision is written in the comparison section, with its source.
-
-| # | Evidence question | What would change the decision |
-|---|---|---|
-| 1 | Does an approved P1 scope already exist as a controlled document? | Merge if another approved record already holds the full scope |
-| 2 | Who approved it, and does it fit the P1 scope? | Merge if a current approved policy already covers it |
-| 3 | Do both processes appear in one usable document? | Split only if different teams run each process |
-| 4 | Is there a live risk tool that holds the same data? | Archive the template if the tool is the controlled record |
-| 5 | Does it use the 2022 controls and justify each decision? | Merge if the risk record already holds a complete statement |
-| 6 | Does each objective have an owner, target and measure? | Merge if the metrics record already holds the plan |
-| 7 | Who reads it, and where does the data come from? | Keep separately if several teams must update it |
-| 8 | Does a customer contract or a process owner need it? | Keep if a contract requires it or staff use it |
-| 9 | Is the analysis too long for the scope document? | Keep separately if it has a different owner or review cycle |
-| 10 | Which controls does the DMS enforce by itself? | Merge into a short rule if the DMS enforces most of them |
-| 11 | Do records follow different retention or access rules? | Keep if records need a distinct process |
-| 12 | Are the programme and results already recorded elsewhere? | Merge if one existing audit record covers both |
-| 13 | Does the appointed auditor use it? | Keep if the auditor relies on it |
-| 14 | Do board or CEO minutes already cover the required topics? | Merge if existing minutes provide the evidence |
-| 15 | Does the ticket system record causes and results? | Archive the template if the ticket system is sufficient |
-| 16 | Does any contract still ask for it? | Keep only if a contract requires it |
-| 17 | Do the risk assessment and SoA select supplier controls? | Archive if no in-scope supplier risk needs it |
-| 18 | Does the backup tool already store restore results? | Archive if the tool provides complete records |
-| 19 | Is sensitive paper or a shared office in scope? | Keep separately if the risk needs its own rule |
-| 20 | Which controls does the SoA select, and which need written rules? | Keep only the individual policies justified by risk, law or contract |
+| # | Toolkit item | Evidence question | What would change the decision |
+|---|---|---|---|
+| 1 | ISMS scope statement | Does an approved P1 scope already exist as a controlled document? | Merge if another approved record already holds the full scope |
+| 2 | Information security policy | Who approved it, and does it fit the P1 scope? | Merge if a current approved policy already covers it |
+| 3 | Risk assessment and treatment method | Do both processes appear in one usable document? | Split only if different teams run each process |
+| 4 | Risk register with treatment plan | Is there a live risk tool that holds the same data? | Archive the template if the tool is the controlled record |
+| 5 | Statement of Applicability | Does it use the 2022 controls and justify each decision? | Merge if the risk record already holds a complete statement |
+| 6 | Security objectives plan | Does each objective have an owner, target and measure? | Merge if the metrics record already holds the plan |
+| 7 | Metrics and KPI workbook | Who reads it, and where does the data come from? | Keep separately if several teams must update it |
+| 8 | ISMS manual | Does a customer contract or a process owner need it? | Keep if a contract requires it or staff use it |
+| 9 | Context and interested-parties analysis | Is the analysis too long for the scope document? | Keep separately if it has a different owner or review cycle |
+| 10 | Document control procedure | Which controls does the DMS enforce by itself? | Merge into a short rule if the DMS enforces most of them |
+| 11 | Separate record control procedure | Do records follow different retention or access rules? | Keep if records need a distinct process |
+| 12 | Internal audit programme and report | Are the programme and results already recorded elsewhere? | Merge if one existing audit record covers both |
+| 13 | Internal audit checklist for every clause | Does the appointed auditor use it? | Keep if the auditor relies on it |
+| 14 | Management review minutes | Do board or CEO minutes already cover the required topics? | Merge if existing minutes provide the evidence |
+| 15 | Corrective action log | Does the ticket system record causes and results? | Archive the template if the ticket system is sufficient |
+| 16 | Separate preventive action procedure | Does any contract still ask for it? | Keep only if a contract requires it |
+| 17 | Supplier security questionnaire | Do the risk assessment and SoA select supplier controls? | Archive if no in-scope supplier risk needs it |
+| 18 | Backup test template | Does the backup tool already store restore results? | Archive if the tool provides complete records |
+| 19 | Clean desk policy | Is sensitive paper or a shared office in scope? | Keep separately if the risk needs its own rule |
+| 20 | One policy per Annex A control | Which controls does the SoA select, and which need written rules? | Keep only the individual policies justified by risk, law or contract |
 
 ## Later comparison with the full register
 
-Added after reviewing EVR-P2-0001. The table above was not changed.
+This section uses EVR-P2-0001. No choice in the table was changed to match it.
 
 - **The titles do not match the guess.** The register holds seven repeated families (for example "Risk review Policy" and "Backup testing Template"). No title says scope, Statement of Applicability, internal audit or management review.
 - **The bigger problem was control, not volume.** I triaged by usefulness and did not predict that all 140 records would lack an approver and a next review date.
