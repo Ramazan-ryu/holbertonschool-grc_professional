@@ -21,65 +21,83 @@ can do that. It issued the token in 7a-flag.txt for the state at that time.
 The token does not cover later edits or show that the ISMS is effective.
 
 1A. AUDIT CHALLENGES
-Each entry gives the challenge, the evidence, and what the evidence cannot show.
+Each challenge is tested against a submitted file or a DMS receipt. Text in
+quotation marks is copied from the source named beside it. "Source limitation"
+marks what the lab cannot show; section 8 names the record needed.
 
-DMS source and export
-  Challenge: Is the export the whole register, and is it unaltered?
-  Evidence:  [RECEIPT] EVR-P2-0001, 0004 and 0005 cover all statuses, 140 rows
-             each. A published-only export would have hidden drafts and
-             obsolete records. The EVR-P2-0001 file matches its portal hash.
-  Limit:     [OPEN] EVR-P2-0004 and 0005 were read in the portal. Their hashes
-             are the portal's values and were not recalculated.
+C1. DMS source and export
+  Challenge:  Is the export the whole register?
+  Evidence:   README.md, receipts table: EVR-P2-0001, 0004 and 0005 each cover
+              "all statuses" and 140 rows. Section 6B accounts for all 140 by
+              edition and status.
+  Finding:    SUPPORTED. The counts add up, and drafts and archived records are
+              included. EVR-P2-0001 also matches its portal hash.
+  Source limitation: the hashes of 0004 and 0005 are the portal's own values.
 
-Policy, clauses 5.1 and 5.2 (policy.md)
-  Challenge: Does the policy meet each part of clause 5.2?
-  Evidence:  Purpose: section 1. Objectives framework: section 4. Applicable
-             requirements and continual improvement: section 3. Communication
-             and availability: section 8. DMS record: DMS-050 v3.1.
-             [RECEIPT] RFC-P2-0016 shows its publication.
-  Limit:     [OPEN] No CEO endorsement, staff notice or external release is
-             recorded. The file was not compared with the text in DMS-050.
+C2. Policy, clauses 5.1 and 5.2
+  Challenge:  Does policy.md contain what clause 5.2 asks for?
+  Evidence:   Purpose, section 1: "Customers give Harborline privileged access"
+              Objectives, section 4: "This policy is the framework for the
+              objectives"
+              Requirements, section 3: "Meet applicable requirements."
+              Improvement, section 3: "Improve continually."
+              Communication, section 8: "Staff read the current version in the
+              DMS."
+  Finding:    SUPPORTED for the policy text. PARTLY SUPPORTED for leadership:
+              policy.md says "CEO endorsement is still open".
+  Source limitation: the portal does not display the text held in DMS-050.
 
-Planned change, clause 6.3 (docmap.csv row 6.3; control.csv)
-  Challenge: Were the changes planned, or only recorded afterwards?
-  Evidence:  [RECEIPT] EVR-P2-0001 shows the defects before the first change.
-             The RFC times show owners set first, then archives, then versions
-             and publication.
-  Limit:     [OPEN] No change plan was approved in advance. The order of work
-             supports planning but does not prove it.
+C3. Planned change, clause 6.3
+  Challenge:  Was the change planned?
+  Evidence:   docmap.csv, row 6.3: "Changes must be planned but clause 6.3 names
+              no documented information"
+              control.csv: each row has the state before and after. The receipt
+              times run from owners, to archives, to versions and publication.
+  Finding:    PARTLY SUPPORTED. The defects were identified in EVR-P2-0001
+              before the first change, and the work followed a clear order.
+  Source limitation: P2 has no approval step, so no pre-approved plan exists.
 
-Ownership (control.csv)
-  Challenge: Does every core document have an accountable owner?
-  Evidence:  [RECEIPT] EVR-P2-0005 shows an owner for all 11 (section 3A).
-             RFC-P2-0003 and 0004 filled the blanks on DMS-055 and DMS-111.
-  Limit:     [OPEN] The owners are roles or departments. No record shows that
-             they accepted the responsibility.
+C4. Ownership
+  Challenge:  Does every core document have an owner?
+  Evidence:   control.csv, DMS-055: "assign owner: blank -> Head of Information
+              Security" (RFC-P2-0003); DMS-111: the same (RFC-P2-0004).
+              Section 3A lists the owner of all 11.
+  Finding:    SUPPORTED. No core document has a blank owner in EVR-P2-0005.
 
-Versions (control.csv)
-  Challenge: Is each version the result of a controlled change?
-  Evidence:  [RECEIPT] Four documents have old and new versions: RFC-P2-0009,
-             0010, 0022 and 0023.
-  Limit:     [OPEN] The seven published drafts kept their draft version numbers.
-             No receipt describes what changed in any version.
+C5. Versions
+  Challenge:  Are the current versions traceable?
+  Evidence:   control.csv, DMS-139: "upsert version: 2.6 -> 2.7" (RFC-P2-0023).
+              DMS-051, DMS-111 and DMS-132 have the same kind of entry.
+  Finding:    SUPPORTED for four documents. The other seven moved from draft to
+              published and kept their version number, as control.csv shows.
+  Source limitation: receipts do not describe what changed inside a version.
 
-Approvals (control.csv; docmap.csv)
-  Challenge: Is the recorded approval independent and sufficient?
-  Evidence:  [RECEIPT] Each core document has an approver in EVR-P2-0005.
-  Limit:     Not independent for the eight documents that the approver also
-             owns. The 104 documents in section 3B have no approver.
+C6. Approvals
+  Challenge:  Is approval recorded, and is it independent?
+  Evidence:   control.csv, DMS-050: "Approver = Head of Information Security."
+              (RFC-P2-0016). Section 3A lists a receipt for all 11.
+  Finding:    SUPPORTED that approval is recorded. NOT SUPPORTED that it is
+              independent for the eight documents the approver also owns.
+              No approval is claimed for the 104 documents in section 3B.
 
-Linked references (control.csv)
-  Challenge: Were links repaired before the old documents were archived?
-  Evidence:  [RECEIPT] RFC-P2-0005 and 0006 record both repairs with the
-             archives.
-  Limit:     [OPEN] EVR-P2-0005 still lists the old links (section 4).
+C7. Linked references
+  Challenge:  Were links repaired when the old documents were archived?
+  Evidence:   control.csv, DMS-021: "Reference DMS-100 -> DMS-021 repaired to
+              DMS-100 -> DMS-028." (RFC-P2-0005); DMS-037: repaired to DMS-051
+              (RFC-P2-0006). A later DMS re-check, at 03:48:27 UTC on receipt
+              RFC-P2-0012, reports "DMS reference graph, ownership and lifecycle
+              are healthy."
+  Finding:    SUPPORTED by two repair receipts and one DMS re-check.
+  Source limitation: one export field still lists the old links (section 4).
 
-Measurable objectives, clause 6.2 (objectives.md)
-  Challenge: Can the targets be measured, and do they show effectiveness?
-  Evidence:  Every objective has a formula, target, owner, period and source.
-             A1 and A2 use baselines from EVR-P2-0001.
-  Limit:     [OPEN] A1 and A2 measure compliance activity only. B1-B5 measure
-             effectiveness but have no data yet.
+C8. Measurable objectives, clause 6.2
+  Challenge:  Can the objectives be measured and maintained?
+  Evidence:   objectives.md, B1 target: "100% within 24 hours of the leaving
+              time", with a formula, owner, period and data source.
+              objectives.md, A1 latest result: "11 of 11 (100%)"
+  Finding:    SUPPORTED that all seven are measurable. A1 and A2 have results.
+              B1-B5 are planned measures; objectives.md marks their baselines
+              "Not measured; set in Q1 2027".
 
 2. CLAUSE 6.3: PLANNED CHANGES
 Clause 6.3 asks for ISMS changes to be carried out in a planned manner. It does
@@ -155,9 +173,11 @@ The three AI drafts in EVR-P2-0002 are also marked not approved.
   DMS-100 linked to obsolete DMS-037      RFC-P2-0006: now DMS-051 v1.3
   DMS-008 (2013) shared a title with      RFC-P2-0007: DMS-008 archived
   DMS-048 and DMS-049 (2022)              RFC-P2-0008: DMS-049 archived
+[RECEIPT]  RFC-P2-0012 includes a DMS re-check at 03:48:27 UTC, after both
+           repairs. It passed and reported a healthy reference graph.
 [OPEN]     The "referencedBy" field in EVR-P2-0005 still lists DMS-100 on the
            archived DMS-021 and DMS-037, and not on DMS-028 or DMS-051. The RFC
-           receipts record the repairs. The two sources disagree.
+           receipts and the re-check show the repairs, so this field disagrees.
 [ASSUMED]  DMS-048 can replace DMS-008 and DMS-049. Their text was not visible,
            so they were not compared before archiving.
 
@@ -241,10 +261,10 @@ EVR-P2-0004  03:42:50  Register after repair, all statuses, 140 rows
 EVR-P2-0005  03:59:45  Register after publication, all statuses, 140 rows
   SHA-256 6ce8a1e7f0e79a4ab58884fa1ab174480b96958203b672b835e700be991cd2cf
 RFC-P2-0001 to 0010 and 0015 to 0023: applied changes, listed in control.csv
-RFC-P2-0011 to 0014: no effect. RFC-P2-0024 to 0027: rejected.
+RFC-P2-0011 to 0014: no effect; 0012 also holds the DMS re-check.
+RFC-P2-0024 to 0027: rejected.
 Files: docmap.csv, control.csv, policy.md, objectives.md, isms.drawio
 Pack:  D01 needs, D02 roles, D03 COBIT, D04 vendor offer, D05 AI review
 The original receipts are in the lab portal, not in this repository. The portal
 clock runs about three days behind the workstation date.
 
-END
