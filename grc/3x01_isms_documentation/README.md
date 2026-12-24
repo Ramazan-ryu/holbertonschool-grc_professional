@@ -1,71 +1,55 @@
-# P2: Harborline ISMS documentation
+# P2 submission map: Harborline ISMS documentation
 
-This folder defines a small, controlled ISMS document set for Harborline Managed Services, a fictional company. It covers clauses 4-10 of ISO/IEC 27001:2022, including Amendment 1:2024, with **11 core documents** instead of 140 templates.
+This file lists the 11 files in `grc/3x01_isms_documentation/`. For each one it gives the task, the source and what the file cannot prove. Harborline is a fictional training company.
 
-## Current state
+**How to read DMS facts:** this README does not show the live DMS. Every DMS fact in these files comes from an export or change receipt and is true only for the time on that receipt. The receipts are held in the lab portal, not in this repository.
 
-- **DMS state:** EVR-P2-0005, a full export taken after the changes in RFC-P2-0001 to RFC-P2-0023.
-- **Clean-state check:** passed. Both flag files hold the tokens issued by Check my lab.
-- **Core set:** all 11 documents are published with an owner, approver, version and review date (2027-12-21).
-- **Still open:** the recorded approver is the Head of Information Security, who also owns eight of the 11. The portal does not list a CEO, so CEO endorsement of the policy is not claimed.
-- **Scope:** the P1 approved `scope.md` is the authority. It was not in the P2 source files, so its wording must be compared with `policy.md` before the CEO endorses it.
+## Repository outputs
 
-## Submitted files
+| # | File | Task | Purpose | Source | Evidence limitation |
+|---|---|---|---|---|---|
+| 1 | `README.md` | All tasks | Maps files to tasks and sources | The other ten files and the receipts below | An index only; it proves nothing by itself |
+| 2 | `instinct.md` | Task 0 | Twenty provisional keep, merge or archive choices | General ISO/IEC 27001 knowledge; EVR-P2-0001 for the later comparison only | Drafted with AI assistance after the exports were downloaded, so it cannot prove an earlier guess |
+| 3 | `docmap.csv` | Task 2 | Maps clauses 4-10 to document IDs and separates required from optional items | EVR-P2-0005, EVR-P2-0002, EVR-P2-0003, D01-D05 | Exports show titles and metadata, not document text, so the content of each DMS document is unverified |
+| 4 | `2a-flag.txt` | Task 2 | Holds one token, for the document map check | Copied from Check my lab after `docmap.csv` was submitted | The token cannot be checked from this repository, and it does not show that the mapped documents are complete |
+| 5 | `policy.md` | Task 4 | Information security policy text | P1 `scope.md`, D01, D02, EVR-P2-0005 | CEO endorsement is not evidenced; the text has not been compared with P1 `scope.md` or with the text held in DMS-050 |
+| 6 | `objectives.md` | Task 5 | Seven measurable objectives | EVR-P2-0001 for baselines, EVR-P2-0005 for the latest result | The five control-effectiveness objectives have no operating data and are marked "not measured" |
+| 7 | `isms.drawio` | Task 6 | Model of the ISMS processes and their links | D02, D03, `docmap.csv` | Shows the intended design, not evidence that the processes operate |
+| 8 | `control.csv` | Task 7 | Log of 23 applied DMS requests | RFC-P2-0001 to RFC-P2-0023 | Copied from the receipts; P2 applies edits at once, so the receipts do not show a separate approval step |
+| 9 | `7a-flag.txt` | Task 7 | Holds one token, for the clean-register check | Copied from Check my lab after the changes in `control.csv` | Reflects the register when checked; it cannot be checked from this repository and does not cover later edits |
+| 10 | `transfer.md` | Task 8 | Ten-document decision for an invented 40-person firm | Assumptions stated in the file | No system, register or export from that firm was examined |
+| 11 | `audit.txt` | Task 9 | Evidence trail, with gaps and open questions | The files above and the receipts below | Describes the state in EVR-P2-0005 only; missing evidence is listed in its sections 7 and 8 |
 
-The two flag files are separate: `2a-flag.txt` belongs to Task 2 and `7a-flag.txt` belongs to Task 7.
+`2a-flag.txt` and `7a-flag.txt` are separate files for separate checks. Neither token replaces the other.
 
-| File | Task | What it contains | Evidence source | Limitation |
-|---|---|---|---|---|
-| `README.md` | All | Guide to the files and their evidence | All sources below | Summarises other files; it is not evidence by itself |
-| `instinct.md` | 0 | Twenty provisional choices, a verification plan and a later comparison | General ISO knowledge; EVR-P2-0001 for the comparison only | Drafted after the exports were downloaded, as the file states |
-| `docmap.csv` | 2 | Clause map for 4-10, with required and optional items separated | EVR-P2-0002, EVR-P2-0003, EVR-P2-0005, RFC receipts, D01-D05 | Document text is not visible in the portal, so content was not verified |
-| `2a-flag.txt` | 2 | Token for the document map check | Check my lab, using `docmap.csv` | Shows that the map passed the lab check, not that documents are complete |
-| `policy.md` | 4 | Information security policy | P1 `scope.md`, D01, D02, EVR-P2-0002, EVR-P2-0005 (DMS-050) | CEO endorsement is open; P1 scope wording still needs comparison |
-| `objectives.md` | 5 | Two compliance and five control-effectiveness measures | EVR-P2-0001, EVR-P2-0005, D01, D02 | No operating data yet; five baselines are marked "not measured" |
-| `isms.drawio` | 6 | ISMS process model with COBIT 2019 and APO13 links | D02, D03, `docmap.csv` | Shows the intended design, not proof of operation |
-| `control.csv` | 7 | Log of 23 applied DMS requests | RFC-P2-0001 to RFC-P2-0023; EVR-P2-0001 for old values | P2 applies edits at once, with no separate approval workflow |
-| `7a-flag.txt` | 7 | Token for the clean DMS state | Check my lab, using the live DMS state | Shows the state when checked; later edits could change it |
-| `transfer.md` | 8 | Ten-document decision for an invented 40-person firm | Stated assumptions; no Harborline records | No system or export from that firm was examined |
-| `audit.txt` | 9 | Evidence trail, verified facts and open questions | All files above | Lists missing evidence in sections 7 and 8 |
+## Receipts cited
 
-## Evidence register
+| Receipt | What it records | Created (UTC, portal clock) | Rows |
+|---|---|---|---|
+| EVR-P2-0001 | Document register, all statuses, before changes | 2026-12-21 03:27:13 | 140 |
+| EVR-P2-0002 | AI-generated draft claims | 2026-12-21 03:27:19 | 3 |
+| EVR-P2-0003 | Vendor clause mapping (legacy) | 2026-12-21 03:27:24 | 7 |
+| EVR-P2-0004 | Document register, all statuses, after clean-up | 2026-12-21 03:42:50 | 140 |
+| EVR-P2-0005 | Document register, all statuses, after publication | 2026-12-21 03:59:45 | 140 |
+| RFC-P2-0001 to RFC-P2-0023 | Applied DMS requests, one receipt for each row of `control.csv` | 2026-12-21 03:40:09 to 03:56:49 | 23 |
 
-| Reference | Content | Created (UTC) | Rows | SHA-256 (first 16 characters) |
-|---|---|---|---|---|
-| EVR-P2-0001 | Register, all statuses, before changes | 2026-12-21 03:27:13 | 140 | `88ce8e29dd626053` |
-| EVR-P2-0002 | AI drafts | 2026-12-21 03:27:19 | 3 | `0a02d06fb09b4f9b` |
-| EVR-P2-0003 | Legacy toolkit clause claims | 2026-12-21 03:27:24 | 7 | `827404ab0e6c1a24` |
-| EVR-P2-0004 | Register, all statuses, after clean-up | 2026-12-21 03:42:50 | 140 | `deca0bdfe7dd2405` |
-| EVR-P2-0005 | Register, all statuses, final state | 2026-12-21 03:59:45 | 140 | `6ce8a1e7f0e79a4a` |
+The portal clock runs about three days behind the workstation date.
 
-Times come from the portal receipts and use the lab clock, which runs about three days behind the workstation date.
+SHA-256 values for comparing a register export with its portal receipt:
 
-D01-D05 are the project pack documents: interested parties, governance chart, COBIT view, vendor offer and AI draft review.
+- EVR-P2-0001: `88ce8e29dd626053252c07f789e0c96b2c7e8d7e232a64d378c4f492f27a8d10`
+- EVR-P2-0004: `deca0bdfe7dd2405e94f092ef7a14cb7d9f455749d4f2325e830efbaa78b1413`
+- EVR-P2-0005: `6ce8a1e7f0e79a4ab58884fa1ab174480b96958203b672b835e700be991cd2cf`
 
-## Main findings in the original register (EVR-P2-0001)
+## Other sources
 
-- The register holds 110 published, 28 draft and 2 obsolete records.
-- **None of the 140 records shows an approver or a next review date**, so "published" does not prove approval.
-- Four records have no owner: DMS-013, DMS-019, DMS-055 and DMS-111.
-- DMS-008, DMS-048 and DMS-049 share one title. DMS-008 is a 2013 record; the others are 2022.
-- DMS-100 referred to both obsolete records, DMS-021 and DMS-037.
+- **P1 `scope.md`:** the scope from the previous project. It is not included in this folder.
+- **D01-D05:** documents in the project pack: interested parties (D01), governance chart (D02), COBIT view (D03), vendor offer (D04) and AI draft review (D05).
 
-`control.csv` records how the owners, shared title, obsolete records and references were repaired. RFC-P2-0011 to 0014 repeated earlier owner assignments and changed nothing. RFC-P2-0024 to 0027 repeated earlier archives and were rejected, so they are not in the change log.
+## How to verify this submission
 
-## Core document set
+1. Open each receipt by its ID in the lab portal and compare it with the file that cites it.
+2. Compare each row of `control.csv` with its RFC receipt.
+3. Run Check my lab and compare the two issued tokens with the two flag files.
 
-| Purpose | Record | Status in EVR-P2-0005 |
-|---|---|---|
-| Scope, context and ISMS processes | DMS-111 | Published, v1.7 |
-| Policy, roles and communication | DMS-050 | Published, v3.1 |
-| Risk method | DMS-120 | Published, v1.1 |
-| Statement of Applicability | DMS-090 | Published, v1.6 |
-| Risk register and treatment plan | DMS-125 | Published, v3.6 |
-| Objectives, monitoring and management review | DMS-055 | Published, v2.6 |
-| Document and change control | DMS-030 | Published, v1.2 |
-| Operational control | DMS-051 | Published, v1.3 |
-| Competence and awareness | DMS-132 | Published, v1.7 |
-| Internal audit | DMS-139 | Published, v2.7 |
-| Corrective action | DMS-115 | Published, v2.3 |
-
-These are chosen carriers. The template titles are generic and the export does not show document text, so each body still needs to be checked against its planned content. Publication does not prove that the text is complete.
+These steps need the original lab VM. Restarting P2 in Lab settings clears its edits, so the RFC receipts and the clean-register result may no longer be reproducible after that.
