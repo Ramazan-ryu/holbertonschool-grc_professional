@@ -1,165 +1,250 @@
 HARBORLINE MANAGED SERVICES - DMS AUDIT EVIDENCE TRAIL
-Prepared by:  Head of Information Security (ISMS manager)
-Prepared on:  2026-12-24
-Standard:     ISO/IEC 27001:2022 with Amendment 1:2024
-DMS state:    EVR-P2-0005, created 2026-12-21 03:59:45 UTC (portal clock)
+Prepared by:   Head of Information Security (ISMS manager)
+Prepared on:   2026-12-24
+Standard:      ISO/IEC 27001:2022 with Amendment 1:2024
+DMS snapshot:  EVR-P2-0005, created 2026-12-21 03:59:45 UTC (portal clock)
 
-1. CONCLUSION
-The register passes the DMS clean-state check. All 140 records have an owner and
-no obsolete record remains. All 11 core documents are published with an owner,
-approver, version and review date. This does not mean the ISMS is ready for
-certification: CEO endorsement of the policy is open, the document text has not
-been checked, and there is no evidence yet that controls work.
+HOW TO READ THIS FILE
+[RECEIPT]  Shown in a named EVR export or RFC receipt, at that receipt's time.
+[ASSUMED]  Believed, but no receipt shows it.
+[OPEN]     Not known. Section 8 names the record that would settle it.
+
+1. SUMMARY
+[RECEIPT]  11 core documents have a recorded approver (section 3A).
+[RECEIPT]  104 other published documents have no recorded approver. They are
+           published, but there is no evidence that they are approved (3B).
+[RECEIPT]  21 documents are still drafts and are not approved (3C).
+[RECEIPT]  16 published documents still use the 2013 edition (section 6B).
+[OPEN]     CEO endorsement, document content and control operation.
+This file does not verify that the DMS is clean. Only a live Check my lab run
+can do that. It issued the token in 7a-flag.txt for the state at that time.
+The token does not cover later edits or show that the ISMS is effective.
+
+1A. AUDIT CHALLENGES
+Each entry gives the challenge, the evidence, and what the evidence cannot show.
+
+DMS source and export
+  Challenge: Is the export the whole register, and is it unaltered?
+  Evidence:  [RECEIPT] EVR-P2-0001, 0004 and 0005 cover all statuses, 140 rows
+             each. A published-only export would have hidden drafts and
+             obsolete records. The EVR-P2-0001 file matches its portal hash.
+  Limit:     [OPEN] EVR-P2-0004 and 0005 were read in the portal. Their hashes
+             are the portal's values and were not recalculated.
+
+Policy, clauses 5.1 and 5.2 (policy.md)
+  Challenge: Does the policy meet each part of clause 5.2?
+  Evidence:  Purpose: section 1. Objectives framework: section 4. Applicable
+             requirements and continual improvement: section 3. Communication
+             and availability: section 8. DMS record: DMS-050 v3.1.
+             [RECEIPT] RFC-P2-0016 shows its publication.
+  Limit:     [OPEN] No CEO endorsement, staff notice or external release is
+             recorded. The file was not compared with the text in DMS-050.
+
+Planned change, clause 6.3 (docmap.csv row 6.3; control.csv)
+  Challenge: Were the changes planned, or only recorded afterwards?
+  Evidence:  [RECEIPT] EVR-P2-0001 shows the defects before the first change.
+             The RFC times show owners set first, then archives, then versions
+             and publication.
+  Limit:     [OPEN] No change plan was approved in advance. The order of work
+             supports planning but does not prove it.
+
+Ownership (control.csv)
+  Challenge: Does every core document have an accountable owner?
+  Evidence:  [RECEIPT] EVR-P2-0005 shows an owner for all 11 (section 3A).
+             RFC-P2-0003 and 0004 filled the blanks on DMS-055 and DMS-111.
+  Limit:     [OPEN] The owners are roles or departments. No record shows that
+             they accepted the responsibility.
+
+Versions (control.csv)
+  Challenge: Is each version the result of a controlled change?
+  Evidence:  [RECEIPT] Four documents have old and new versions: RFC-P2-0009,
+             0010, 0022 and 0023.
+  Limit:     [OPEN] The seven published drafts kept their draft version numbers.
+             No receipt describes what changed in any version.
+
+Approvals (control.csv; docmap.csv)
+  Challenge: Is the recorded approval independent and sufficient?
+  Evidence:  [RECEIPT] Each core document has an approver in EVR-P2-0005.
+  Limit:     Not independent for the eight documents that the approver also
+             owns. The 104 documents in section 3B have no approver.
+
+Linked references (control.csv)
+  Challenge: Were links repaired before the old documents were archived?
+  Evidence:  [RECEIPT] RFC-P2-0005 and 0006 record both repairs with the
+             archives.
+  Limit:     [OPEN] EVR-P2-0005 still lists the old links (section 4).
+
+Measurable objectives, clause 6.2 (objectives.md)
+  Challenge: Can the targets be measured, and do they show effectiveness?
+  Evidence:  Every objective has a formula, target, owner, period and source.
+             A1 and A2 use baselines from EVR-P2-0001.
+  Limit:     [OPEN] A1 and A2 measure compliance activity only. B1-B5 measure
+             effectiveness but have no data yet.
 
 2. CLAUSE 6.3: PLANNED CHANGES
-What the clause asks: when the ISMS needs to change, the change is carried out
-in a planned manner. It does not itself name documented information.
-Owners, approvals, versions and links are mainly clause 7.5 evidence. They also
-help show that a change under 6.3 was controlled.
+Clause 6.3 asks for ISMS changes to be carried out in a planned manner. It does
+not name documented information. Owners, approvals, versions and links are mainly
+clause 7.5 evidence that helps show a change was controlled.
 
-Evidence:
-- Before state: EVR-P2-0001 identified the defects to correct.
-- Order of work: owners were assigned first, then references were repaired as
-  the obsolete records were archived, then core documents were published.
-- Completed changes (source: DMS RFC log; summary in control.csv):
+[RECEIPT]  Applied changes, all on 2026-12-21 (details in control.csv):
+  Receipt      UTC time  Change
+  RFC-P2-0001  03:40:09  DMS-013 owner: Head of Information Security
+  RFC-P2-0002  03:40:24  DMS-019 owner: IT Operations
+  RFC-P2-0003  03:40:26  DMS-055 owner: Head of Information Security
+  RFC-P2-0004  03:40:29  DMS-111 owner: Head of Information Security
+  RFC-P2-0005  03:40:46  DMS-021 archived; DMS-100 link moved to DMS-028
+  RFC-P2-0006  03:40:49  DMS-037 archived; DMS-100 link moved to DMS-051
+  RFC-P2-0007  03:40:52  DMS-008 archived
+  RFC-P2-0008  03:40:54  DMS-049 archived
+  RFC-P2-0009  03:42:44  DMS-051 version 1.2 to 1.3
+  RFC-P2-0010  03:42:46  DMS-132 version 1.6 to 1.7
+  RFC-P2-0015  03:50:19  DMS-030 draft to published
+  RFC-P2-0016  03:51:24  DMS-050 draft to published
+  RFC-P2-0017  03:52:09  DMS-055 draft to published
+  RFC-P2-0018  03:52:51  DMS-090 draft to published
+  RFC-P2-0019  03:53:27  DMS-115 draft to published
+  RFC-P2-0020  03:54:21  DMS-120 draft to published
+  RFC-P2-0021  03:55:03  DMS-125 draft to published
+  RFC-P2-0022  03:55:49  DMS-111 version 1.6 to 1.7
+  RFC-P2-0023  03:56:49  DMS-139 version 2.6 to 2.7
+[RECEIPT]  RFC-P2-0011 to 0014 repeated owner assignments and changed nothing.
+[RECEIPT]  RFC-P2-0024 to 0027 repeated four archive requests and were rejected.
+[OPEN]     No risk review before each change is recorded. P2 applies edits at
+           once and has no separate approval workflow.
 
-  Receipt      UTC time on 2026-12-21  Change
-  RFC-P2-0001  03:40:09                DMS-013 owner: Head of Info Security
-  RFC-P2-0002  03:40:24                DMS-019 owner: IT Operations
-  RFC-P2-0003  03:40:26                DMS-055 owner: Head of Info Security
-  RFC-P2-0004  03:40:29                DMS-111 owner: Head of Info Security
-  RFC-P2-0005  03:40:46                DMS-021 archived; link moved to DMS-028
-  RFC-P2-0006  03:40:49                DMS-037 archived; link moved to DMS-051
-  RFC-P2-0007  03:40:52                DMS-008 archived
-  RFC-P2-0008  03:40:54                DMS-049 archived
-  RFC-P2-0009  03:42:44                DMS-051 version 1.2 to 1.3
-  RFC-P2-0010  03:42:46                DMS-132 version 1.6 to 1.7
-  RFC-P2-0015  03:50:19                DMS-030 published
-  RFC-P2-0016  03:51:24                DMS-050 published
-  RFC-P2-0017  03:52:09                DMS-055 published
-  RFC-P2-0018  03:52:51                DMS-090 published
-  RFC-P2-0019  03:53:27                DMS-115 published
-  RFC-P2-0020  03:54:21                DMS-120 published
-  RFC-P2-0021  03:55:03                DMS-125 published
-  RFC-P2-0022  03:55:49                DMS-111 version 1.6 to 1.7
-  RFC-P2-0023  03:56:49                DMS-139 version 2.6 to 2.7
+3. DRAFT, PUBLISHED AND APPROVED
+"Published" is a DMS status. "Approved" here means that EVR-P2-0005 also shows
+an approver. The two are not the same.
 
-- Repeated requests: RFC-P2-0011 to 0014 set the same four owners again and
-  changed nothing. RFC-P2-0024 to 0027 tried to archive DMS-021, 037, 008 and
-  049 again. The DMS rejected them because they were already archived.
-- After state: EVR-P2-0005 and the clean-state check (7a-flag.txt).
-- EVR-P2-0002, AI-002 claims the 2022 edition has no requirement for planned
-  changes. The claim is wrong and was rejected.
-Limits: P2 applies edits immediately, with no separate approval workflow. The
-RFC log shows what changed and when, but not a risk review before each change.
+3A. Published with a recorded approver: 11 core documents [RECEIPT]
+Approver for each: Head of Information Security. Review due: 2027-12-21.
+  Record   Ver  Owner                         Before     Approval receipt
+  DMS-030  1.2  Head of Information Security  draft      RFC-P2-0015
+  DMS-050  3.1  Head of Information Security  draft      RFC-P2-0016
+  DMS-051  1.3  Service Delivery              published  RFC-P2-0009
+  DMS-055  2.6  Head of Information Security  draft      RFC-P2-0017
+  DMS-090  1.6  Head of Information Security  draft      RFC-P2-0018
+  DMS-111  1.7  Head of Information Security  published  RFC-P2-0022
+  DMS-115  2.3  Head of Information Security  draft      RFC-P2-0019
+  DMS-120  1.1  Head of Information Security  draft      RFC-P2-0020
+  DMS-125  3.6  Head of Information Security  draft      RFC-P2-0021
+  DMS-132  1.7  HR                            published  RFC-P2-0010
+  DMS-139  2.7  Finance                       published  RFC-P2-0023
+Limits:
+- The Head of Information Security owns eight of the 11, so those eight had no
+  separate approver.
+- [OPEN] The portal lists no CEO as approver. CEO endorsement is not claimed.
+- [OPEN] The exports show metadata, not text. Approval of the record does not
+  show that its content is complete.
 
-3. CORE DOCUMENTS: OWNER, APPROVAL AND VERSION
-Source: EVR-P2-0005. All 11 are published. The recorded approver is the Head of
-Information Security and the review due date is 2027-12-21 for each one.
+3B. Published without a recorded approver: 104 documents [RECEIPT]
+These are not claimed as approved. Their approver and review date are blank.
 
-Record   Ver  Owner                         Approval receipt
-DMS-030  1.2  Head of Information Security  RFC-P2-0015
-DMS-050  3.1  Head of Information Security  RFC-P2-0016
-DMS-051  1.3  Service Delivery              RFC-P2-0009
-DMS-055  2.6  Head of Information Security  RFC-P2-0017
-DMS-090  1.6  Head of Information Security  RFC-P2-0018
-DMS-111  1.7  Head of Information Security  RFC-P2-0022
-DMS-115  2.3  Head of Information Security  RFC-P2-0019
-DMS-120  1.1  Head of Information Security  RFC-P2-0020
-DMS-125  3.6  Head of Information Security  RFC-P2-0021
-DMS-132  1.7  HR                            RFC-P2-0010
-DMS-139  2.7  Finance                       RFC-P2-0023
+3C. Draft: 21 documents [RECEIPT]
+2022 edition (17), DMS numbers:
+  025, 035, 040, 045, 060, 065, 070, 075, 080, 085, 095, 100, 105, 110, 130,
+  135, 140
+2013 edition (4), DMS numbers:
+  005, 010, 015, 020
+The three AI drafts in EVR-P2-0002 are also marked not approved.
 
-Limits of this approval:
-- The Head of Information Security owns and approved eight of the 11. There was
-  no separate approver for those documents.
-- The portal's approver list has no CEO. The ISMS manager may not invent the
-  CEO's approval (D02), so CEO endorsement is recorded as open.
-- DMS-139 holds internal audit records. The auditor's independence must be shown
-  separately, because the ISMS manager approved this record.
-Outside this set, no other record in the register shows an approver.
-
-4. REGISTER REPAIR AND LINKED REFERENCES
-Defect in EVR-P2-0001                   Result
-4 records without an owner              Fixed: RFC-P2-0001 to 0004
-DMS-008, 048 and 049 share a title      DMS-008 and 049 archived; 048 (2022) kept
-DMS-021 and DMS-037 obsolete            Archived after link repair
-DMS-100 linked to DMS-021               Now DMS-028 v2.0 (RFC-P2-0005)
-DMS-100 linked to DMS-037               Now DMS-051 v1.3 (RFC-P2-0006)
-
-Discrepancy: EVR-P2-0005 still shows DMS-100 in the "referencedBy" field of the
-archived DMS-021 and DMS-037, and does not show it for DMS-028 or DMS-051. The
-RFC results record both repairs, and the clean-state check, which tests for
-dangling references, passed. The export field may show original links. This
-needs confirmation from the DMS administrator.
+4. LINKED REFERENCES AND REGISTER REPAIR
+[RECEIPT]  Defect in EVR-P2-0001              Repair receipt
+  Four records without an owner           RFC-P2-0001 to 0004
+  DMS-100 linked to obsolete DMS-021      RFC-P2-0005: now DMS-028 v2.0
+  DMS-100 linked to obsolete DMS-037      RFC-P2-0006: now DMS-051 v1.3
+  DMS-008 (2013) shared a title with      RFC-P2-0007: DMS-008 archived
+  DMS-048 and DMS-049 (2022)              RFC-P2-0008: DMS-049 archived
+[OPEN]     The "referencedBy" field in EVR-P2-0005 still lists DMS-100 on the
+           archived DMS-021 and DMS-037, and not on DMS-028 or DMS-051. The RFC
+           receipts record the repairs. The two sources disagree.
+[ASSUMED]  DMS-048 can replace DMS-008 and DMS-049. Their text was not visible,
+           so they were not compared before archiving.
 
 5. MEASURABLE OBJECTIVES
-Source: objectives.md. Controlled record: DMS-055 v2.6 (RFC-P2-0017).
-- There are two compliance measures and five control-effectiveness measures.
-- Each has a baseline status, target, formula, period, owner, data source,
-  review cadence and response to deviation.
-- A1, complete control data: baseline 0 of 11; latest result 11 of 11.
-- A2, register defects: baseline 7 known; none of the 7 remains.
-- B1-B5, control effectiveness: not measured. Q1 2027 sets the baseline.
-- Upkeep: owners report monthly or quarterly. Management review considers the
-  results. The CEO approves target changes. Versions stay in the DMS.
+Source: objectives.md. DMS record: DMS-055 v2.6.
+- Two compliance measures and five control-effectiveness measures each have a
+  target, formula, period, owner, data source and response to deviation.
+- [RECEIPT] A1, core documents with complete control data: baseline 0 of 11 in
+  EVR-P2-0001; 11 of 11 in EVR-P2-0005.
+- [RECEIPT] A2, register defects: seven known in EVR-P2-0001; each has a repair
+  receipt in section 4.
+- [OPEN] B1-B5, control effectiveness: not measured. Q1 2027 sets the baseline.
+- Upkeep: owners report monthly or quarterly, and management review considers
+  the results. No review has been recorded yet.
 
-6. WHY 140 SEPARATE TEMPLATES WERE UNNECESSARY
+6. TEMPLATES AND EDITIONS
+6A. Why 140 separate templates were unnecessary
 - ISO/IEC 27001 asks for specific documented information and whatever else the
-  organization finds necessary. It does not set a count or require one file for
-  each requirement.
-- docmap.csv covers clauses 4-10 with 11 core records.
-- The register repeats seven title families, with 19 to 22 records in each.
-- Of the 140 records, 22 use the 2013 edition.
-- D04 does not confirm that the toolkit fits the 2022 clauses. EVR-P2-0003
-  (DMS-014) says all 140 documents are mandatory; this was rejected.
-- Annex A supports the check for missing controls. It is not a document list.
-- Every extra controlled file needs an owner, approval and review.
+  organization finds necessary. It sets no number of documents.
+- docmap.csv maps clauses 4-10 to 11 core records and marks other items optional.
+- EVR-P2-0003 (DMS-014) claims that all 140 documents are mandatory. Rejected.
+- Annex A helps check for missing controls. It is not a list of documents.
+- Each extra controlled document needs an owner, an approval and reviews.
 
-7. VERIFIED, ASSUMED AND INCOMPLETE
-Verified from the DMS:
-- 140 records: 115 published, 21 draft, 4 archived, 0 obsolete.
-- The owners, versions, approvers, review dates and changes listed above.
-- Both Check my lab results.
-- Three AI drafts, none approved (EVR-P2-0002), and seven legacy clause claims
-  awaiting owner verification (EVR-P2-0003).
-Assumed:
-- The 11 generic templates can carry the content assigned in docmap.csv.
-- DMS-048 replaces DMS-008 and DMS-049. The register gives titles, not text, so
-  the three documents were not compared before archiving.
-- Role titles identify the people with authority to own and approve.
-- The policy's scope summary agrees with the P1 approved scope.md.
-Incomplete:
-- CEO endorsement, control operation, internal audit, management review and
-  corrective action results.
+6B. 2013 and 2022 gaps
+[RECEIPT]  Counts in the final state:
+  Edition  Published  Draft  Archived  Total
+  2013             16      4         2     22
+  2022             99     17         2    118
+  Total           115     21         4    140
+[RECEIPT]  All 11 core documents use the 2022 edition.
+[RECEIPT]  The 16 published 2013 documents, DMS numbers:
+  001, 002, 003, 004, 006, 007, 009, 011, 012, 013, 014, 016, 017, 018, 019,
+  022
+[OPEN]     No receipt shows that these 16 were reviewed against the 2022 edition.
+           They are not used as evidence for any clause in docmap.csv.
+Known differences:
+- Clause 6.3 was added in 2022. AI-002 (EVR-P2-0002) denies this and was
+  rejected.
+- Corrective action is clause 10.2 in 2022; it was 10.1 in 2013. The number
+  alone is not enough to match old text to a new clause.
+- Annex A changed from 114 controls to 93. A 2013 control number is not treated
+  as its 2022 match without a separate mapping.
+[OPEN]     The seven legacy clause claims in EVR-P2-0003 are still marked
+           "pending" for owner verification.
 
-8. OPEN QUESTIONS AND RECORDS NEEDED
-No. Question                                  Record that resolves it
-1   Does the CEO endorse the policy?          Signed or minuted CEO decision
-2   What do the core documents contain?       Full text of the 11 records
-3   Did DMS-008 or 049 hold unique content?   Text comparison with DMS-048
-4   Why does the export show the old links?   DMS administrator's explanation
-5   Does the policy match approved scope?     P1 scope.md and its approval
-6   Do the controls work?                     B1-B5 data for Q1 2027
-7   Who will audit independently?             Auditor appointment; a different
-                                              auditor for Finance
-8   Has the ISMS been audited and reviewed?   Audit report and review minutes
+7. VERIFIED, ASSUMED AND MISSING
+[RECEIPT]  Status, owner, version, approver, review date and edition of each
+           record, as shown in EVR-P2-0005.
+[RECEIPT]  The applied and rejected requests in section 2.
+[ASSUMED]  The 11 templates can hold the content assigned in docmap.csv.
+[ASSUMED]  The scope summary in policy.md matches the P1 approved scope.md.
+[OPEN]     Missing: document text, CEO endorsement, risk results, operating
+           records, internal audit report, management review minutes and
+           completed corrective actions.
+
+8. UNRESOLVED FACTS AND THE RECORDS NEEDED
+No. Question                                   Record that resolves it
+1   Does the CEO endorse the policy?           Signed or minuted CEO decision
+2   What do the 11 core documents contain?     Full text of each record
+3   Are the 104 other published documents      Approval record, or a decision
+    approved or needed?                        to retire each one
+4   Do the 16 published 2013 documents fit      Review of each one against the
+    the 2022 edition?                          2022 edition, or archive receipt
+5   Why does the export show the old links?    DMS administrator's explanation
+6   Did DMS-008 or 049 hold unique content?    Text comparison with DMS-048
+7   Does the policy match the P1 scope?        P1 scope.md and its approval
+8   Do the controls work?                      B1-B5 data for Q1 2027
+9   Who will audit independently?              Auditor appointment; a different
+                                               auditor for Finance
+10  Is the register still clean?               New export and Check my lab run
 
 9. TRACEABILITY
-Reference    UTC time on 2026-12-21  Content
+Receipt      UTC time  Content (all created on 2026-12-21)
 EVR-P2-0001  03:27:13  Register before changes, all statuses, 140 rows
   SHA-256 88ce8e29dd626053252c07f789e0c96b2c7e8d7e232a64d378c4f492f27a8d10
 EVR-P2-0002  03:27:19  AI drafts, 3 rows
 EVR-P2-0003  03:27:24  Legacy clause claims, 7 rows
-EVR-P2-0004  03:42:50  Register after clean-up, all statuses, 140 rows
+EVR-P2-0004  03:42:50  Register after repair, all statuses, 140 rows
   SHA-256 deca0bdfe7dd2405e94f092ef7a14cb7d9f455749d4f2325e830efbaa78b1413
-EVR-P2-0005  03:59:45  Register, final state, all statuses, 140 rows
+EVR-P2-0005  03:59:45  Register after publication, all statuses, 140 rows
   SHA-256 6ce8a1e7f0e79a4ab58884fa1ab174480b96958203b672b835e700be991cd2cf
-Changes      RFC-P2-0001 to RFC-P2-0023, summarised in control.csv
-Pack         D01 needs, D02 roles, D03 COBIT, D04 vendor offer, D05 AI review
-Files        docmap.csv, control.csv, policy.md, objectives.md, isms.drawio,
-             2a-flag.txt, 7a-flag.txt
-Times come from the portal. Its clock is about three days behind the date on
-the workstation used to prepare this file.
+RFC-P2-0001 to 0010 and 0015 to 0023: applied changes, listed in control.csv
+RFC-P2-0011 to 0014: no effect. RFC-P2-0024 to 0027: rejected.
+Files: docmap.csv, control.csv, policy.md, objectives.md, isms.drawio
+Pack:  D01 needs, D02 roles, D03 COBIT, D04 vendor offer, D05 AI review
+The original receipts are in the lab portal, not in this repository. The portal
+clock runs about three days behind the workstation date.
 
 END
