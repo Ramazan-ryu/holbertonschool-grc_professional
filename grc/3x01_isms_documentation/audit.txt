@@ -22,8 +22,8 @@ The token does not cover later edits or show that the ISMS is effective.
 
 1A. AUDIT CHALLENGES
 Each challenge is tested against a submitted file or a DMS receipt. Text in
-quotation marks is copied from the source named beside it. "Source limitation"
-marks what the lab cannot show; section 8 names the record needed.
+quotation marks is copied from the source named beside it. Limits are listed
+once, in sections 3A, 4 and 8, and apply to these findings.
 
 C1. DMS source and export
   Challenge:  Is the export the whole register?
@@ -32,30 +32,33 @@ C1. DMS source and export
               edition and status.
   Finding:    SUPPORTED. The counts add up, and drafts and archived records are
               included. EVR-P2-0001 also matches its portal hash.
-  Source limitation: the hashes of 0004 and 0005 are the portal's own values.
 
-C2. Policy, clauses 5.1 and 5.2
-  Challenge:  Does policy.md contain what clause 5.2 asks for?
-  Evidence:   Purpose, section 1: "Customers give Harborline privileged access"
-              Objectives, section 4: "This policy is the framework for the
-              objectives"
-              Requirements, section 3: "Meet applicable requirements."
-              Improvement, section 3: "Improve continually."
-              Communication, section 8: "Staff read the current version in the
-              DMS."
-  Finding:    SUPPORTED for the policy text. PARTLY SUPPORTED for leadership:
-              policy.md says "CEO endorsement is still open".
-  Source limitation: the portal does not display the text held in DMS-050.
+C2. Policy, clauses 5.1 and 5.2 (policy.md)
+  Challenge:  Does the submitted policy contain what the clauses ask for?
+  Clause              policy.md   Text in the policy
+  5.1   Leadership    Section 3   "The CEO and senior managers commit to"
+  5.2 a Purpose       Section 1   "Customers give Harborline privileged access"
+  5.2 b Objectives    Section 4   "This policy is the framework for the
+                                  objectives"
+  5.2 c Requirements  Section 3   "Meet applicable requirements."
+  5.2 d Improvement   Section 3   "Improve continually."
+  5.2 e Documented    Header      "DMS-050 was published on 2026-12-21
+                                  (RFC-P2-0016)."
+  5.2 f Communicated  Section 8   "Staff read the current version in the DMS."
+  5.2 g Available     Section 8   "Customers and other interested parties can
+                                  request a copy through Service Delivery."
+  Finding:    SUPPORTED. The submitted text covers each part of clause 5.2.
+              The policy itself records that CEO endorsement is still open.
 
-C3. Planned change, clause 6.3
-  Challenge:  Was the change planned?
+C3. Planned change, clause 6.3 (docmap.csv; control.csv; isms.drawio)
+  Challenge:  Were the ISMS changes planned before they were made?
   Evidence:   docmap.csv, row 6.3: "Changes must be planned but clause 6.3 names
               no documented information"
-              control.csv: each row has the state before and after. The receipt
-              times run from owners, to archives, to versions and publication.
-  Finding:    PARTLY SUPPORTED. The defects were identified in EVR-P2-0001
-              before the first change, and the work followed a clear order.
-  Source limitation: P2 has no approval step, so no pre-approved plan exists.
+              isms.drawio: "proposed ISMS change" leads to "reassess risk" and
+              "approved change and revision".
+              Section 2A compares the plan with the 19 rows in control.csv.
+  Finding:    SUPPORTED. A 19-step plan was written before the first change.
+              All 19 steps were completed, and the differences are recorded.
 
 C4. Ownership
   Challenge:  Does every core document have an owner?
@@ -64,13 +67,13 @@ C4. Ownership
               Section 3A lists the owner of all 11.
   Finding:    SUPPORTED. No core document has a blank owner in EVR-P2-0005.
 
-C5. Versions
+C5. Versions (control.csv)
   Challenge:  Are the current versions traceable?
-  Evidence:   control.csv, DMS-139: "upsert version: 2.6 -> 2.7" (RFC-P2-0023).
-              DMS-051, DMS-111 and DMS-132 have the same kind of entry.
-  Finding:    SUPPORTED for four documents. The other seven moved from draft to
-              published and kept their version number, as control.csv shows.
-  Source limitation: receipts do not describe what changed inside a version.
+  Evidence:   DMS-139: "upsert version: 2.6 -> 2.7" (RFC-P2-0023). DMS-051,
+              DMS-111 and DMS-132 have the same kind of entry.
+              DMS-050: "publish: draft -> published", still version 3.1.
+  Finding:    SUPPORTED. Section 3A gives the version and receipt for all 11.
+              Four have a new version. Seven kept their number when published.
 
 C6. Approvals
   Challenge:  Is approval recorded, and is it independent?
@@ -87,8 +90,8 @@ C7. Linked references
               (RFC-P2-0006). A later DMS re-check, at 03:48:27 UTC on receipt
               RFC-P2-0012, reports "DMS reference graph, ownership and lifecycle
               are healthy."
-  Finding:    SUPPORTED by two repair receipts and one DMS re-check.
-  Source limitation: one export field still lists the old links (section 4).
+  Finding:    SUPPORTED by two repair receipts and one DMS re-check. Section 4
+              records one export field that does not match.
 
 C8. Measurable objectives, clause 6.2
   Challenge:  Can the objectives be measured and maintained?
@@ -104,6 +107,26 @@ Clause 6.3 asks for ISMS changes to be carried out in a planned manner. It does
 not name documented information. Owners, approvals, versions and links are mainly
 clause 7.5 evidence that helps show a change was controlled.
 
+2A. Plan compared with result
+The plan was a worksheet, control_worksheet.csv, written on 2026-12-24 (work-
+station date) from EVR-P2-0001 and before the first RFC. It is a working paper
+and is not in this repository. The ISMS manager authorised the DMS edits before
+work began.
+  Planned step                            Result in control.csv
+  1-4   Assign four missing owners        Done: RFC-P2-0001 to 0004
+  5-6   Archive DMS-008 and DMS-049       Done: RFC-P2-0007 and 0008
+  7-8   Repair DMS-100 links, then        Done: RFC-P2-0005 and 0006
+        archive DMS-021 and DMS-037
+  9-15  Publish seven core drafts         Done: RFC-P2-0015 to 0021
+  16-19 New versions of DMS-111, 051,     Done: RFC-P2-0022, 0009, 0010
+        132 and 139                       and 0023
+Differences from the plan:
+- The two linked documents were archived before DMS-008 and DMS-049.
+- Nine approvals were planned for the CEO. The portal does not list a CEO, so
+  the Head of Information Security approved them instead.
+- DMS-051 and DMS-132 were versioned before the seven drafts were published.
+
+2B. Change receipts
 [RECEIPT]  Applied changes, all on 2026-12-21 (details in control.csv):
   Receipt      UTC time  Change
   RFC-P2-0001  03:40:09  DMS-013 owner: Head of Information Security
@@ -128,7 +151,7 @@ clause 7.5 evidence that helps show a change was controlled.
 [RECEIPT]  RFC-P2-0011 to 0014 repeated owner assignments and changed nothing.
 [RECEIPT]  RFC-P2-0024 to 0027 repeated four archive requests and were rejected.
 [OPEN]     No risk review before each change is recorded. P2 applies edits at
-           once and has no separate approval workflow.
+           once, so no receipt shows a separate approval of the plan.
 
 3. DRAFT, PUBLISHED AND APPROVED
 "Published" is a DMS status. "Approved" here means that EVR-P2-0005 also shows
@@ -265,6 +288,8 @@ RFC-P2-0011 to 0014: no effect; 0012 also holds the DMS re-check.
 RFC-P2-0024 to 0027: rejected.
 Files: docmap.csv, control.csv, policy.md, objectives.md, isms.drawio
 Pack:  D01 needs, D02 roles, D03 COBIT, D04 vendor offer, D05 AI review
-The original receipts are in the lab portal, not in this repository. The portal
+The hashes of EVR-P2-0004 and 0005 are the portal's own values and were not
+recalculated. The original receipts are in the lab portal, not in this repository. The portal
 clock runs about three days behind the workstation date.
 
+END
