@@ -2,7 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | **Published in the DMS on 2026-12-21 (RFC-P2-0016). CEO endorsement is still open** |
+| Status | **DMS-050 was published on 2026-12-21 (RFC-P2-0016). CEO endorsement is still open** |
+| Text check | The portal does not display document text, so this wording must be compared with the text held in DMS-050 |
 | Controlled record | DMS-050 (published, version 3.1 in EVR-P2-0005) |
 | Owner | Head of Information Security (ISMS manager) |
 | Recorded approver | Head of Information Security (the portal does not list a CEO) |
@@ -75,8 +76,11 @@ An exception needs a reason, a risk assessment, risk owner approval and an expir
 1. The Head of Information Security approved publication in the DMS (RFC-P2-0016).
 2. The Head of Information Security submits this version to the CEO, who endorses it or returns it with changes. The ISMS manager cannot do this on the CEO's behalf.
 3. Any change is published as a new version with its approver and review date.
-4. Staff are notified on publication and at induction, and supervisors explain what it means for their team.
-5. Customers and other interested parties can receive a copy where appropriate.
+4. Staff read the current version in the DMS. Managers notify staff when a new version is published and at induction, and supervisors explain what it means for their team.
+5. Contractors and suppliers receive the parts that apply to their work through their Harborline contact.
+6. Customers and other interested parties can request a copy through Service Delivery. The Head of Information Security approves its release.
+
+Items 4 to 6 are the planned routes. No notification or release is recorded yet.
 
 Publishing this policy does not show that a control operates. That evidence comes from the measures in `objectives.md`, operating records and internal audit.
 

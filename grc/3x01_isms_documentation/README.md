@@ -12,19 +12,21 @@ This folder defines a small, controlled ISMS document set for Harborline Managed
 
 ## Submitted files
 
-| File | What it contains | Evidence source |
-|---|---|---|
-| `README.md` | Guide to the files and their evidence | All sources below |
-| `instinct.md` | Twenty initial keep, merge or archive choices, then a separate comparison | General ISO knowledge; comparison uses EVR-P2-0001 |
-| `docmap.csv` | Clause map for 4-10, with required and optional items separated | EVR-P2-0002, EVR-P2-0003, EVR-P2-0005, RFC receipts, D01-D05 |
-| `2a-flag.txt` | Task 2 token | Check my lab, using `docmap.csv` |
-| `policy.md` | Information security policy; published, CEO endorsement open | P1 `scope.md`, D01, D02, EVR-P2-0005 (DMS-050), EVR-P2-0002 |
-| `objectives.md` | Two compliance measures and five control-effectiveness measures | EVR-P2-0001, EVR-P2-0005, D01, D02 |
-| `isms.drawio` | ISMS process model with COBIT 2019 and APO13 links | D02, D03, `docmap.csv` |
-| `control.csv` | Log of 23 applied DMS requests | RFC-P2-0001 to RFC-P2-0023; EVR-P2-0001 for old versions |
-| `7a-flag.txt` | Task 7 token | Check my lab, using the live DMS state |
-| `transfer.md` | Ten-document decision for an invented 40-person firm | Stated assumptions; no Harborline records |
-| `audit.txt` | Evidence trail, gaps and verified facts | All files above |
+The two flag files are separate: `2a-flag.txt` belongs to Task 2 and `7a-flag.txt` belongs to Task 7.
+
+| File | Task | What it contains | Evidence source | Limitation |
+|---|---|---|---|---|
+| `README.md` | All | Guide to the files and their evidence | All sources below | Summarises other files; it is not evidence by itself |
+| `instinct.md` | 0 | Twenty provisional choices, a verification plan and a later comparison | General ISO knowledge; EVR-P2-0001 for the comparison only | Drafted after the exports were downloaded, as the file states |
+| `docmap.csv` | 2 | Clause map for 4-10, with required and optional items separated | EVR-P2-0002, EVR-P2-0003, EVR-P2-0005, RFC receipts, D01-D05 | Document text is not visible in the portal, so content was not verified |
+| `2a-flag.txt` | 2 | Token for the document map check | Check my lab, using `docmap.csv` | Shows that the map passed the lab check, not that documents are complete |
+| `policy.md` | 4 | Information security policy | P1 `scope.md`, D01, D02, EVR-P2-0002, EVR-P2-0005 (DMS-050) | CEO endorsement is open; P1 scope wording still needs comparison |
+| `objectives.md` | 5 | Two compliance and five control-effectiveness measures | EVR-P2-0001, EVR-P2-0005, D01, D02 | No operating data yet; five baselines are marked "not measured" |
+| `isms.drawio` | 6 | ISMS process model with COBIT 2019 and APO13 links | D02, D03, `docmap.csv` | Shows the intended design, not proof of operation |
+| `control.csv` | 7 | Log of 23 applied DMS requests | RFC-P2-0001 to RFC-P2-0023; EVR-P2-0001 for old values | P2 applies edits at once, with no separate approval workflow |
+| `7a-flag.txt` | 7 | Token for the clean DMS state | Check my lab, using the live DMS state | Shows the state when checked; later edits could change it |
+| `transfer.md` | 8 | Ten-document decision for an invented 40-person firm | Stated assumptions; no Harborline records | No system or export from that firm was examined |
+| `audit.txt` | 9 | Evidence trail, verified facts and open questions | All files above | Lists missing evidence in sections 7 and 8 |
 
 ## Evidence register
 
